@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://www.mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper
+	namespace="com.project.tour.travels.TourTravels.mapper.ReportMapper">
+
+	<select id="getAdminProfileReport"
+		resultType="com.project.tour.travels.TourTravels.dto.AdminProfileVo">
+		<if test=" userId != null  and userId != ''">
+			<bind name="filterPattern" value="'%'+ userId + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		USER_ID as userId,
+		FULL_NAME as fullName,
+		icv.description as
+		status
+		from user_login_profile ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where
+		USER_TYPE='ADMIN'
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" userId != null  and userId != ''">
+			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getCustomerProfileReport"
+		resultType="com.project.tour.travels.TourTravels.dto.CustomerProfileVo">
+		<if test=" userId != null  and userId != ''">
+			<bind name="filterPattern" value="'%'+ userId + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		USER_ID as email,
+		FULL_NAME as firstName,
+		icv.description as
+		status
+		from user_login_profile ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where
+		USER_TYPE='CUSTOMER'
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" userId != null  and userId != ''">
+			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+</mapper>

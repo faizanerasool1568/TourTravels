@@ -1,0 +1,73 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sd="http://www.thymeleaf.org/spring-datadialect">
+<body>
+
+	<div th:if="!${page != null and page.getContent()!=null}"
+		class="alert alert-warning text-center">
+		<p>
+			<span>No Records Found</span>
+		</p>
+	</div>
+	<div>
+
+		<div th:replace="/module/common/pagination :: pagination"></div>
+
+		<div class="grid_usersetup manage_users">
+			<ul class="list-group">
+				<li th:each="summary : ${page?.content}" class="list-group-item"
+					th:if="${summary.id}!=null">
+					<div class="row">
+						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3 breakAll">
+							<p class="text-muted small">User ID</p>
+							<h5>
+								<a href="javascript:void(0);" id="edit"
+									class="edit-admin-link text-primary"
+									th:attr="data-id=${summary.id}" th:text="${summary.userId}"></a>
+
+							</h5>
+						</div>
+						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3">
+							<p class="text-muted small">Full Name</p>
+							<h5 th:text="${summary.fullName}"></h5>
+						</div>
+						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3">
+							<p class="text-muted small">Status</p>
+							<h5 th:text="${summary.status}"></h5>
+						</div>
+
+
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div th:if="${page != null and page.getContent()!=null}">
+		<div class="row">
+			<div
+				class="col-sm-offset-7 col-md-offset-7col-lg-offset-8 text-center ">
+				<div class="btn-group" role="group" aria-label="donwload">
+					<div class="btn-group dropup" role="group">
+						<button type="button" class="btn btn-default dropdown-toggle"
+							data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							Download <span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu ">
+							<li><a id="xlsx" href="javascript:void(0);">Excel</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<style>
+.grid_usersetup .list-group-item p {
+	margin-bottom: 4px;
+}
+
+.breakAll {
+	word-break: break-all;
+}
+</style>
+</body>
+</html>

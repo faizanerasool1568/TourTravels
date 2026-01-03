@@ -1,0 +1,32 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="/layout/adminLayout">
+<body>
+	<div class="modal-dialog modal-lg" role="document" th:fragment="create">
+		<div class="modal-content">
+			<form name="frmCreate" id="frmCreate" th:action="@{/save}"
+				method="post" th:object="${dto}" class="ws-validate">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+					<h4 class="modal-title" id="myModalLabel">Create Admin</h4>
+				</div>
+				<div id="ajaxError"></div>
+				<div class="modal-body">
+					<div
+						th:replace="/module/admin/formAdminProfile"
+						th:remove="tag"></div>
+					<div th:replace="/module/common/createButtons"></div>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
+
+
+
+

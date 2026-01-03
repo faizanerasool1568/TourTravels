@@ -1,0 +1,116 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="/layout/adminLayout">
+<body>
+	<div class="modal-dialog modal-lg" role="document" th:fragment="edit">
+		<div class="modal-content">
+			<form name="frmUpdate" id="frmUpdate" th:action="@{/save}"
+				method="post" th:object="${dto}" class="ws-validate">
+				<input type="hidden" th:field="*{id}"></input>
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+					<h4 class="modal-title" id="myModalLabel">Edit Admin</h4>
+				</div>
+				<div id="ajaxError"></div>
+				<div class="modal-body">
+					<div th:replace="/module/common/mandatoryField" th:remove="tag"></div>
+					<div class="row">
+						<div class="col-sm-6">
+							<!--col one-->
+							<div class="form-group">
+								<label><span>User ID</span><span class="mandi"> *</span></label>
+								<input type="text" class="form-control alpha-numeric-excludeus"
+									maxlength="16" minlength="8" placeholder="User ID"
+									th:field="*{userId}" th:readonly="readonly"
+									th:attr="data-errormessage-type-mismatch='Please enter User Id',
+					data-errormessage-value-missing='Please Enter User Id'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label><span>Full Name</span> <span class="mandi">*</span></label>
+								<input type="text" class="form-control alpha-numeric-with-space"
+									placeholder="Full Name" th:field="*{fullName}" maxlength="30"
+									th:attr="data-errormessage-type-mismatch='Please enter valid Full Name.',data-errormessage-value-missing=
+					'Please enter the Full Name.'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label>Validity Start Date </label> <span class="small">(dd/mm/yyyy)
+								</span> <span class="mandi">*</span> <input type="date"
+									class="form-control" placeholder="DD/MM/YYYY"
+									required="required"
+									th:attr="name='effectiveFromDate',id='effectiveFromDate',min=*{effectiveFromDate},data-errormessage-value-missing='Please Enter Validity Start Date'"
+									data-errormessage='{"rangeUnderflow": "Validity Start Date should be greater than or equal to Current Date."}'
+									th:value="*{effectiveFromDate}" />
+							</div>
+							<div class="form-group">
+								<label>Validity End Date</label> <span class="small">(dd/mm/yyyy)
+								</span> <input type="date" class="form-control past-date"
+									placeholder="DD/MM/YYYY"
+									th:attr="name='effectiveToDate',id='effectiveToDate',min=*{effectiveFromDate}"
+									th:value="*{effectiveToDate}" />
+							</div>
+						</div>
+						<div class="col-sm-6">
+							<!--col one-->
+							<div class="form-group">
+								<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+								<input type="text" class="form-control only-number"
+									placeholder="Mobile Number" th:field="*{mobileNumber}"
+									th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label><span>Email- ID</span> <span class="mandi">*</span></label>
+								<input type="text" class="form-control email"
+									placeholder="Email ID" th:field="*{email}" maxlength="50"
+									required="required"
+									th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+							</div>
+							<div class="form-group">
+								<label>Services</label> <span class="mandi">*</span> <select
+									placeholder="Select Services" required="required"
+									class="form-control chosen-select" th:field="*{services}"
+									multiple>
+									<option th:each="service : ${SERVICES}"
+										th:value="${service.id}" th:text="${service.description}"></option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<!-- update -->
+						<button type="button" id="btnUpdate"
+							class="btn btn-primary pull-right">
+							<span><i aria-hidden="true" class="fa fa-refresh"></i></span> <span
+								th:remove="tag">Update</span>
+						</button>
+						<!-- delete -->
+						<div>
+							<button type="button" id="btnDelete" th:attr="data-id=${dto.id}"
+								class="btn btn-danger pull-right">
+								<span><i class="fa fa-trash-o" aria-hidden="true"></i></span> <span>Delete</span>
+							</button>
+						</div>
+
+						<button type="button" id="btnCancel" data-dismiss="modal"
+							class="btn btn-default pull-right">
+							<span>Cancel</span>
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
+
+
+
+
