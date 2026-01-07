@@ -44,7 +44,6 @@ abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepo
 	@Override
 	public T create(T entry) {
 		LOGGER.info("--------AbstractCrudService : create -------------------- : BEGIN");
-		validate(entry, true);
 		List<FieldErrorVM> recordExist = this.isDuplicateRecordExists(entry);
 		LOGGER.info("--------Duplicate Check Return Value -------------------- " + recordExist);
 		if (recordExist != null && recordExist.size() > 0) {
@@ -67,20 +66,7 @@ abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepo
 		return entry;
 	}
 
-	public abstract void validate(T entry, boolean isCreate) throws BusinessException;
-
 	public abstract List<FieldErrorVM> isDuplicateRecordExists(T Entry);
-
-	@Override
-	@SuppressWarnings("rawtypes")
-	public T findAllBySearchTerm(SearchCriteria searchCriteria) {
-		LOGGER.info("--------AbstractCrudService : findAllBySearchTerm -------------------- : BEGIN");
-		T wrapper = this.mapEntitiesInToWrapperDTO(searchCriteria);
-		LOGGER.info("--------AbstractCrudService : findAllBySearchTerm -------------------- : END");
-		return wrapper;
-	}
-
-	public abstract T mapEntitiesInToWrapperDTO(SearchCriteria searchCriteria);
 
 	@Override
 	public PageWrapperDTO<T> findBySearchTerm(SearchCriteria searchCriteria, Pageable pageRequest) {

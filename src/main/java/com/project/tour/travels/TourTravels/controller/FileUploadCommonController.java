@@ -1,27 +1,39 @@
 package com.project.tour.travels.TourTravels.controller;
 
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import javax.validation.Valid;
+
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.util.FileCopyUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.project.tour.travels.TourTravels.config.SecurityUtils;
 import com.project.tour.travels.TourTravels.config.WebAppProperties;
+import com.project.tour.travels.TourTravels.dto.DocumentResponseDTO;
 import com.project.tour.travels.TourTravels.dto.ErrorConstants;
+import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.exception.InvalidConfigurationException;
 import com.project.tour.travels.TourTravels.rest.controller.FileUploadRestController;
 
@@ -95,40 +107,38 @@ public class FileUploadCommonController {
 //		return status;
 //	}
 
-//	@PostMapping("/download")
-//	@ResponseBody
-//	public String document(@Valid IdentityDTO dto, HttpServletResponse response) throws Exception {
-//		ResponseEntity<byte[]> response1 = userMessageClientService.downloadDeatilAttachment(dto);
-//		DocumentDTO documentDto = userMessageClientService.getDocDetail(dto.getId());
-//		String fileName = FilenameUtils
-//				.getName(documentDto.getPath().substring(documentDto.getPath().lastIndexOf("/") + 1));
-//		byte[] content = response1.getBody();
-//		fileClientService.downloadFile(fileName, content);
-//		return fileName;
-//	}
+	@PostMapping("/download")
+	@ResponseBody
+	public String document(@Valid IdentityDTO dto, HttpServletRequest request, HttpServletResponse response)
+			throws Exception {
+		DocumentResponseDTO documentResponseDTO = fileUploadRestController.download(dto);
+		downloadFile(documentResponseDTO.getFileName(), documentResponseDTO.getContent(), request);
+		return documentResponseDTO.getFileName();
+	}
 
-//	@PostMapping("/download/{file}")
-//	public void docDownload(@PathVariable("file") String fileName, HttpServletResponse response) throws Exception {
-//		Long ulpid = SecurityUtils.getCurrentUserLoginProfileId();
-//		// getting file
-//		String downloadDirectory = props.getCibDownloadFolderPath() + File.separator + ulpid;
-//		File file = new File(downloadDirectory + "/" + fileName);
-//		InputStream is = new FileInputStream(file);
-//
-//		// set file as attached data and copy file data to response output
-//		// stream
-//		fileName = URLEncoder.encode(fileName, "UTF-8");
-//		fileName = fileName.replace("+", " ");
-//		response.setCharacterEncoding("UTF-8");
-//		response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName);
-//		FileCopyUtils.copy(is, response.getOutputStream());
-//		is.close();
-//		// delete file on server file system
-//		file.delete();
-//		FileUtils.cleanDirectory(new File(downloadDirectory));
-//		// close stream and return to view
-//		response.flushBuffer();
-//	}
+	public void downloadFile(String fileName, byte[] content, HttpServletRequest request) throws IOException {
+		logger.info("------FileHandlerClientService : downloadFile : Enter ---------------- ");
+		logger.info("FileHandlerClientService : downloadFile : fileName : {}", fileName);
+		logger.info("FileHandlerClientService : downloadFile : content.length : {}", content.length);
+		String downloadDirectory = props.getDownloadedFilePath() + File.separator
+				+ SecurityUtils.getCurrentUserLoginProfileId();
+		String filePath = downloadDirectory + File.separator + fileName;
+		if (content.length != 0) {
+			FileUtils.forceMkdir(new File(downloadDirectory));
+			File serverFile = new File(filePath);
+			BufferedOutputStream stream = new BufferedOutputStream(new FileOutputStream(serverFile));
+			logger.info("FileHandlerClientService : downloadFile : serverFile.exists() : {}", serverFile.exists());
+			logger.info("FileHandlerClientService : downloadFile : serverFile.getAbsolutePath() : {}",
+					serverFile.getAbsolutePath());
+			stream.write(content);
+			stream.close();
+			if (fileName != null) {
+				HttpSession session = request.getSession();
+				session.setAttribute("fileName", fileName);
+			}
+		}
+		logger.info("------FileHandlerClientService : downloadFile : End ---------------- ");
+	}
 
 	public void validateFile(String fileName) throws IOException {
 		ValidateFileExtension(fileName);
@@ -147,11 +157,34 @@ public class FileUploadCommonController {
 		}
 	}
 
-
 	public static String getReverseDateTime(LocalDateTime dateTime) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
 		String formatDateTime = dateTime.format(formatter);
 		return formatDateTime;
+	}
+
+	@PostMapping("/download-file")
+	public void reportDownload(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		HttpSession session = request.getSession();
+		String name = (String) session.getAttribute("fileName");
+		String extension = name.split("\\.")[1];
+		session.removeAttribute("fileName");
+		// getting file
+		File file = new File(props.getDownloadedFilePath() + File.separator
+				+ SecurityUtils.getCurrentUserLoginProfileId() + File.separator + name);
+		InputStream is = new FileInputStream(file);
+		if (extension.equals("pdf"))
+			response.setContentType("application/pdf");
+		if (extension.equals("xlsx"))
+			response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+		response.setHeader("Content-Disposition", "attachment; filename=\"" + name);
+		FileCopyUtils.copy(is, response.getOutputStream());
+		is.close();
+		// delete file on server file system
+		file.delete();
+		// close stream and return to view
+		response.flushBuffer();
 	}
 
 }

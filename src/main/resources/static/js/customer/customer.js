@@ -5,6 +5,7 @@ let PROFILE_GET_URL = BASE_URL + "/get";
 let PROFILE_UPDATE_URL = BASE_URL + "/update";
 let PROFILE_SEARCH_URL = BASE_URL + "/start";
 let PROFILE_DELETE_URL = BASE_URL + "/delete";
+let PROFILE_DOWNLOAD_URL = BASE_URL + "/download";
 
 $(document).on("click", "#btnNotifNew", function(e) {
 	     $("#edit").empty();
@@ -107,105 +108,20 @@ $(document).on("click", "#btnNotifNew", function(e) {
 	
 	
 	
-	
-	/*
-$(document).ready(function() {
-	
-		
-	});
-
-	$(document).on("click", "#pdf,#xlsx", function(e) {
-		var format = this.id;
+$(document).on("click", "#xlsx", function(e) {
 		$.ajax({
 			type: 'POST',
-			url: getURL(PUSH_NOTIFICATION_BASE_URL + "/download-statement"),
-			data: $("#notificationFilter").serialize(),
-			beforeSend: function(xhr) {
-				this.data += '&' + $.param({
-					"format": format
-				});
-			},
+			url: getURL(PROFILE_DOWNLOAD_URL),
+			data: $("#customerProfileFilter").serialize(),
 			success: function(data) {
 				if (data !== "") {
-					postToCanvas(PUSH_NOTIFICATION_BASE_URL + '/download-file');
+					postToCanvas("/ajaxfile" + '/download-file');
 				}
 				else {
-					//var ierror = $('#ierror').val();
 					window.parent.toastr.error('No record available to download');
 				}
 			}
 		});
 
 	});
-
-	
- $(document)
-			.on(
-					"click",
-					".downloadDoc",
-					function(e) {
-						var detailId = $(this).attr(
-								'data-id');
-						$.ajax({
-									type : 'POST',
-									url : getURL("/ajaxfile/download"),
-									data : {
-										'id' : detailId
-									},
-									success : function(data) {
-									var file = data
-												.substring(0,data
-														.lastIndexOf("."));
-									var format = data
-												.substring(data
-														.lastIndexOf(".") + 1);
-										postToCanvas('ajaxfile/downloadDoc/'
-												+ file+'/'+format
-												);
-                                    }
-								});
-					});
-
-
-
-	
-    $(document).on('click', ".deleteDocument", function(e) {
-        var fileName = $(this).attr("fileName");
-        $.ajax({
-            type: "POST",
-            url: getURL("/ajaxfile/delete"),
-            data: {
-                'fileName': fileName
-            },
-            success: function(data) {
-                showFragment($("#uploadedListDiv"), data);
-            }
-
-        });
-    });
-  
-
-    $(document).on('click', ".downloadDocument", function(e) {
-        var fileName = $(this).attr("fileName");
-        var id = $(this).attr("id");
-        $.ajax({
-            type: "POST",
-            url: getURL("/ajaxfile/file-download"),
-            data: {
-                'fileName': fileName,
-                'id': id
-            },
-            success: function(data) {
-              if("error"!=data)
-                postToCanvas('/report-statement/download');
-              else
-				window.parent.toastr.error('No record available to download');
-            }
-
-        });
-    });
-
-
-*/
-
 

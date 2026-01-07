@@ -11,9 +11,6 @@ import com.project.tour.travels.TourTravels.dto.SearchCriteria;
 public interface ICrudService<T> {
 
 	@Transactional(rollbackFor = Exception.class, readOnly = true)
-	public T findAllBySearchTerm(SearchCriteria searchCriteria);
-
-	@Transactional(rollbackFor = Exception.class, readOnly = true)
 	public PageWrapperDTO<T> findBySearchTerm(SearchCriteria searchCriteria, Pageable pageRequest);
 
 	public T create(T entry);

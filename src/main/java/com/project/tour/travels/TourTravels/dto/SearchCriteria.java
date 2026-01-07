@@ -14,10 +14,11 @@ public class SearchCriteria extends AbstractDTO {
 	private String value;
 
 	@DateTimeFormat(iso = ISO.DATE)
-	private LocalDate fromDate;
+	private LocalDate fromDate = LocalDate.now().minusDays(30);
 	@DateTimeFormat(iso = ISO.DATE)
-	private LocalDate toDate;
-	private String userId;
+	private LocalDate toDate = LocalDate.now();
+	private String user;
+	private String reportName;
 
 	public SearchCriteria() {
 		super();
@@ -45,16 +46,6 @@ public class SearchCriteria extends AbstractDTO {
 		this.value = value;
 	}
 
-	public String getValueExpression() {
-		String valueExpression = this.value;
-		if (valueExpression != null) {
-			// if (LIKE.equals(this.operation)) {
-			valueExpression = "%" + this.value + "%";
-			// }
-		}
-		return valueExpression;
-	}
-
 	public LocalDate getFromDate() {
 		return fromDate;
 	}
@@ -71,12 +62,20 @@ public class SearchCriteria extends AbstractDTO {
 		this.toDate = toDate;
 	}
 
-	public String getUserId() {
-		return userId;
+	public String getUser() {
+		return user;
 	}
 
-	public void setUserId(String userId) {
-		this.userId = userId;
+	public void setUser(String user) {
+		this.user = user;
+	}
+
+	public String getReportName() {
+		return reportName;
+	}
+
+	public void setReportName(String reportName) {
+		this.reportName = reportName;
 	}
 
 }

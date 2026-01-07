@@ -20,10 +20,6 @@ public class AdminProfileVo extends AbstractDTO {
 	private String fullName;
 	private String mobileNumber;
 	private String email;
-	@DateTimeFormat(iso = ISO.DATE)
-	private LocalDate effectiveFromDate;
-	@DateTimeFormat(iso = ISO.DATE)
-	private LocalDate effectiveToDate;
 	private List<Long> services = new ArrayList<Long>();
 	private String status;
 
@@ -75,22 +71,6 @@ public class AdminProfileVo extends AbstractDTO {
 		this.email = email;
 	}
 
-	public LocalDate getEffectiveFromDate() {
-		return effectiveFromDate;
-	}
-
-	public void setEffectiveFromDate(LocalDate effectiveFromDate) {
-		this.effectiveFromDate = effectiveFromDate;
-	}
-
-	public LocalDate getEffectiveToDate() {
-		return effectiveToDate;
-	}
-
-	public void setEffectiveToDate(LocalDate effectiveToDate) {
-		this.effectiveToDate = effectiveToDate;
-	}
-
 	public List<Long> getServices() {
 		return services;
 	}
@@ -119,8 +99,7 @@ public class AdminProfileVo extends AbstractDTO {
 	public String toString() {
 		return "AdminProfileVo [id=" + id + ", userId=" + userId + ", newPassword=" + newPassword
 				+ ", newConfirmPassword=" + newConfirmPassword + ", fullName=" + fullName + ", mobileNumber="
-				+ mobileNumber + ", email=" + email + ", effectiveFromDate=" + effectiveFromDate + ", effectiveToDate="
-				+ effectiveToDate + ", services=" + services + ", status=" + status + "]";
+				+ mobileNumber + ", email=" + email + ", services=" + services + ", status=" + status + "]";
 	}
 
 }

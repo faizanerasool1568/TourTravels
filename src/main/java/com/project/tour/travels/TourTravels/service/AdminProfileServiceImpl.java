@@ -2,8 +2,11 @@ package com.project.tour.travels.TourTravels.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageImpl;
@@ -14,26 +17,30 @@ import org.springframework.stereotype.Service;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.project.tour.travels.TourTravels.config.SecurityUtils;
+import com.project.tour.travels.TourTravels.domain.QUserLoginProfile;
 import com.project.tour.travels.TourTravels.domain.UserAccessRight;
 import com.project.tour.travels.TourTravels.domain.UserLoginProfile;
 import com.project.tour.travels.TourTravels.domain.UserProfileInfo;
 import com.project.tour.travels.TourTravels.dto.AdminProfileVo;
-import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.ErrorConstants;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
+import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
 import com.project.tour.travels.TourTravels.mapper.ReportMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserAccessRightRepository;
 import com.project.tour.travels.TourTravels.repo.UserLoginProfileRepository;
 import com.project.tour.travels.TourTravels.repo.UserServiceRepository;
+import com.querydsl.core.types.dsl.BooleanExpression;
 
 import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
 public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo, UserLoginProfileRepository> {
+	private static final Logger LOGGER = LoggerFactory.getLogger(AdminProfileServiceImpl.class);
 
 	@Autowired
 	private UserLoginProfileRepository loginProfileRepository;
@@ -48,11 +55,11 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 	private UserAccessRightRepository userAccessRightRepository;
 
 	@Autowired
-	private HelperService helperService;
+	private ReportsExcelGenerator reportsExcelGenerator;
 
 	@Autowired
 	public AdminProfileServiceImpl() {
-		super("CREATE_ADMIN_USER", AdminProfileServiceImpl.class);
+		super(TOUR_SERVICES_CONSTANTS.CREATE_ADMIN_USER, AdminProfileServiceImpl.class);
 
 	}
 
@@ -68,21 +75,18 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 	}
 
 	@Override
-	public void validate(AdminProfileVo entry, boolean isCreate) throws BusinessException {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
 	public List<FieldErrorVM> isDuplicateRecordExists(AdminProfileVo Entry) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public AdminProfileVo mapEntitiesInToWrapperDTO(SearchCriteria searchCriteria) {
-		// TODO Auto-generated method stub
-		return null;
+		List<FieldErrorVM> errors = new ArrayList<FieldErrorVM>();
+		QUserLoginProfile qUserLoginProfile = QUserLoginProfile.userLoginProfile;
+		BooleanExpression statusExpr = qUserLoginProfile.status.code.in("COMMON_STATUS", "ACTIVE");
+		BooleanExpression userTypeExpr = qUserLoginProfile.userTypeInfo.equalsIgnoreCase("ADMIN");
+		BooleanExpression userIdExpr = qUserLoginProfile.userId.equalsIgnoreCase(Entry.getUserId().toLowerCase());
+		Long count = loginProfileRepository.count(userIdExpr.and(statusExpr).and(userTypeExpr));
+		if (count > 0) {
+			errors.add(new FieldErrorVM(ErrorConstants.DUPLICATE_RECORD, Entry.getClass().getSimpleName(), "userId",
+					ErrorConstants.DUPLICATE_USER_RECORD));
+		}
+		return errors;
 	}
 
 	@Override
@@ -107,12 +111,8 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 
 		}
 		UserProfileInfo userProfileInfo = new UserProfileInfo();
-		userProfileInfo.setEmailAddress(vo.getEmail());
+		userProfileInfo.setEmail(vo.getEmail());
 		userProfileInfo.setMobileNumber(vo.getMobileNumber());
-		userProfileInfo.setValidityStartDate(vo.getEffectiveFromDate());
-		if (vo.getEffectiveToDate() != null)
-			userProfileInfo.setValidityEndDate(vo.getEffectiveToDate());
-		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
 				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
@@ -161,10 +161,8 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 		AdminProfileVo adminProfileVo = new AdminProfileVo();
 		UserLoginProfile loginProfile = loginProfileRepository.findOne(id);
 		BeanUtils.copyProperties(loginProfile, adminProfileVo);
-		adminProfileVo.setMobileNumber(loginProfile.getUserProfileInfo().getMobileNumber());
-		adminProfileVo.setEmail(loginProfile.getUserProfileInfo().getEmailAddress());
-		adminProfileVo.setEffectiveFromDate(loginProfile.getUserProfileInfo().getValidityStartDate());
-		adminProfileVo.setEffectiveToDate(loginProfile.getUserProfileInfo().getValidityEndDate());
+		BeanUtils.copyProperties(loginProfile.getUserProfileInfo(), adminProfileVo);
+		adminProfileVo.setId(loginProfile.getId());
 		List<UserAccessRight> accessRights = userAccessRightRepository.getUserAccessRightByUserLoginProfileId(id,
 				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 		for (UserAccessRight accessRight : accessRights)
@@ -174,8 +172,19 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 
 	@Override
 	public String download(SearchCriteria searchCriteria) {
-		List<AdminProfileVo> reports = reportMapper.getAdminProfileReport(searchCriteria);
-		return null;
+		String fileName = "";
+		@SuppressWarnings("rawtypes")
+		List list = new ArrayList();
+		list = reportMapper.getAdminReportDownload(searchCriteria);
+		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "Email ID", "Status",
+				"Created Date", "Created By");
+		searchCriteria.setReportName(TOUR_SERVICES_CONSTANTS.CREATE_ADMIN_USER);
+		try {
+			fileName = reportsExcelGenerator.generateReport(list, headers, "Admin User Report", searchCriteria);
+		} catch (Exception e) {
+			LOGGER.info("GOT ERROR : ", e);
+		}
+		return fileName;
 	}
 
 }

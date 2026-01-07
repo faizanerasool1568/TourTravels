@@ -10,7 +10,7 @@
 			<div class="form-group">
 				<label><span>First Name</span><span class="mandi"> *</span></label>
 				<input type="text" class="form-control alpha-numeric-with-space"
-					 minlength="5" maxlength="30" placeholder="First Name"
+					 minlength="2" maxlength="30" placeholder="First Name"
 					th:field="*{firstName}"
 					th:attr="data-errormessage-type-mismatch='Please enter First Name',
 					data-errormessage-value-missing='Please Enter First Name'"
@@ -36,7 +36,7 @@
 		<div class="col-sm-6">
 			<div class="form-group">
 				<label><span>Last Name</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" minlength="5"
+					class="form-control alpha-numeric-with-space" minlength="2"
 					maxlength="30" placeholder="Last Name" th:field="*{lastName}"
 					th:attr="data-errormessage-type-mismatch='Please enter Last Name',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
@@ -53,6 +53,7 @@
 				<label>Gender</label> <span class="mandi">*</span> <select
 					placeholder="Select Gender" required="required"
 					class="form-control chosen-select" th:field="${dto.gender.id}">
+					<option value=""></option>
 					<option th:each="gender : ${GENDERS}" th:value="${gender.id}"
 						th:text="${gender.description}"></option>
 				</select>
@@ -93,6 +94,7 @@
 			<div class="form-group">
 				<label>Referred By</label> <select placeholder="Select Referred By"
 					class="form-control chosen-select" th:field="${dto.referredBy.id}">
+					<option value=""></option>
 					<option th:each="value : ${REFER_BY}" th:value="${value.id}"
 						th:text="${value.description}"></option>
 				</select>
@@ -103,7 +105,7 @@
 				<label><span>Street</span><span class="mandi"> *</span></label> <input
 					type="text" class="form-control alpha-numeric-with-space"
 					maxlength="50" minlength="5" placeholder="Street"
-					th:field="*{street}"
+					th:field="*{street}" required="required"
 					th:attr="data-errormessage-type-mismatch='Please enter Street',
 					data-errormessage-value-missing='Please Enter Street'"></input>
 			</div>
@@ -119,6 +121,7 @@
 					placeholder="Select Daily Commuter"
 					class="form-control chosen-select"
 					th:field="${dto.dailyCommuter.id}">
+					<option value=""></option>
 					<option th:each="value : ${DAILY_COMMUTER}"
 						th:value="${value.id}" th:text="${value.description}"></option>
 				</select>

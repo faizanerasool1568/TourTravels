@@ -35,9 +35,6 @@ public class UserLoginProfile extends AbstractEntity {
 	@Column(name = "PASSWORD", nullable = false)
 	private String password;
 
-	@Column(name = "PIN_NUMBER")
-	private String pinNumber;
-
 	@Column(name = "CREATED_DATE")
 	private LocalDateTime createdDate = LocalDateTime.now();
 
@@ -124,14 +121,6 @@ public class UserLoginProfile extends AbstractEntity {
 
 	public void setPassword(String password) {
 		this.password = password;
-	}
-
-	public String getPinNumber() {
-		return pinNumber;
-	}
-
-	public void setPinNumber(String pinNumber) {
-		this.pinNumber = pinNumber;
 	}
 
 	public LocalDateTime getModifiedDate() {

@@ -22,7 +22,10 @@ public class WebAppProperties {
 
 	private String resourceLocations;
 	private String maxEmailCount;
-	private String uploadedFilePath="/home/faizane/tour/upload";
+	private String uploadedFilePath = "/home/faizane/tour/upload";
+	private String downloadedFilePath = "/home/faizane/tour/download";
+
+	private Integer excelRecordSize = 100;
 
 	public String getLoginURL() {
 		return loginURL;
@@ -46,7 +49,6 @@ public class WebAppProperties {
 	public void setDateFormat(String dateFormat) {
 		this.dateFormat = dateFormat;
 	}
-	
 
 	public String getUploadedFilePath() {
 		return uploadedFilePath;
@@ -54,6 +56,22 @@ public class WebAppProperties {
 
 	public void setUploadedFilePath(String uploadedFilePath) {
 		this.uploadedFilePath = uploadedFilePath;
+	}
+
+	public Integer getExcelRecordSize() {
+		return excelRecordSize;
+	}
+
+	public void setExcelRecordSize(Integer excelRecordSize) {
+		this.excelRecordSize = excelRecordSize;
+	}
+
+	public String getDownloadedFilePath() {
+		return downloadedFilePath;
+	}
+
+	public void setDownloadedFilePath(String downloadedFilePath) {
+		this.downloadedFilePath = downloadedFilePath;
 	}
 
 	private final Security security = new Security();

@@ -33,7 +33,7 @@ public class CustomerProfileValidator extends AbstractValidator {
 			ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
 
 			if (!err.hasErrors()) {
-				if (customerProfileVo.getFirstName().length() < 5) {
+				if (customerProfileVo.getFirstName().length() < 2) {
 					err.rejectValue("firstName", "Minimum 5 characters required");
 				}
 				if (customerProfileVo.getFirstName().length() > 30) {
@@ -43,8 +43,9 @@ public class CustomerProfileValidator extends AbstractValidator {
 					err.rejectValue("mobileNumber", "Exactly 10 characters required");
 				}
 				if (customerProfileVo.getWhatsAppNumber().length() != 10) {
-					err.rejectValue("mobileNumber", "Exactly 10 characters required");
+					err.rejectValue("whatsAppNumber", "Exactly 10 characters required");
 				}
+				
 				if (customerProfileVo.getEmail().length() < 5) {
 					err.rejectValue("email", "Minimum 5 characters required");
 				}
@@ -53,8 +54,8 @@ public class CustomerProfileValidator extends AbstractValidator {
 				}
 
 				if (StringUtils.isNotBlank(customerProfileVo.getLastName())
-						&& customerProfileVo.getLastName().length() < 5) {
-					err.rejectValue("lastName", "Minimum 5 characters required");
+						&& customerProfileVo.getLastName().length() < 2) {
+					err.rejectValue("lastName", "Minimum 2 characters required");
 				}
 				if (StringUtils.isNotBlank(customerProfileVo.getLastName())
 						&& customerProfileVo.getLastName().length() > 30) {

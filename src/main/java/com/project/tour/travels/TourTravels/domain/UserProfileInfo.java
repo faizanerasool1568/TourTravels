@@ -19,54 +19,42 @@ public class UserProfileInfo extends AbstractEntity {
 	private String mobileNumber;
 
 	@Column(name = "EMAIL_ADDRESS", nullable = false)
-	private String emailAddress;
-
-	@Column(name = "ADDRESS")
-	private String address;
-
-	@Column(name = "DISTRICT_ID")
-	private Long districtId;
-
-	@Column(name = "CONTRACT_START_DATE")
-	private LocalDate validityStartDate;
-
-	@Column(name = "CONTRACT_END_DATE")
-	private LocalDate validityEndDate;
+	private String email;
 
 	@OneToOne
 	@JoinColumn(name = "AADHAR_ID")
-	private DocumentDetail aadharId;
+	private DocumentDetail aadharDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "PAN_ID")
-	private DocumentDetail panId;
+	private DocumentDetail panDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "DL_ID")
-	private DocumentDetail dlId;
+	private DocumentDetail dlDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "BILL_ID")
-	private DocumentDetail billId;
+	private DocumentDetail billDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "OTHER_FILE_ID")
-	private DocumentDetail otherFileId;
+	private DocumentDetail otherDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "GHUMASTA_ID")
-	private DocumentDetail ghumastaId;
+	private DocumentDetail ghumastaDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "ADVANCE_AMT_FILE_ID")
-	private DocumentDetail advAmtFileId;
+	private DocumentDetail advPayRecpDocumentId;
 
 	@OneToOne
 	@JoinColumn(name = "FULL_AMT_FILE_ID")
-	private DocumentDetail fullAmtFileId;
+	private DocumentDetail fullPayRecpDocumentId;
 
 	@Column(name = "WHATSAPP_NUMBER")
-	private String whatsappNumber;
+	private String whatsAppNumber;
 
 	@OneToOne
 	@JoinColumn(name = "GENDER_ID")
@@ -87,6 +75,68 @@ public class UserProfileInfo extends AbstractEntity {
 	@Column(name = "NEAR_BY")
 	private String nearBy;
 
+	@Column(name = "DATE_OF_JOINING")
+	private LocalDate dateOfJoining;
+
+	@Column(name = "PERM_ROOM_NUMBER")
+	private String permanentRoomNumber;
+
+	@Column(name = "PERM_NAGAR")
+	private String permanentNagar;
+
+	@Column(name = "PERM_PIN_CODE")
+	private String permanentPinCode;
+
+	@Column(name = "PERM_STREET")
+	private String permanentStreet;
+
+	@Column(name = "PERM_NEAR_BY")
+	private String permanentNearBy;
+
+	@OneToOne
+	@JoinColumn(name = "EXPERIENCE_ID")
+	private ConfigurationValue experinceId;
+
+	@OneToOne
+	@JoinColumn(name = "TOURIST_LICENSE_ID")
+	private ConfigurationValue touristLicenseId;
+
+	@Column(name = "COMPANY_NAME")
+	private String companyName;
+
+	@Column(name = "MANAGER_NAME")
+	private String managerName;
+
+	@Column(name = "MANAGER_MOBILE_NUMBER")
+	private String managerMobileNumber;
+
+	@Column(name = "MANAGER_EMAIL")
+	private String managerEmail;
+
+	@Column(name = "COMPANY_SHOP_NUMBER")
+	private String shopNumber;
+
+	@Column(name = "COMPANY_NAGAR")
+	private String companyNagar;
+
+	@Column(name = "COMPANY_PIN_CODE")
+	private String companyPinCode;
+
+	@Column(name = "COMPANY_STREET")
+	private String companyStreet;
+
+	@Column(name = "COMPANY_NEAR_BY")
+	private String companyNearBy;
+
+	@Column(name = "CURRENT_SALARY")
+	private String currentSalary;
+
+	@Column(name = "EXPECTED_SALARY")
+	private String expectedSalary;
+
+	@Column(name = "APPROVED_SALARY")
+	private String approvedSalary;
+
 	public String getMobileNumber() {
 		return mobileNumber;
 	}
@@ -95,116 +145,84 @@ public class UserProfileInfo extends AbstractEntity {
 		this.mobileNumber = mobileNumber;
 	}
 
-	public String getEmailAddress() {
-		return emailAddress;
+	public String getEmail() {
+		return email;
 	}
 
-	public void setEmailAddress(String emailAddress) {
-		this.emailAddress = emailAddress;
+	public void setEmail(String email) {
+		this.email = email;
 	}
 
-	public String getAddress() {
-		return address;
+	public DocumentDetail getAadharDocumentId() {
+		return aadharDocumentId;
 	}
 
-	public void setAddress(String address) {
-		this.address = address;
+	public void setAadharDocumentId(DocumentDetail aadharDocumentId) {
+		this.aadharDocumentId = aadharDocumentId;
 	}
 
-	public Long getDistrictId() {
-		return districtId;
+	public DocumentDetail getPanDocumentId() {
+		return panDocumentId;
 	}
 
-	public void setDistrictId(Long districtId) {
-		this.districtId = districtId;
+	public void setPanDocumentId(DocumentDetail panDocumentId) {
+		this.panDocumentId = panDocumentId;
 	}
 
-	public LocalDate getValidityStartDate() {
-		return validityStartDate;
+	public DocumentDetail getDlDocumentId() {
+		return dlDocumentId;
 	}
 
-	public void setValidityStartDate(LocalDate validityStartDate) {
-		this.validityStartDate = validityStartDate;
+	public void setDlDocumentId(DocumentDetail dlDocumentId) {
+		this.dlDocumentId = dlDocumentId;
 	}
 
-	public LocalDate getValidityEndDate() {
-		return validityEndDate;
+	public DocumentDetail getBillDocumentId() {
+		return billDocumentId;
 	}
 
-	public void setValidityEndDate(LocalDate validityEndDate) {
-		this.validityEndDate = validityEndDate;
+	public void setBillDocumentId(DocumentDetail billDocumentId) {
+		this.billDocumentId = billDocumentId;
 	}
 
-	public DocumentDetail getAadharId() {
-		return aadharId;
+	public DocumentDetail getOtherDocumentId() {
+		return otherDocumentId;
 	}
 
-	public void setAadharId(DocumentDetail aadharId) {
-		this.aadharId = aadharId;
+	public void setOtherDocumentId(DocumentDetail otherDocumentId) {
+		this.otherDocumentId = otherDocumentId;
 	}
 
-	public DocumentDetail getPanId() {
-		return panId;
+	public DocumentDetail getGhumastaDocumentId() {
+		return ghumastaDocumentId;
 	}
 
-	public void setPanId(DocumentDetail panId) {
-		this.panId = panId;
+	public void setGhumastaDocumentId(DocumentDetail ghumastaDocumentId) {
+		this.ghumastaDocumentId = ghumastaDocumentId;
 	}
 
-	public DocumentDetail getDlId() {
-		return dlId;
+	public DocumentDetail getAdvPayRecpDocumentId() {
+		return advPayRecpDocumentId;
 	}
 
-	public void setDlId(DocumentDetail dlId) {
-		this.dlId = dlId;
+	public void setAdvPayRecpDocumentId(DocumentDetail advPayRecpDocumentId) {
+		this.advPayRecpDocumentId = advPayRecpDocumentId;
 	}
 
-	public DocumentDetail getBillId() {
-		return billId;
+	public DocumentDetail getFullPayRecpDocumentId() {
+		return fullPayRecpDocumentId;
 	}
 
-	public void setBillId(DocumentDetail billId) {
-		this.billId = billId;
+	public void setFullPayRecpDocumentId(DocumentDetail fullPayRecpDocumentId) {
+		this.fullPayRecpDocumentId = fullPayRecpDocumentId;
 	}
 
-	public DocumentDetail getOtherFileId() {
-		return otherFileId;
+	public String getWhatsAppNumber() {
+		return whatsAppNumber;
 	}
 
-	public void setOtherFileId(DocumentDetail otherFileId) {
-		this.otherFileId = otherFileId;
-	}
-
-	public DocumentDetail getGhumastaId() {
-		return ghumastaId;
-	}
-
-	public void setGhumastaId(DocumentDetail ghumastaId) {
-		this.ghumastaId = ghumastaId;
-	}
-
-	public DocumentDetail getAdvAmtFileId() {
-		return advAmtFileId;
-	}
-
-	public void setAdvAmtFileId(DocumentDetail advAmtFileId) {
-		this.advAmtFileId = advAmtFileId;
-	}
-
-	public DocumentDetail getFullAmtFileId() {
-		return fullAmtFileId;
-	}
-
-	public void setFullAmtFileId(DocumentDetail fullAmtFileId) {
-		this.fullAmtFileId = fullAmtFileId;
-	}
-
-	public String getWhatsappNumber() {
-		return whatsappNumber;
-	}
-
-	public void setWhatsappNumber(String whatsappNumber) {
-		this.whatsappNumber = whatsappNumber;
+	public void setWhatsAppNumber(String whatsAppNumber) {
+		this.whatsAppNumber = whatsAppNumber;
 	}
 
 	public ConfigurationValue getGenderId() {
@@ -254,4 +272,165 @@ public class UserProfileInfo extends AbstractEntity {
 	public void setNearBy(String nearBy) {
 		this.nearBy = nearBy;
 	}
+
+	public LocalDate getDateOfJoining() {
+		return dateOfJoining;
+	}
+
+	public void setDateOfJoining(LocalDate dateOfJoining) {
+		this.dateOfJoining = dateOfJoining;
+	}
+
+	public ConfigurationValue getExperinceId() {
+		return experinceId;
+	}
+
+	public void setExperinceId(ConfigurationValue experinceId) {
+		this.experinceId = experinceId;
+	}
+
+	public ConfigurationValue getTouristLicenseId() {
+		return touristLicenseId;
+	}
+
+	public void setTouristLicenseId(ConfigurationValue touristLicenseId) {
+		this.touristLicenseId = touristLicenseId;
+	}
+
+	public String getCompanyName() {
+		return companyName;
+	}
+
+	public void setCompanyName(String companyName) {
+		this.companyName = companyName;
+	}
+
+	public String getManagerName() {
+		return managerName;
+	}
+
+	public void setManagerName(String managerName) {
+		this.managerName = managerName;
+	}
+
+	public String getManagerMobileNumber() {
+		return managerMobileNumber;
+	}
+
+	public void setManagerMobileNumber(String managerMobileNumber) {
+		this.managerMobileNumber = managerMobileNumber;
+	}
+
+	public String getManagerEmail() {
+		return managerEmail;
+	}
+
+	public void setManagerEmail(String managerEmail) {
+		this.managerEmail = managerEmail;
+	}
+
+	public String getCompanyNagar() {
+		return companyNagar;
+	}
+
+	public void setCompanyNagar(String companyNagar) {
+		this.companyNagar = companyNagar;
+	}
+
+	public String getCompanyPinCode() {
+		return companyPinCode;
+	}
+
+	public void setCompanyPinCode(String companyPinCode) {
+		this.companyPinCode = companyPinCode;
+	}
+
+	public String getCompanyStreet() {
+		return companyStreet;
+	}
+
+	public void setCompanyStreet(String companyStreet) {
+		this.companyStreet = companyStreet;
+	}
+
+	public String getCompanyNearBy() {
+		return companyNearBy;
+	}
+
+	public void setCompanyNearBy(String companyNearBy) {
+		this.companyNearBy = companyNearBy;
+	}
+
+	public String getCurrentSalary() {
+		return currentSalary;
+	}
+
+	public void setCurrentSalary(String currentSalary) {
+		this.currentSalary = currentSalary;
+	}
+
+	public String getExpectedSalary() {
+		return expectedSalary;
+	}
+
+	public void setExpectedSalary(String expectedSalary) {
+		this.expectedSalary = expectedSalary;
+	}
+
+	public String getApprovedSalary() {
+		return approvedSalary;
+	}
+
+	public void setApprovedSalary(String approvedSalary) {
+		this.approvedSalary = approvedSalary;
+	}
+
+	public String getPermanentRoomNumber() {
+		return permanentRoomNumber;
+	}
+
+	public void setPermanentRoomNumber(String permanentRoomNumber) {
+		this.permanentRoomNumber = permanentRoomNumber;
+	}
+
+	public String getPermanentNagar() {
+		return permanentNagar;
+	}
+
+	public void setPermanentNagar(String permanentNagar) {
+		this.permanentNagar = permanentNagar;
+	}
+
+	public String getPermanentPinCode() {
+		return permanentPinCode;
+	}
+
+	public void setPermanentPinCode(String permanentPinCode) {
+		this.permanentPinCode = permanentPinCode;
+	}
+
+	public String getPermanentStreet() {
+		return permanentStreet;
+	}
+
+	public void setPermanentStreet(String permanentStreet) {
+		this.permanentStreet = permanentStreet;
+	}
+
+	public String getPermanentNearBy() {
+		return permanentNearBy;
+	}
+
+	public void setPermanentNearBy(String permanentNearBy) {
+		this.permanentNearBy = permanentNearBy;
+	}
+
+	public String getShopNumber() {
+		return shopNumber;
+	}
+
+	public void setShopNumber(String shopNumber) {
+		this.shopNumber = shopNumber;
+	}
+
 }

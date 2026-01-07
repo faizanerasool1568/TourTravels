@@ -29,6 +29,9 @@ public class DocumentDetail extends AbstractEntity {
 	@Column(name = "CREATED_BY")
 	private Long createdBy;
 
+	@Column(name = "FILE_NAME")
+	private String fileName;
+
 	public byte[] getFile() {
 		return file;
 	}
@@ -67,6 +70,14 @@ public class DocumentDetail extends AbstractEntity {
 
 	public void setCreatedBy(Long createdBy) {
 		this.createdBy = createdBy;
+	}
+
+	public String getFileName() {
+		return fileName;
+	}
+
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
 	}
 
 }

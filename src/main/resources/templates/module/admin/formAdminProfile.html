@@ -16,11 +16,11 @@
 					required="required"></input>
 			</div>
 			<div class="form-group">
-				<label><span>Full Name</span> <span class="mandi">*</span></label> <input
-					type="text" class="form-control alpha-numeric-with-space"
-					placeholder="Full Name" th:field="*{fullName}" maxlength="30"
-					th:attr="data-errormessage-type-mismatch='Please enter valid Full Name.',data-errormessage-value-missing=
-					'Please enter the Full Name.'"
+				<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="Mobile Number" th:field="*{mobileNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
 					required="required"></input>
 			</div>
 			<div class="form-group ">
@@ -42,6 +42,34 @@
 				</div>
 			</div>
 			<div class="form-group">
+				<label>Services</label> <span class="mandi">*</span> <select
+					placeholder="Select Services" required="required"
+					class="form-control chosen-select" th:field="*{services}" multiple>
+					<option th:each="service : ${SERVICES}" th:value="${service.id}"
+						th:text="${service.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<!--col one-->
+			<div class="form-group">
+				<label><span>Full Name</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					placeholder="Full Name" th:field="*{fullName}" maxlength="30"
+					minlength="1"
+					th:attr="data-errormessage-type-mismatch='Please enter valid Full Name.',data-errormessage-value-missing=
+					'Please enter the Full Name.'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control email" placeholder="Email ID"
+					th:field="*{email}" minlength="5" maxlength="30"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+			</div>
+			<div class="form-group">
 				<label>Confirm Password</label><span class="mandi">*</span> <input
 					type="password" placeholder="Confirm Password"
 					data-dependent-validation="newPassword" id="newConfirmPassword"
@@ -54,49 +82,6 @@
 					<p class="help-block" th:errors="*{newConfirmPassword}">new
 						Password Error</p>
 				</div>
-
-			</div>
-			<div class="form-group">
-				<label>Services</label> <span class="mandi">*</span> <select
-					placeholder="Select Services" required="required"
-					class="form-control chosen-select" th:field="*{services}" multiple>
-					<option th:each="service : ${SERVICES}" th:value="${service.id}"
-						th:text="${service.description}"></option>
-				</select>
-			</div>
-
-		</div>
-		<div class="col-sm-6">
-			<!--col one-->
-			<div class="form-group">
-				<label><span>Mobile Number </span> <span class="mandi">*</span></label>
-				<input type="text" class="form-control only-number"
-					placeholder="Mobile Number" th:field="*{mobileNumber}"
-					th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
-					data-errormessage-value-missing='Please Enter Mobile Number'"
-					required="required"></input>
-			</div>
-			<div class="form-group">
-				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
-					type="text" class="form-control email" placeholder="Email ID"
-					th:field="*{email}"  minlength="5" maxlength="30" required="required"
-					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
-					data-errormessage-value-missing='Please Enter Email'"></input>
-			</div>
-			<div class="form-group">
-				<label>Validity Start Date </label> <span class="small">(dd/mm/yyyy)
-				</span> <span class="mandi">*</span> <input type="date"
-					class="form-control" placeholder="DD/MM/YYYY" required="required"
-					th:attr="name='effectiveFromDate',id='effectiveFromDate',min=*{effectiveFromDate},data-errormessage-value-missing='Please Enter Validity Start Date'"
-					data-errormessage='{"rangeUnderflow": "Validity Start Date should be greater than or equal to Current Date."}'
-					th:value="*{effectiveFromDate}" />
-			</div>
-			<div class="form-group">
-				<label>Validity End Date</label> <span class="small">(dd/mm/yyyy)
-				</span> <input type="date" class="form-control past-date"
-					placeholder="DD/MM/YYYY"
-					th:attr="name='effectiveToDate',id='effectiveToDate',min=*{effectiveFromDate}"
-					th:value="*{effectiveToDate}" />
 			</div>
 		</div>
 	</div>

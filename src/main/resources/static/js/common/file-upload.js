@@ -62,11 +62,11 @@
         });
     });
     
-     $(document).on("change", "#dlUploadFile", function(e) {
+     $(document).on("change", "#uploadDlFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#dlfail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#dlUploadFile").get(0).files;
+            var files = $("#uploadDlFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -94,11 +94,11 @@
         });
     });
     
-     $(document).on("change", "#billUploadFile", function(e) {
+     $(document).on("change", "#uploadbillFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#billfail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#billUploadFile").get(0).files;
+            var files = $("#uploadbillFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -126,11 +126,11 @@
         });
     });
     
-     $(document).on("change", "#ghumastaUploadFile", function(e) {
+     $(document).on("change", "#uploadghumastaFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#ghumastafail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#ghumastaUploadFile").get(0).files;
+            var files = $("#uploadghumastaFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -158,11 +158,11 @@
         });
     });
     
-     $(document).on("change", "#advPayRecpUploadFile", function(e) {
+     $(document).on("change", "#uploadAdvPayRecpFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#advPayRecpfail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#advPayRecpUploadFile").get(0).files;
+            var files = $("#uploadAdvPayRecpFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -190,11 +190,11 @@
         });
     });
     
-     $(document).on("change", "#fullPayRecpUploadFile", function(e) {
+     $(document).on("change", "#uploadfullPayRecpFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#fullPayRecpfail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#fullPayRecpUploadFile").get(0).files;
+            var files = $("#uploadfullPayRecpFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -222,11 +222,11 @@
         });
     });
     
-      $(document).on("change", "#otherUploadFile", function(e) {
+      $(document).on("change", "#uploadOtherFile", function(e) {
 	  var fileName = e.target.files[0].name;
             $("#otherfail").empty();
             var token = $("meta[name='_csrf']").attr("content");
-            var files = $("#otherUploadFile").get(0).files;
+            var files = $("#uploadOtherFile").get(0).files;
             var fileData = new FormData();
             for (var i = 0; i < files.length; i++) {
                 fileData.append("files", files[i]);
@@ -253,3 +253,18 @@
             }            
         });
     });
+    
+    $(document).on("click",".downloadDoc",function(e) {
+		var detailId = $(this).attr('data-id');
+				$.ajax({
+						type : 'POST',
+						url : getURL("/ajaxfile/download"),
+						data : {'id' : detailId },
+						success : function(data) {
+							if (data !== "") { postToCanvas("/ajaxfile" + '/download-file');  }
+				else {
+					window.parent.toastr.error('No record available to download');
+				}
+                              }
+					});
+	});

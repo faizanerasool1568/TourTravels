@@ -1,7 +1,5 @@
 package com.project.tour.travels.TourTravels.validator;
 
-import java.time.LocalDate;
-
 import org.springframework.stereotype.Component;
 import org.springframework.validation.Errors;
 import org.springframework.validation.ValidationUtils;
@@ -30,35 +28,31 @@ public class AdminProfileValidator extends AbstractValidator {
 			ValidationUtils.rejectIfEmpty(err, "fullName", ErrorConstants.REQUIRED_FIELD);
 			ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
 			ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-			ValidationUtils.rejectIfEmpty(err, "effectiveFromDate", ErrorConstants.REQUIRED_FIELD);
 			ValidationUtils.rejectIfEmpty(err, "services", ErrorConstants.REQUIRED_FIELD);
 
 			if (!err.hasErrors()) {
 				if (adminProfileVo.getUserId().length() < 8) {
 					err.rejectValue("userId", "Minimum 8 characters required");
 				}
-				if (adminProfileVo.getUserId().length() > 20) {
-					err.rejectValue("userId", "Maximum 20 characters allowed");
+				if (adminProfileVo.getUserId().length() > 16) {
+					err.rejectValue("userId", "Maximum 16 characters allowed");
 				}
 				if (isCreate) {
 					if (adminProfileVo.getNewPassword().length() < 8) {
 						err.rejectValue("newPassword", "Minimum 8 characters required");
 					}
-					if (adminProfileVo.getNewPassword().length() > 20) {
-						err.rejectValue("newPassword", "Maximum 20 characters allowed");
+					if (adminProfileVo.getNewPassword().length() > 16) {
+						err.rejectValue("newPassword", "Maximum 16 characters allowed");
 					}
 					if (adminProfileVo.getNewConfirmPassword().length() < 8) {
 						err.rejectValue("newConfirmPassword", "Minimum 8 characters required");
 					}
-					if (adminProfileVo.getNewConfirmPassword().length() > 20) {
-						err.rejectValue("newConfirmPassword", "Maximum 20 characters allowed");
-					}
-					if (adminProfileVo.getEffectiveFromDate().isBefore(LocalDate.now())) {
-						err.rejectValue("effectiveFromDate", "Should be today or Future Date");
+					if (adminProfileVo.getNewConfirmPassword().length() > 16) {
+						err.rejectValue("newConfirmPassword", "Maximum 16 characters allowed");
 					}
 				}
-				if (adminProfileVo.getFullName().length() < 8) {
-					err.rejectValue("fullName", "Minimum 8 characters required");
+				if (adminProfileVo.getFullName().length() < 1) {
+					err.rejectValue("fullName", "Minimum 1 characters required");
 				}
 				if (adminProfileVo.getFullName().length() > 20) {
 					err.rejectValue("fullName", "Maximum 20 characters allowed");
@@ -73,10 +67,6 @@ public class AdminProfileValidator extends AbstractValidator {
 					err.rejectValue("email", "Maximum 30 characters allowed");
 				}
 
-				if (adminProfileVo.getEffectiveToDate() != null
-						&& adminProfileVo.getEffectiveToDate().isBefore(LocalDate.now())) {
-					err.rejectValue("effectiveFromDate", "Should be today or Future Date");
-				}
 				if (null == err.getFieldError("services")) {
 					if (null == adminProfileVo.getServices()
 							|| (null != adminProfileVo.getServices() && adminProfileVo.getServices().size() == 0)) {

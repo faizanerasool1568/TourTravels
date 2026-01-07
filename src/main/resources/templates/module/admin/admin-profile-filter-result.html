@@ -13,34 +13,28 @@
 
 		<div th:replace="/module/common/pagination :: pagination"></div>
 
-		<div class="grid_usersetup manage_users">
-			<ul class="list-group">
-				<li th:each="summary : ${page?.content}" class="list-group-item"
-					th:if="${summary.id}!=null">
-					<div class="row">
-						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3 breakAll">
-							<p class="text-muted small">User ID</p>
-							<h5>
-								<a href="javascript:void(0);" id="edit"
-									class="edit-admin-link text-primary"
-									th:attr="data-id=${summary.id}" th:text="${summary.userId}"></a>
-
-							</h5>
-						</div>
-						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3">
-							<p class="text-muted small">Full Name</p>
-							<h5 th:text="${summary.fullName}"></h5>
-						</div>
-						<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3">
-							<p class="text-muted small">Status</p>
-							<h5 th:text="${summary.status}"></h5>
-						</div>
-
-
-					</div>
-				</li>
-			</ul>
+		<div th:if="${page != null and page.getContent()!=null}"
+			class="table-responsive hidden-xs" id="payment-reports">
+			<table id="data" class="table table-striped cust_table">
+				<thead>
+					<tr>
+						<th>User ID</th>
+						<th>Full Name</th>
+						<th>Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="summary : ${page.content}">
+						<td><a href="javascript:void(0);" id="edit"
+							class="edit-admin-link text-primary"
+							th:attr="data-id=${summary.id}" th:text="${summary.userId}"></a></td>
+						<td th:text="${summary.fullName}">4114XXXXX5415</td>
+						<td th:text="${summary.status}">125,000.00</td>
+					</tr>
+				</tbody>
+			</table>
 		</div>
+
 	</div>
 	<div th:if="${page != null and page.getContent()!=null}">
 		<div class="row">

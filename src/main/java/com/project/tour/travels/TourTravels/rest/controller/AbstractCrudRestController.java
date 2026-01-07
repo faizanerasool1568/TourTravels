@@ -66,13 +66,8 @@ public abstract class AbstractCrudRestController<T> {
 			HttpServletRequest request) {
 		LOGGER.info("Finding {} entries by search term: {} and page request: {}", className, searchCriteria,
 				pageRequest);
-		if (request.getParameter("showAll") != null) {
-			T wrapperDTO = crudService.findAllBySearchTerm(searchCriteria);
-			return wrapperDTO;
-		} else {
-			PageWrapperDTO<T> searchResultPage = crudService.findBySearchTerm(searchCriteria, pageRequest);
-			return searchResultPage;
-		}
+		PageWrapperDTO<T> searchResultPage = crudService.findBySearchTerm(searchCriteria, pageRequest);
+		return searchResultPage;
 
 	}
 
