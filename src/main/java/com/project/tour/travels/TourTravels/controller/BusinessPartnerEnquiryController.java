@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.BusinessPartnerEnquiryVali
 @RequestMapping("/businessPartnerEnquiry")
 public class BusinessPartnerEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/businessPartnerEnquiry";
+	private static final String BASE_PAGE_URL = "module/businessPartnerEnquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired BusinessPartnerEnquiryValidator validator;
 	private @Autowired BusinessPartnerEnquiryRestController profileRestController;

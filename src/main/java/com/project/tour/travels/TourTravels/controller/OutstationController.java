@@ -45,7 +45,7 @@ import com.project.tour.travels.TourTravels.validator.OutstationValidator;
 @RequestMapping("/outstation")
 public class OutstationController {
 
-	private static final String BASE_PAGE_URL = "/module/outstation";
+	private static final String BASE_PAGE_URL = "module/outstation";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

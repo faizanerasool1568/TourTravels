@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.HajjUmrahPackageEnquiryVal
 @RequestMapping("/hajjUmrahPackageEnquiry")
 public class HajjUmrahPackageEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/hajjUmrahPackageEnquiry";
+	private static final String BASE_PAGE_URL = "module/hajjUmrahPackageEnquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired HajjUmrahPackageEnquiryValidator validator;
 	private @Autowired HajjUmrahPackageEnquiryRestController profileRestController;

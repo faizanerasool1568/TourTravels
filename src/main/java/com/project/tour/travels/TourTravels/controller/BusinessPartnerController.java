@@ -43,7 +43,7 @@ import com.project.tour.travels.TourTravels.validator.BusinessPartnerValidator;
 @RequestMapping("/businessPartner")
 public class BusinessPartnerController {
 
-	private static final String BASE_PAGE_URL = "/module/businessPartner";
+	private static final String BASE_PAGE_URL = "module/businessPartner";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

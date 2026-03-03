@@ -48,7 +48,7 @@ import com.project.tour.travels.TourTravels.validator.VehicleValidator;
 @RequestMapping("/vehicle")
 public class VehicleController {
 
-	private static final String BASE_PAGE_URL = "/module/vehicle";
+	private static final String BASE_PAGE_URL = "module/vehicle";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

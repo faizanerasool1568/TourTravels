@@ -45,7 +45,7 @@ import com.project.tour.travels.TourTravels.validator.AirportRegisterValidator;
 @RequestMapping("/airportPickDropRegister")
 public class AirportRegisterController {
 
-	private static final String BASE_PAGE_URL = "/module/airport";
+	private static final String BASE_PAGE_URL = "module/airport";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

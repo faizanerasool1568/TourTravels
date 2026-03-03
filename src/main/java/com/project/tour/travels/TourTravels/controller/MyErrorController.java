@@ -26,18 +26,18 @@ public class MyErrorController implements ErrorController {
 			Integer statusCode = Integer.valueOf(status.toString());
 			if (statusCode == HttpStatus.NOT_FOUND.value()) {
 				logger.info("Page not found : {}", request.getRequestURI());
-				return "/error/404";
+				return "error/404";
 			} else if (statusCode == HttpStatus.METHOD_NOT_ALLOWED.value()) {
 				logger.info("Method Not Allowed : {}", request.getRequestURI());
-				return "/error/405";
+				return "error/405";
 			} else if (statusCode == HttpStatus.INTERNAL_SERVER_ERROR.value()) {
 				logger.info("Internal Error : {}", request.getRequestURI());
-				return "/error/500";
+				return "error/500";
 			} else if (statusCode == HttpStatus.BAD_REQUEST.value()) {
 				logger.info("Bad Request : {}", request.getRequestURI());
-				return "/error/500";
+				return "error/500";
 			}
 		}
-		return "/error";
+		return "error";
 	}
 }

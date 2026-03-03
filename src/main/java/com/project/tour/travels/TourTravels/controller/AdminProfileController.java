@@ -43,7 +43,7 @@ import com.project.tour.travels.TourTravels.validator.AdminProfileValidator;
 @RequestMapping("/admin")
 public class AdminProfileController {
 
-	private static final String BASE_PAGE_URL = "/module/admin";
+	private static final String BASE_PAGE_URL = "module/admin";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

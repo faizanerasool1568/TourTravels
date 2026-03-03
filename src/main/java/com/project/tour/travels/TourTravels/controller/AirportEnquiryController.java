@@ -45,7 +45,7 @@ import com.project.tour.travels.TourTravels.validator.AirportEnquiryValidator;
 @RequestMapping("/airportEnquiry")
 public class AirportEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/airport-enquiry";
+	private static final String BASE_PAGE_URL = "module/airport-enquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired AirportEnquiryValidator validator;
 	private @Autowired AirportEnquiryRestController profileRestController;

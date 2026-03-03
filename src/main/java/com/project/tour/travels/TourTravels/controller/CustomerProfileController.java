@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.CustomerProfileValidator;
 @RequestMapping("/customer")
 public class CustomerProfileController {
 
-	private static final String BASE_PAGE_URL = "/module/customer";
+	private static final String BASE_PAGE_URL = "module/customer";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

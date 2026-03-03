@@ -46,7 +46,7 @@ import com.project.tour.travels.TourTravels.validator.BookAppointmentValidator;
 @RequestMapping("/bookAppointment")
 public class BookAppointmentController {
 
-	private static final String BASE_PAGE_URL = "/module/bookAppointment";
+	private static final String BASE_PAGE_URL = "module/bookAppointment";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

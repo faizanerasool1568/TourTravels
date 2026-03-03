@@ -45,7 +45,7 @@ import com.project.tour.travels.TourTravels.validator.SellCarValidator;
 @RequestMapping("/sellCar")
 public class SellCarController {
 
-	private static final String BASE_PAGE_URL = "/module/sellCar";
+	private static final String BASE_PAGE_URL = "module/sellCar";
 	@Autowired
 	private MasterRestController masterRestController;
 	@Autowired

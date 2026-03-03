@@ -191,7 +191,7 @@ public class FileUploadCommonController {
 		model.addAttribute("uploadedPhotolist", fileNames);
 		session.setAttribute("uploadedPhotolist", fileNames);
 		logger.info("-------FileUploadCommonController : multipleFileupload :END----");
-		return "/module/common/photoUpload :: uploadedPhotoListDiv";
+		return "module/common/photoUpload :: uploadedPhotoListDiv";
 	}
 
 	public String fileUpload(MultipartFile multipartFile) throws IOException {
@@ -223,7 +223,7 @@ public class FileUploadCommonController {
 		fileNames.remove(fileName);
 		model.addAttribute("uploadedPhotolist", fileNames);
 		session.setAttribute("uploadedPhotolist", fileNames);
-		return "/module/common/photoUpload :: uploadedPhotoListDiv";
+		return "module/common/photoUpload :: uploadedPhotoListDiv";
 	}
 
 	@PostMapping("/deleteAllPhoto")
@@ -232,7 +232,7 @@ public class FileUploadCommonController {
 		Map<String, CommonDTO> fileNames = new LinkedHashMap<String, CommonDTO>();
 		model.addAttribute("uploadedPhotolist", fileNames);
 		session.setAttribute("uploadedPhotolist", fileNames);
-		return "/module/common/photoUpload :: uploadedPhotoListDiv";
+		return "module/common/photoUpload :: uploadedPhotoListDiv";
 	}
 
 	@PostMapping("/file-downloadPhoto")

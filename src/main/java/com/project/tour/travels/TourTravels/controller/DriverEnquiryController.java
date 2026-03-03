@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.DriverEnquiryValidator;
 @RequestMapping("/driverEnquiry")
 public class DriverEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/driverEnquiry";
+	private static final String BASE_PAGE_URL = "module/driverEnquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired DriverEnquiryValidator validator;
 	private @Autowired DriverEnquiryRestController profileRestController;

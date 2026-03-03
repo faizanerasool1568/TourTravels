@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.HolidayPackageEnquiryValid
 @RequestMapping("/holidayPackageEnquiry")
 public class HolidayPackageEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/holidayPackageEnquiry";
+	private static final String BASE_PAGE_URL = "module/holidayPackageEnquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired HolidayPackageEnquiryValidator validator;
 	private @Autowired HolidayPackageEnquiryRestController profileRestController;

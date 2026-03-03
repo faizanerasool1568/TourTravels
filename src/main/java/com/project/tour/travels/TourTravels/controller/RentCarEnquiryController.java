@@ -42,7 +42,7 @@ import com.project.tour.travels.TourTravels.validator.RentCarEnquiryValidator;
 @RequestMapping("/rentCarEnquiry")
 public class RentCarEnquiryController {
 
-	private static final String BASE_PAGE_URL = "/module/rentCarEnquiry";
+	private static final String BASE_PAGE_URL = "module/rentCarEnquiry";
 	private @Autowired MasterRestController masterRestController;
 	private @Autowired RentCarEnquiryValidator validator;
 	private @Autowired RentCarEnquiryRestController profileRestController;
