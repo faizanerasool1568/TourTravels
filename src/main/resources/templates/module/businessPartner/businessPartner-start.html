@@ -1,0 +1,64 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org"
+	layout:decorate="layout/adminLayout">
+<body>
+	<section class="content" layout:fragment="content">
+		<!--Content Starts Here  -->
+		<div class="row">
+			<!--Row Starts Here-->
+			<div class="col-xs-12 col-sm-7 col-md-7 col-lg-8">
+				<h2 class="module-title"></h2>
+			</div>
+			<div class="col-xs-12 col-sm-5 col-md-5 col-lg-4"></div>
+		</div>
+		<!--Row Ends Here-->
+
+		<!--Page Head Starts Here-->
+		<div class="page_head">
+			<h3>
+				Master Business Partner
+				<div class="pull-right">
+					<button id="btnNotifNew" class="btn btn-default" type="button">
+						<span><i aria-hidden="true" class="fa fa-plus-circle"></i></span>
+						Create Business Partner
+					</button>
+				</div>
+				<div class="clearfix"></div>
+			</h3>
+		</div>
+		<!--Page Head Ends Here-->
+		<br />
+
+		<!-- New -->
+		<div class="modal fade" id="new" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel"></div>
+
+		<div class="modal fade" id="edit" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel"></div>
+		<div class="modal fade" id="show" role="dialog"
+			aria-labelledby="myModalLabel" tabindex="-1"></div>
+
+		<!-- View -->
+		<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel"></div>
+		<div class="panel panel-default">
+			<div th:replace="module/businessPartner/businessPartnerFilter"
+				th:remove="tag"></div>
+			<div class="panel-body">
+				<div
+					th:replace="module/businessPartner/businessPartner-profile-filter-result"
+					th:remove="tag"></div>
+			</div>
+		</div>
+
+		<div class="modal fade " id="view" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel"></div>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/common/businessPartner.js}"></script>
+		<script th:src="@{/js/common/pagination.js}"></script>
+		<script th:src="@{/js/common/file-upload.js}"></script>
+	</th:block>
+</body>
+</html>

@@ -26,6 +26,35 @@ public class WebAppProperties {
 	private String downloadedFilePath = "/home/faizane/tour/download";
 
 	private Integer excelRecordSize = 100;
+	private Integer maxfileUpload = 3;
+	private Integer uploadFilesize = 1024;
+	private Integer uploadVideosize = 1024;
+	
+	
+
+	public Integer getUploadVideosize() {
+		return uploadVideosize;
+	}
+
+	public void setUploadVideosize(Integer uploadVideosize) {
+		this.uploadVideosize = uploadVideosize;
+	}
+
+	public Integer getMaxfileUpload() {
+		return maxfileUpload;
+	}
+
+	public void setMaxfileUpload(Integer maxfileUpload) {
+		this.maxfileUpload = maxfileUpload;
+	}
+
+	public Integer getUploadFilesize() {
+		return uploadFilesize;
+	}
+
+	public void setUploadFilesize(Integer uploadFilesize) {
+		this.uploadFilesize = uploadFilesize;
+	}
 
 	public String getLoginURL() {
 		return loginURL;

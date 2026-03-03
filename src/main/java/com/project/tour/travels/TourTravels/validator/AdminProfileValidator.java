@@ -19,59 +19,57 @@ public class AdminProfileValidator extends AbstractValidator {
 	public void validate(Object obj, Errors err, boolean isCreate) {
 
 		AdminProfileVo adminProfileVo = (AdminProfileVo) obj;
-		if (null == adminProfileVo.getId()) {
-			ValidationUtils.rejectIfEmpty(err, "userId", ErrorConstants.REQUIRED_FIELD);
-			if (isCreate) {
-				ValidationUtils.rejectIfEmpty(err, "newPassword", ErrorConstants.REQUIRED_FIELD);
-				ValidationUtils.rejectIfEmpty(err, "newConfirmPassword", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "userId", ErrorConstants.REQUIRED_FIELD);
+		if (isCreate) {
+			ValidationUtils.rejectIfEmpty(err, "newPassword", ErrorConstants.REQUIRED_FIELD);
+			ValidationUtils.rejectIfEmpty(err, "newConfirmPassword", ErrorConstants.REQUIRED_FIELD);
+		}
+		ValidationUtils.rejectIfEmpty(err, "fullName", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "services", ErrorConstants.REQUIRED_FIELD);
+
+		if (!err.hasErrors()) {
+			if (adminProfileVo.getUserId().length() < 8) {
+				err.rejectValue("userId", "Minimum 8 characters required");
 			}
-			ValidationUtils.rejectIfEmpty(err, "fullName", ErrorConstants.REQUIRED_FIELD);
-			ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
-			ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-			ValidationUtils.rejectIfEmpty(err, "services", ErrorConstants.REQUIRED_FIELD);
+			if (adminProfileVo.getUserId().length() > 16) {
+				err.rejectValue("userId", "Maximum 16 characters allowed");
+			}
+			if (isCreate) {
+				if (adminProfileVo.getNewPassword().length() < 8) {
+					err.rejectValue("newPassword", "Minimum 8 characters required");
+				}
+				if (adminProfileVo.getNewPassword().length() > 16) {
+					err.rejectValue("newPassword", "Maximum 16 characters allowed");
+				}
+				if (adminProfileVo.getNewConfirmPassword().length() < 8) {
+					err.rejectValue("newConfirmPassword", "Minimum 8 characters required");
+				}
+				if (adminProfileVo.getNewConfirmPassword().length() > 16) {
+					err.rejectValue("newConfirmPassword", "Maximum 16 characters allowed");
+				}
+			}
+			if (adminProfileVo.getFullName().length() < 1) {
+				err.rejectValue("fullName", "Minimum 1 characters required");
+			}
+			if (adminProfileVo.getFullName().length() > 20) {
+				err.rejectValue("fullName", "Maximum 20 characters allowed");
+			}
+			if (adminProfileVo.getMobileNumber().length() != 10) {
+				err.rejectValue("mobileNumber", "Exactly 10 characters required");
+			}
+			if (adminProfileVo.getEmail().length() < 5) {
+				err.rejectValue("email", "Minimum 5 characters required");
+			}
+			if (adminProfileVo.getEmail().length() > 30) {
+				err.rejectValue("email", "Maximum 30 characters allowed");
+			}
 
-			if (!err.hasErrors()) {
-				if (adminProfileVo.getUserId().length() < 8) {
-					err.rejectValue("userId", "Minimum 8 characters required");
-				}
-				if (adminProfileVo.getUserId().length() > 16) {
-					err.rejectValue("userId", "Maximum 16 characters allowed");
-				}
-				if (isCreate) {
-					if (adminProfileVo.getNewPassword().length() < 8) {
-						err.rejectValue("newPassword", "Minimum 8 characters required");
-					}
-					if (adminProfileVo.getNewPassword().length() > 16) {
-						err.rejectValue("newPassword", "Maximum 16 characters allowed");
-					}
-					if (adminProfileVo.getNewConfirmPassword().length() < 8) {
-						err.rejectValue("newConfirmPassword", "Minimum 8 characters required");
-					}
-					if (adminProfileVo.getNewConfirmPassword().length() > 16) {
-						err.rejectValue("newConfirmPassword", "Maximum 16 characters allowed");
-					}
-				}
-				if (adminProfileVo.getFullName().length() < 1) {
-					err.rejectValue("fullName", "Minimum 1 characters required");
-				}
-				if (adminProfileVo.getFullName().length() > 20) {
-					err.rejectValue("fullName", "Maximum 20 characters allowed");
-				}
-				if (adminProfileVo.getMobileNumber().length() != 10) {
-					err.rejectValue("mobileNumber", "Exactly 10 characters required");
-				}
-				if (adminProfileVo.getEmail().length() < 5) {
-					err.rejectValue("email", "Minimum 5 characters required");
-				}
-				if (adminProfileVo.getEmail().length() > 30) {
-					err.rejectValue("email", "Maximum 30 characters allowed");
-				}
-
-				if (null == err.getFieldError("services")) {
-					if (null == adminProfileVo.getServices()
-							|| (null != adminProfileVo.getServices() && adminProfileVo.getServices().size() == 0)) {
-						err.rejectValue("services", ErrorConstants.REQUIRED_FIELD);
-					}
+			if (null == err.getFieldError("services")) {
+				if (null == adminProfileVo.getServices()
+						|| (null != adminProfileVo.getServices() && adminProfileVo.getServices().size() == 0)) {
+					err.rejectValue("services", ErrorConstants.REQUIRED_FIELD);
 				}
 			}
 		}

@@ -1,0 +1,275 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
+	<p class="bg-info sub_head" id="messageContent">Personal Details</p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>First Name</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="5" maxlength="30" placeholder="First Name"
+					th:field="*{firstName}"
+					th:attr="data-errormessage-type-mismatch='Please enter First Name without special chars',
+					data-errormessage-value-missing='Please Enter First Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="Mobile Number" th:field="*{mobileNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control email" placeholder="Email ID"
+					th:field="*{email}" minlength="5" maxlength="30"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Last Name</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="5"
+					maxlength="30" placeholder="Last Name" th:field="*{lastName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
+					data-errormessage-value-missing='Please Enter Last Name'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>WhatsApp Number </span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="WhatsApp Number" th:field="*{whatsAppNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid WhatsApp number.',
+					data-errormessage-value-missing='Please Enter WhatsApp Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Gender</label> <span class="mandi">*</span> <select
+					placeholder="Select Gender" required="required"
+					class="form-control chosen-select" th:field="${dto.gender.id}">
+					<option value=""></option>
+					<option th:each="gender : ${GENDERS}" th:value="${gender.id}"
+						th:text="${gender.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<p class="bg-info sub_head" id="messageContent">Current Address</p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Room / Flat Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Room / Flat Number"
+					th:field="*{roomNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter Room / Flat Number without special chars',
+					data-errormessage-value-missing='Please Enter Room / Flat Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Nagar</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="50" minlength="1" placeholder="Nagar"
+					th:field="*{nagar}"
+					th:attr="data-errormessage-type-mismatch='Please enter Nagar without special chars',
+					data-errormessage-value-missing='Please Enter Nagar'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Pin Code</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="20" minlength="1" placeholder="Pin Code"
+					th:field="*{pinCode}"
+					th:attr="data-errormessage-type-mismatch='Please enter Pin Code without special chars',
+					data-errormessage-value-missing='Please Enter Pin Code'"
+					required="required"></input>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Street</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="50" minlength="5" placeholder="Street"
+					th:field="*{street}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Street without special chars',
+					data-errormessage-value-missing='Please Enter Street'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Near By</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					minlength="1" placeholder="Near By" th:field="*{nearBy}"
+					th:attr="data-errormessage-type-mismatch='Please enter Near By without special chars',
+					data-errormessage-value-missing='Please Enter Near By'"></input>
+			</div>
+		</div>
+	</div>
+	<p class="bg-info sub_head" id="messageContent">Permanent Address</p>
+	<p>
+		<label for="same-address"> <input type="checkbox"
+			id="same-address"> Permanent Address same as Current Address
+		</label>
+	</p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Room / Flat Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Room / Flat Number"
+					th:field="*{permanentRoomNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter Room / Flat Number without special chars',
+					data-errormessage-value-missing='Please Enter Room / Flat Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Nagar</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="50" minlength="1" placeholder="Nagar"
+					th:field="*{permanentNagar}"
+					th:attr="data-errormessage-type-mismatch='Please enter Nagar without special chars',
+					data-errormessage-value-missing='Please Enter Nagar'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Pin Code</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="20" minlength="1" placeholder="Pin Code"
+					th:field="*{permanentPinCode}"
+					th:attr="data-errormessage-type-mismatch='Please enter Pin Code without special chars',
+					data-errormessage-value-missing='Please Enter Pin Code'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Referred By</label> <select placeholder="Select Referred By"
+					class="form-control chosen-select" th:field="${dto.referredBy.id}">
+					<option value=""></option>
+					<option th:each="value : ${REFER_BY}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Street</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="50" minlength="5" placeholder="Street"
+					th:field="*{permanentStreet}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Street without special chars',
+					data-errormessage-value-missing='Please Enter Street'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Near By</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					minlength="1" placeholder="Near By" th:field="*{permanentNearBy}"
+					th:attr="data-errormessage-type-mismatch='Please enter Near By without special chars',
+					data-errormessage-value-missing='Please Enter Near By'"></input>
+			</div>
+			<div class="form-group">
+				<label>Experience</label> <span class="mandi">*</span> <select
+					placeholder="Select Experience" required="required"
+					class="form-control chosen-select"
+					onchange="getOptionsByExperience()" id="experience"
+					th:field="${dto.experience.code}">
+					<option value=""></option>
+					<option th:each="value : ${EXPERIENCE}" th:value="${value.code}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<div id="experienceDiv">
+		<div th:replace="module/businessPartner/experienceDetail"
+			th:remove="tag"></div>
+	</div>
+	<div>
+		<p class="bg-info sub_head" id="messageContent">Agreement Detail</p>
+		<div class="row">
+			<div class="col-sm-6">
+				<div class="form-group">
+					<label><span>Agreement ID</span></label> <input type="text"
+						class="form-control alpha-numeric-with-space" maxlength="30"
+						minlength="1" placeholder="Agreement ID" th:field="*{agreementId}"
+						th:attr="data-errormessage-type-mismatch='Please enter Agreement ID',
+					data-errormessage-value-missing='Please Enter Agreement ID'"></input>
+				</div>
+				<div class="form-group">
+					<label><span>Agreement Amount</span></label> <input type="number"
+						class="form-control amount" min="1.0"
+						placeholder="Agreement Amount" th:field="*{agreementAmount}"
+						th:attr="data-errormessage-type-mismatch='Please enter Agreement Amount',
+					data-errormessage-value-missing='Please Enter Agreement Amount'"></input>
+				</div>
+				<div class="form-group">
+					<label>Locking Period</label> <select
+						placeholder="Select Locking Period"
+						class="form-control chosen-select"
+						th:field="${dto.lockingPeriod.id}">
+						<option value=""></option>
+						<option th:each="value : ${LOCKING_PERIOD}" th:value="${value.id}"
+							th:text="${value.description}"></option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Company Notice Period</label> <select
+						placeholder="Select Company Notice Period"
+						class="form-control chosen-select"
+						th:field="${dto.companyNoticePeriod.id}">
+						<option value=""></option>
+						<option th:each="value : ${COMPANY_NOTICE_PERIOD}"
+							th:value="${value.id}" th:text="${value.description}"></option>
+					</select>
+				</div>
+			</div>
+			<div class="col-sm-6">
+				<div class="form-group">
+					<label> Agreement Date </label> <input type="date"
+						class="form-control" placeholder="DD/MM/YYYY"
+						th:field="${dto.dateOfAgreement}"
+						th:attr="data-errormessage-value-missing='Please Select Agreement Date'"></input>
+				</div>
+				<div class="form-group">
+					<label>Agreement Reviewer</label> <select
+						placeholder="Select Agreement Reviewer"
+						class="form-control chosen-select"
+						th:field="${dto.agreementReviewer.id}">
+						<option value=""></option>
+						<option th:each="value : ${AGREEMENT_REVIEWER}"
+							th:value="${value.id}" th:text="${value.description}"></option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Breaking Penalty</label> <select
+						placeholder="Select Breaking Penalty"
+						class="form-control chosen-select"
+						th:field="${dto.breakingPenalty.id}">
+						<option value=""></option>
+						<option th:each="value : ${BREAKING_PENALTY}"
+							th:value="${value.id}" th:text="${value.description}"></option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Partner Notice Period</label> <select
+						placeholder="Select Partner Notice Period"
+						class="form-control chosen-select"
+						th:field="${dto.partnerNoticePeriod.id}">
+						<option value=""></option>
+						<option th:each="value : ${PARTNER_NOTICE_PERIOD}"
+							th:value="${value.id}" th:text="${value.description}"></option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--<div th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther)">-->
+	<p class="bg-info sub_head" id="messageContent">Attachments</p>
+	<div
+		th:replace="module/common/attachments :: attachments(true, true,true,true,true,false,false,true,false)"></div>
+	<div th:replace="module/common/comments_reminder :: reminder"></div>
+</body>
+</html>
+

@@ -5,7 +5,6 @@ import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -29,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.CodeAndDescriptionDTO;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
@@ -54,7 +54,6 @@ public class TourTravelPartnerController {
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
 	public String startPage(ModelMap model) {
-		model.addAttribute("pageTitle", "Create Tour & Travel Partner");
 		model.addAttribute("dto", new SearchCriteria());
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
@@ -65,12 +64,15 @@ public class TourTravelPartnerController {
 	@RequestMapping(value = "/new", method = { RequestMethod.POST, RequestMethod.GET })
 	public String newPage(Model model, HttpSession session) {
 		model.addAttribute("dto", new TourTravelPartnerProfileVo());
+		model.addAttribute("pageTitle", "Create Tour & Travel Partner");
 		model.addAttribute("isEdit", false);
 		model.addAttribute("GENDERS", masterRestController.getDetails(new MasterDetailVo("GENDERS")).getDetails());
 		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
 		model.addAttribute("EXPERIENCE",
 				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
-		return BASE_PAGE_URL + "/createJariaPartnerProfile :: create";
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/createJariaPartnerProfile";
 	}
 
 	@RequestMapping(value = "/create", method = { RequestMethod.POST, RequestMethod.GET })
@@ -93,7 +95,7 @@ public class TourTravelPartnerController {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@RequestMapping(value = "/filter", method = { RequestMethod.POST, RequestMethod.GET })
 	public String summary(@ModelAttribute SearchCriteria dto, @PageableDefault(size = 5) Pageable pageRequest,
-			BindingResult result, ModelMap model, HttpServletRequest request, Locale locale) {
+			BindingResult result, ModelMap model, HttpServletRequest request) {
 		String returnPage = BASE_PAGE_URL + "/jariaPartner-start";
 		validate(dto, result);
 		if (result.hasErrors()) {
@@ -128,10 +130,14 @@ public class TourTravelPartnerController {
 		TourTravelPartnerProfileVo vo = profileRestController.findById(dto);
 		model.addAttribute("dto", vo);
 		model.addAttribute("isEdit", true);
+		model.addAttribute("pageTitle", "Edit Tour & Travel Partner");
 		model.addAttribute("GENDERS", masterRestController.getDetails(new MasterDetailVo("GENDERS")).getDetails());
 		model.addAttribute("EXPERIENCE",
 				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
-		return BASE_PAGE_URL + "/editJariaPartnerProfile :: edit";
+		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/editJariaPartnerProfile";
 	}
 
 	@RequestMapping(value = "/update", method = { RequestMethod.POST, RequestMethod.GET })
@@ -168,5 +174,13 @@ public class TourTravelPartnerController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+
+	@PostMapping(value = "/getFragmentByType")
+	public String getFragmentByType(@Valid String code, ModelMap model) {
+		TourTravelPartnerProfileVo outstationVo = new TourTravelPartnerProfileVo();
+		outstationVo.setExperience(new CodeAndDescriptionDTO(1l, code));
+		model.addAttribute("dto", outstationVo);
+		return BASE_PAGE_URL + "/experienceDetail";
 	}
 }

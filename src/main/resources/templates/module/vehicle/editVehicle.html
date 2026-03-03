@@ -1,0 +1,436 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="layout/adminLayout">
+<body>
+	<section class="content" layout:fragment="list-of-items">
+
+		<form name="frmUpdate" id="frmUpdate" th:action="@{/save}"
+			method="post" th:object="${dto}" class="ws-validate">
+			<input type="hidden" th:field="*{id}"></input>
+			<div id="ajaxError"></div>
+			<div class="panel panel-default">
+				<div class="panel-body">
+					<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
+					<p class="bg-info sub_head" id="messageContent">Vehicle
+						Registration</p>
+					<div class="row">
+						<div class="col-sm-6">
+							<div class="form-group">
+								<label>Vehicle Type</label> <span class="mandi">*</span> <select
+									placeholder="Select Vehicle Type" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.vehicleType.id}">
+									<option value=""></option>
+									<option th:each="value : ${VEHICLE_TYPE}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label><span>Vehicle Number</span><span class="mandi">
+										*</span></label> <input type="text"
+									class="form-control alpha-numeric-with-space" maxlength="30"
+									minlength="1" placeholder="Vehicle Number" readonly="readonly"
+									th:field="*{vehicleNumber}"
+									th:attr="data-errormessage-type-mismatch='Please enter Vehicle Number',
+					data-errormessage-value-missing='Please Enter Vehicle Number'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label>Month</label> <span class="mandi">*</span> <select
+									placeholder="Select Month" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.month.description}">
+									<option value=""></option>
+									<option th:each="value : ${VEHICLE_MONTH}"
+										th:value="${value.description}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Registration Date<span class="mandi"> *</span></label> <input
+									type="date" class="form-control" required="required"
+									th:attr="data-errormessage-value-missing='Please Select Registration Date'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									th:field="*{registrationDate}" />
+							</div>
+							<div class="form-group">
+								<label>Number of Owner</label> <span class="mandi">*</span> <select
+									placeholder="Select Number of Owner" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.numberOfOwner.id}">
+									<option value=""></option>
+									<option th:each="value : ${OWNERS}" th:value="${value.id}"
+										th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label><span>Seller Name</span><span class="mandi">
+										*</span></label> <input type="text"
+									class="form-control alpha-numeric-with-space" maxlength="50"
+									minlength="1" placeholder="Seller Name"
+									th:field="*{sellerName}"
+									th:attr="data-errormessage-type-mismatch='Please enter Seller Name',
+					data-errormessage-value-missing='Please Enter Seller Name'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label><span>Vehicle Price</span></label> <input type="text"
+									class="form-control alpha-numeric-with-space" maxlength="20"
+									minlength="1" placeholder="Vehicle Price"
+									th:field="*{vehiclePrice}"
+									th:attr="data-errormessage-type-mismatch='Please enter Vehicle Price',
+					data-errormessage-value-missing='Please Enter Vehicle Price'"></input>
+							</div>
+							<div class="form-group">
+								<label>Insurance Provider</label> <select
+									placeholder="Select Insurance Provider"
+									class="form-control chosen-select"
+									th:field="${dto.insuranceProvider.id}">
+									<option value=""></option>
+									<option th:each="value : ${INSURANCE_PROVIDER}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+						</div>
+						<div class="col-sm-6">
+							<div class="form-group">
+								<label><span>Model Number</span></label> <input type="text"
+									class="form-control alpha-numeric-with-space" minlength="2"
+									maxlength="30" placeholder="Model Number"
+									th:field="*{modelNumber}"
+									th:attr="data-errormessage-type-mismatch='Please enter Model Number',
+					data-errormessage-value-missing='Please Enter Model Number'"></input>
+							</div>
+							<div class="form-group">
+								<label><span>Chesis Number</span></label> <input type="text"
+									class="form-control alpha-numeric-with-space" minlength="2"
+									maxlength="30" placeholder="Chesis Number"
+									th:field="*{chesisNumber}"
+									th:attr="data-errormessage-type-mismatch='Please enter Chesis Number',
+					data-errormessage-value-missing='Please Enter Chesis Number'"></input>
+							</div>
+							<div class="form-group">
+								<label>Year</label> <span class="mandi">*</span> <select
+									placeholder="Select Year" required="required"
+									class="form-control chosen-select" th:field="${dto.year.id}">
+									<option value=""></option>
+									<option th:each="value : ${YEARS}" th:value="${value.id}"
+										th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Brand Type</label> <span class="mandi">*</span> <select
+									placeholder="Select Brand Type" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.brandType.id}">
+									<option value=""></option>
+									<option th:each="value : ${VEHICLE_BRAND}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Ownership</label> <span class="mandi">*</span> <select
+									placeholder="Select Ownership" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.ownership.id}">
+									<option value=""></option>
+									<option th:each="value : ${OWNERSHIP}" th:value="${value.id}"
+										th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+								<input type="text" class="form-control only-number"
+									placeholder="Mobile Number" th:field="*{mobileNumber}"
+									th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+									required="required"></input>
+							</div>
+							<div class="form-group">
+								<label>Payment Type</label> <select
+									placeholder="Select Payment Type"
+									class="form-control chosen-select"
+									th:field="${dto.paymentType.id}">
+									<option value=""></option>
+									<option th:each="value : ${PAYMENT_METHOD}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Insurance Type</label> <select
+									placeholder="Select Insurance Type"
+									class="form-control chosen-select"
+									th:field="${dto.insuranceType.id}">
+									<option value=""></option>
+									<option th:each="value : ${INSURANCE_TYPES}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Insurance Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Insurance Valid From'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "insuranceEndDate", "prop": "max"}'
+									th:field="*{insuranceStartDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Insurance Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Insurance Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "insuranceStartDate", "prop": "min"}'
+									th:field="*{insuranceEndDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.insuranceFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.insuranceUploadFile}"
+									id="uploadInsuranceFile" class="form-control"
+									placeholder="Upload..." onclick="this.value=null;"></input>
+								</span> <span> </span> <span class="btn btn-info downloadDoc"
+									th:if="${dto.insuranceFileName}"
+									th:attr="data-id=${dto.insuranceDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span><span id="insuranceSuccess" th:text="${dto.insuranceFileName}"></span>
+								<br /> <span id="insurancefail"
+									style="display: none; color: red;"></span> <br /> <span
+									th:unless="${dto.insuranceFileName}" class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>PUC Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select PUC Valid From'"
+									data-dependent-validation='{"from": "pucEndDate", "prop": "max"}'
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									th:field="*{pucStartDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>PUC Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select PUC Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "pucStartDate", "prop": "min"}'
+									th:field="*{pucEndDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.pucFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.pucUploadFile}" id="uploadPucFile"
+									class="form-control" placeholder="Upload..."
+									onclick="this.value=null;"></input>
+								</span> <span> </span> <span class="btn btn-info downloadDoc"
+									th:if="${dto.pucFileName}"
+									th:attr="data-id=${dto.pucDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span><span id="pucSuccess" th:text="${dto.pucFileName}"></span> <br />
+								<span id="pucfail" style="display: none; color: red;"></span> <br />
+								<span th:unless="${dto.pucFileName}" class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Road Tax Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Road Tax Valid From'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "roadTaxEndDate", "prop": "max"}'
+									th:field="*{roadTaxStartDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Road Tax Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Road Tax Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "roadTaxStartDate", "prop": "min"}'
+									th:field="*{roadTaxEndDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.roadTaxFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.roadTaxUploadFile}"
+									id="uploadRoadTaxFile" class="form-control"
+									placeholder="Upload..." onclick="this.value=null;"></input>
+								</span> <span> </span><span class="btn btn-info downloadDoc"
+									th:if="${dto.roadTaxFileName}"
+									th:attr="data-id=${dto.roadTaxDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span> <span id="roadTaxSuccess" th:text="${dto.roadTaxFileName}"></span>
+								<br /> <span id="roadTaxfail"
+									style="display: none; color: red;"></span> <br /> <span
+									th:unless="${dto.roadTaxFileName}" class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Fitness Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Fitness Valid From'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "fitnessEndDate", "prop": "max"}'
+									th:field="*{fitnessStartDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Fitness Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Fitness Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "fitnessStartDate", "prop": "min"}'
+									th:field="*{fitnessEndDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.fitnessFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.fitnessUploadFile}"
+									id="uploadFitnessFile" class="form-control"
+									placeholder="Upload..." onclick="this.value=null;"></input>
+								</span> <span> </span><span class="btn btn-info downloadDoc"
+									th:if="${dto.fitnessFileName}"
+									th:attr="data-id=${dto.fitnessDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span><span id="fitnessSuccess" th:text="${dto.fitnessFileName}"></span>
+								<br /> <span id="fitnessfail"
+									style="display: none; color: red;"></span> <br /> <span
+									th:unless="${dto.fitnessFileName}" class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>CNG KIT Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select CNG KIT Valid From'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "cngKitEndDate", "prop": "max"}'
+									th:field="*{cngKitStartDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>CNG KIT Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select CNG KIT Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "cngKitStartDate", "prop": "min"}'
+									th:field="*{cngKitEndDate}" /> <br />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.cngKitFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.cngKitUploadFile}"
+									id="uploadCngKitFile" class="form-control"
+									placeholder="Upload..." onclick="this.value=null;"></input>
+								</span> <span> </span> <span class="btn btn-info downloadDoc"
+									th:if="${dto.cngKitFileName}"
+									th:attr="data-id=${dto.cngKitDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span> <br /> <span id="cngKitSuccess"
+									th:text="${dto.cngKitFileName}"></span> <br /> <span
+									id="cngKitfail" style="display: none; color: red;"></span> <br />
+								<span th:unless="${dto.cngKitFileName}" class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Permit Valid From</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Permit Valid From'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "permitEndDate", "prop": "max"}'
+									th:field="*{permitStartDate}" />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label>Permit Valid To</label> <input type="date"
+									class="form-control"
+									th:attr="data-errormessage-value-missing='Please Select Permit Valid To'"
+									placeholder="DD/MM/YYYY" autocomplete="off"
+									data-dependent-validation='{"from": "permitStartDate", "prop": "min"}'
+									th:field="*{permitEndDate}" />
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="form-group">
+								<label><span>Receipt</span></label> <br /> <input type="hidden"
+									th:field="${dto.permitFileName}"> <span
+									class="btn btn-success fileinput-button"> <i
+									class="glyphicon glyphicon-file"></i> <span>Attach</span><input
+									type="file" th:field="${dto.permitUploadFile}"
+									id="uploadPermitFile" class="form-control"
+									placeholder="Upload..." onclick="this.value=null;"></input>
+								</span> <span> </span><span class="btn btn-info downloadDoc"
+									th:if="${dto.permitFileName}"
+									th:attr="data-id=${dto.permitDocumentId}"> <i
+									class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+								</span> <span id="permitSuccess" th:text="${dto.permitFileName}"></span>
+								<br /> <span id="permitfail" style="display: none; color: red;"></span>
+								<br /> <span th:unless="${dto.permitFileName}"
+									class="text-primary"></span>
+							</div>
+						</div>
+					</div>
+					<!--<div th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther,showTransferCopy)">-->
+					<p class="bg-info sub_head" id="messageContent">Attachments</p>
+					<div
+						th:replace="module/common/attachments :: attachments(true,false,false,false,false,false,false,false,true)"></div>
+					<div th:replace="module/common/comments_reminder :: reminder"></div>
+					<div th:replace="module/common/updateButtons"></div>
+				</div>
+			</div>
+		</form>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/common/vehicle.js}"></script>
+		<script th:src="@{/js/common/file-upload.js}"></script>
+	</th:block>
+</body>
+</html>
+
+
+
+

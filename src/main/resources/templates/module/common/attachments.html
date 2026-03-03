@@ -1,5 +1,5 @@
 <div
-	th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther)">
+	th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther,showTransferCopy)">
 	<div class="row">
 		<div th:if="${showAadhar}">
 			<div class="form-group col-sm-6">
@@ -144,6 +144,25 @@
 				</span> <br /> <span id="otherSuccess" th:text="${dto.otherFileName}"></span>
 				<br /> <span id="otherfail" style="display: none; color: red;"></span>
 				<br /> <span th:unless="${dto.otherFileName}" class="text-primary"></span>
+			</div>
+		</div>
+		<div th:if="${showTransferCopy}">
+			<div class="form-group col-sm-6">
+				<label><span>Upload Transfer Copy</span></label><br /> <input
+					type="hidden" th:field="${dto.transferCopyFileName}"> <span
+					class="btn btn-success fileinput-button"> <i
+					class="glyphicon glyphicon-file"></i> <span>Attach Transfer
+						Copy </span><input type="file" th:field="${dto.transferCopyFileName}"
+					id="uploadTransferCopy" class="form-control"
+					placeholder="Upload..." onclick="this.value=null;"></input>
+				</span> <span> </span><span class="btn btn-info downloadDoc"
+					th:if="${dto.transferCopyFileName}"
+					th:attr="data-id=${dto.transferCopyDocumentId}"> <i
+					class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+				</span> <br /> <span id="transferCopySuccess"
+					th:text="${dto.transferCopyFileName}"></span> <br /> <span
+					id="transferCopyfail" style="display: none; color: red;"></span> <br />
+				<span th:unless="${dto.otherFileName}" class="text-primary"></span>
 			</div>
 		</div>
 	</div>

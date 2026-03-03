@@ -6,21 +6,15 @@ let PROFILE_UPDATE_URL = BASE_URL + "/update";
 let PROFILE_SEARCH_URL = BASE_URL + "/start";
 let PROFILE_DELETE_URL = BASE_URL + "/delete";
 let PROFILE_DOWNLOAD_URL = BASE_URL + "/download";
+let PROFILE_TYPE_OPTIONS_URL=BASE_URL + "/getFragmentByType";
 
 $(document).on("click", "#btnNotifNew", function(e) {
-	     $("#edit").empty();
-		$.ajax({
-			type: 'POST',
-			url: getURL(PROFILE_NEW_URL),
-			processData: false,
-			contentType: false,
-			success: function(data) {
-				showModal($('#myModal'), data);
-				getFocused($("#myModal"));
-				$('.chosen-select').trigger('chosen:updated');
-			}
-		});
+	            postToCanvas(PROFILE_NEW_URL);
 	});
+	$(document).on("click", "#btnCancel", function(e) {
+		postToCanvas(PROFILE_SEARCH_URL);
+	});
+	
 	
 	$(document).on("click", "#btnCreate", function(e) {
 		
@@ -38,18 +32,9 @@ $(document).on("click", "#btnNotifNew", function(e) {
 	});
 	
 	$(document).on("click", ".edit-admin-link", function(e) {
-	     $("#myModal").empty(); 
-	     $('#edit').html("");
-		var id = $(this).data("id");
-			$.ajax({
-				type: 'POST',
-				url: getURL(PROFILE_GET_URL),
-				data: { 'id': id },
-				success: function(data) {
-					showModal($("#edit"), data);
-					getFocused($("#edit"));
-				}
-			});
+	    postToCanvasJson(PROFILE_GET_URL, {
+		'id': $(this).data("id")
+	});
 	});
 	
 	$(document).on("click", "#btnUpdate", function(e) {
@@ -138,4 +123,19 @@ $(document).on("click", "#btnNotifNew", function(e) {
         }
 	});
 	
+function getOptionsByExperience(){
+    $("#experienceDiv").empty();
+	var userType = $("#experience").val();
+	console.log(userType)
+	$.ajax({
+			type: 'POST',
+			url: getURL(PROFILE_TYPE_OPTIONS_URL),
+			data: {
+				'code': userType
+			},
+			success: function(data) {
+				showFragment($('#experienceDiv'),data);
+			}
+	});
+}
 	

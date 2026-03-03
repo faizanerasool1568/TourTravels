@@ -1,7 +1,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	xmlns:th="http://www.thymeleaf.org"
-	layout:decorate="/layout/adminLayout">
+	layout:decorate="layout/adminLayout">
 <body>
 	<section class="content" layout:fragment="content">
 		<!--Content Starts Here  -->
@@ -43,9 +43,9 @@
 		<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
 			aria-labelledby="myModalLabel"></div>
 		<div class="panel panel-default">
-			<div th:replace="/module/admin/adminFilter" th:remove="tag"></div>
+			<div th:replace="module/admin/adminFilter" th:remove="tag"></div>
 			<div class="panel-body">
-				<div th:replace="/module/admin/admin-profile-filter-result"
+				<div th:replace="module/admin/admin-profile-filter-result"
 					th:remove="tag"></div>
 			</div>
 		</div>

@@ -1,0 +1,25 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label>Airport Pickup Type</label> <span class="mandi">* </span> <select
+					class="form-control chosen-select" onchange="getOptionsByType()"
+					th:field="${dto.type.code}" data-placeholder="Airport Pickup Type"
+					id="userType" autocomplete="off" required="required">
+					<option value=""></option>
+					<option th:each="value : ${AIRPORT_TYPES}" th:value="${value.code}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<div id="airportTypeDiv">
+		<div th:replace="module/airport/formAirport" th:remove="tag"></div>
+	</div>
+</body>
+</html>
+

@@ -9,6 +9,40 @@ var skipPwd = $("meta[name='skipPwd']").attr("content")
 localStorage.removeItem("skipPwd");
 localStorage.setItem("activeLang", activeLang);
 
+
+function postToCanvasPre(path) {
+	// formMenu is in layout.html
+	var form = $('#formMenu');
+	form.attr('action', getURL(path));
+	form.attr('method', "post");
+	form.submit();
+}
+
+function validatePassword() {
+    const password = document.getElementById("newPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    const regex = /^[A-Z](?=.*\d)[A-Za-z\d]{7,}$/;
+
+    if (!regex.test(password)) {
+        alert(
+            "Password rules:\n" +
+            "- First character must be uppercase\n" +
+            "- Must contain at least one digit\n" +
+            "- Minimum 8 characters"
+        );
+        return false;
+    }
+
+    if (password !== confirm) {
+        document.getElementById("confirmError").innerText =
+            "Passwords do not match";
+        return false;
+    }
+
+    return true;
+}
+
 var title = 'There was no activity for a while';
 var message = 'Would you like to stay connected?';
 var logoutButton = "Logout";
@@ -1895,21 +1929,6 @@ $('.panel-collapse').on('show.bs.collapse', function () {
 });
 
 
- $(document).on("click", "#switchLang", function(e) {
-  		var pathname = window.location.pathname;
-  		var lang=$(this).attr("lang");
-  		//var url='/prelogin/switch-locale'+"?lang="+lang+"&preUrl="+pathname;
-  		let searchParams = new URLSearchParams(window.location.search);
-  		let token = searchParams.get('token');
-  		var url;
-  		if(searchParams.has('token')) {
-  			url='/prelogin/switch-locale'+"?lang="+lang+"&preUrl="+pathname+"&token="+token;
-  		}else{
-  			url='/prelogin/switch-locale'+"?lang="+lang+"&preUrl="+pathname;
-  		}
-  		postToCanvas(url);
-  		
-});
 
 
 
@@ -1923,18 +1942,6 @@ $(document).ready(function () {
     })
 });
 
-
-$(document).on("click", "#switchLangEn", function(e) {
-  		 var url='/prelogin/change-session-language'+"?sessionlang=en_US";
-  		postToCanvas(url);
-  		
-});
-
-$(document).on("click", "#switchLangAr", function(e) {
-  		 var url='/prelogin/change-session-language'+"?sessionlang=ar_SA";
-  		postToCanvas(url);
-  		
-});
 
 
 

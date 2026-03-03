@@ -12,13 +12,10 @@ import org.springframework.data.domain.Persistable;
 @MappedSuperclass
 public abstract class AbstractEntity implements Persistable<Long> {
 
-	private static final long serialVersionUID = -5554308939380869754L;
-
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "idgen")	
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "idgen")
 	@Column(name = "ID")
 	private Long id;
-
 
 	/*
 	 * (non-Javadoc)
@@ -32,18 +29,15 @@ public abstract class AbstractEntity implements Persistable<Long> {
 	/**
 	 * Sets the id of the entity.
 	 *
-	 * @param id
-	 *            the id to set
+	 * @param id the id to set
 	 */
 	public void setId(final Long id) {
 		this.id = id;
 	}
 
-	
-
 	/**
-	 * Must be {@link Transient} in order to ensure that no JPA provider
-	 * complains because of a missing setter.
+	 * Must be {@link Transient} in order to ensure that no JPA provider complains
+	 * because of a missing setter.
 	 *
 	 * @see DATAJPA-622
 	 * @see org.springframework.data.domain.Persistable#isNew()

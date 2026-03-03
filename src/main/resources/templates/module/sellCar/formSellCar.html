@@ -1,0 +1,1065 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
+	<p class="bg-info sub_head" id="messageContent">Sell Car
+		Registration</p>
+	<p class="bg-info sub_head" id="messageContent">Vehicle Details</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Vehicle Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Type" required="required"
+					class="form-control chosen-select" th:field="${dto.vehicleType.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_TYPE}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Vehicle Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Vehicle Number"
+					th:field="*{vehicleNumber}" th:readonly="${isEdit}"
+					th:attr="data-errormessage-type-mismatch='Please enter Vehicle Number without special chars',
+					data-errormessage-value-missing='Please Enter Vehicle Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Body Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Body Type" required="required"
+					class="form-control chosen-select" th:field="${dto.bodyType.id}">
+					<option value=""></option>
+					<option th:each="value : ${BODY_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Registration Date<span class="mandi"> *</span></label> <input
+					type="date" class="form-control" required="required"
+					th:attr="data-errormessage-value-missing='Please Select Registration Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{registrationDate}" />
+			</div>
+			<div class="form-group">
+				<label><span>KMs Driven</span><span class="mandi"> *</span></label>
+				<input type="number" class="form-control amount" minlength="1"
+					maxlength="30" placeholder="KMs Driven" th:field="*{kmDriven}"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter KMs Driven without special chars',
+					data-errormessage-value-missing='Please Enter KMs Driven'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Vehicle Manufacturer</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Manufacturer" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.vehicleManufacturer.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_MANF_TYPE}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Registration Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Registration Number"
+					th:field="*{registrationNumber}" th:readonly="${isEdit}"
+					th:attr="data-errormessage-type-mismatch='Please enter Registration Number without special chars',
+					data-errormessage-value-missing='Please Enter Registration Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Month & Year of Manufacture</span><span
+					class="mandi"> *</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					minlength="1" placeholder="MON-YYYY"
+					th:field="*{monthYearOfManufacture}"
+					th:attr="data-errormessage-type-mismatch='Please enter Month & Year of Manufacture without special chars',
+					data-errormessage-value-missing='Please Enter Month & Year of Manufacture'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Chesis Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Chesis Number"
+					th:field="*{chesisNumber}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Chesis Number without special chars',
+					data-errormessage-value-missing='Please Enter Chesis Number'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>RTO Location</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="RTO Location"
+					th:field="*{rtoLocation}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter RTO Location without special chars',
+					data-errormessage-value-missing='Please Enter RTO Location'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Vehicle Name</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Name" required="required"
+					class="form-control chosen-select" th:field="${dto.vehicleName.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_NAME_TYPE}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Registration Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Registration Type" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.registrationType.id}">
+					<option value=""></option>
+					<option th:each="value : ${REGISTRATION_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Purchased Date<span class="mandi"> *</span></label> <input
+					type="date" class="form-control" required="required"
+					th:attr="data-errormessage-value-missing='Please Select Purchased Date Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{purchasedDate}" />
+			</div>
+			<div class="form-group">
+				<label>Fuel Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Fuel Type" required="required"
+					class="form-control chosen-select" th:field="${dto.fuelType.id}">
+					<option value=""></option>
+					<option th:each="value : ${FUEL_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Ownership</label> <span class="mandi">*</span> <select
+					placeholder="Select Ownership" required="required"
+					class="form-control chosen-select" th:field="${dto.ownership.id}">
+					<option value=""></option>
+					<option th:each="value : ${OWNERSHIP}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Model Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Model Number"
+					th:field="*{modelNumber}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Model Number without special chars',
+					data-errormessage-value-missing='Please Enter Model Number'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Color</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Color"
+					th:field="*{color}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Color without special chars',
+					data-errormessage-value-missing='Please Enter Color'"></input>
+			</div>
+			<div class="form-group">
+				<label>Seats</label> <span class="mandi">*</span> <select
+					placeholder="Select Seats" required="required"
+					class="form-control chosen-select" th:field="${dto.seats.id}">
+					<option value=""></option>
+					<option th:each="value : ${NUMBER_OF_SEATS_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Vehicle Price</span> <span class="mandi">
+						*</span></label> <input type="number" class="form-control amount" min="1.0"
+					placeholder="Vehicle Price" th:field="*{vehiclePrice}"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the Vehicle Price.',
+					data-errormessage-value-missing='Please Enter Vehicle Price.'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Transmission</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Transmission"
+					th:field="*{transmission}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Transmission without special chars',
+					data-errormessage-value-missing='Please Enter Transmission'"></input>
+			</div>
+		</div>
+	</div>
+
+
+	<p class="bg-info sub_head" id="messageContent">Sell Details</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Self / Partner</label> <span class="mandi">*</span> <select
+					placeholder="Select Self / Partner" required="required"
+					class="form-control chosen-select" th:field="${dto.selfPartner.id}">
+					<option value=""></option>
+					<option th:each="value : ${SELF_PARTNER_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Partner Name</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Partner Name"
+					th:field="*{partnerName}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Partner Name without special chars',
+					data-errormessage-value-missing='Please Enter Partner Name'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Company Name</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Company Name"
+					th:field="*{companyName}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Company Name without special chars',
+					data-errormessage-value-missing='Please Enter Company Name'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3"></div>
+	</div>
+
+
+
+	<p class="bg-info sub_head" id="messageContent">Customer Details</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>First Name</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="First Name"
+					th:field="*{firstName}"
+					th:attr="data-errormessage-type-mismatch='Please enter First Name without special chars',
+					data-errormessage-value-missing='Please Enter First Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control email" placeholder="Email ID"
+					th:field="*{email}" minlength="5" maxlength="30"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Full Address</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Full Address"
+					th:field="*{fullAddress}"
+					th:attr="data-errormessage-type-mismatch='Please enter Full Address without special chars',
+					data-errormessage-value-missing='Please Enter Full Address'"
+					required="required"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Last Name</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Last Name" th:field="*{lastName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Last Name',
+					data-errormessage-value-missing='Please Enter Last Name'"></input>
+			</div>
+			<div class="form-group">
+				<label>Occupation</label> <span class="mandi">*</span> <select
+					placeholder="Select Occupation" required="required"
+					class="form-control chosen-select" th:field="${dto.occupation.id}">
+					<option value=""></option>
+					<option th:each="value : ${OCCUPATION_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Area Location</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Area Location"
+					th:field="*{areaLocation}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Area Location without special chars',
+					data-errormessage-value-missing='Please Enter Area Location'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Mobile Number 1</span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="Mobile Number 1" th:field="*{mobileNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Mobile number 1.',
+					data-errormessage-value-missing='Please Enter Mobile Number 1'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>State</label><span class="mandi"> *</span><select
+					placeholder="Select State" class="form-control chosen-select"
+					th:field="${dto.state.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${STATE_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Pin Code</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					maxlength="20" minlength="1" placeholder="Pin Code"
+					th:field="*{pinCode}"
+					th:attr="data-errormessage-type-mismatch='Please enter Pin Code without special chars',
+					data-errormessage-value-missing='Please Enter Pin Code'"
+					required="required"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Mobile Number 2</span> </label> <input type="text"
+					class="form-control only-number" placeholder="Mobile Number 2"
+					th:field="*{mobileNumber2}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number 2.',
+					data-errormessage-value-missing='Please Enter Mobile Number 2'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>City</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="City"
+					th:field="${dto.city}"
+					th:attr="data-errormessage-type-mismatch='Please enter City without special chars',
+					data-errormessage-value-missing='Please Enter City'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Customer Consent</label> <span class="mandi">*</span> <select
+					placeholder="Select Customer Consent" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.customerConsent.id}">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<p class="bg-info sub_head" id="messageContent">Sell Price Detail</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Final Sell Price</span><span class="mandi">
+						*</span></label> <input type="number" class="form-control amount" minlength="1"
+					maxlength="30" placeholder="Final Sell Price"
+					th:field="*{finalSellPrice}" required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter Final Sell Price without special chars',
+					data-errormessage-value-missing='Please Enter Final Sell Price'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Loan Amount</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="Loan Amount"
+					th:field="*{pendingLoanAmount}"
+					th:attr="data-errormessage-type-mismatch='Please enter the Loan Amount.',
+					data-errormessage-value-missing='Please Enter Loan Amount.'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>On Loan</label> <span class="mandi">*</span> <select
+					placeholder="Select On Loan" required="required"
+					class="form-control chosen-select" th:field="${dto.onLoan.id}">
+					<option value=""></option>
+					<option th:each="value : ${ON_LOAN_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Online Amount</span> <span class="mandi">
+						*</span></label> <input type="number" class="form-control amount" min="1.0"
+					required="required" placeholder="Online Amount"
+					th:field="*{onlineAmount}"
+					th:attr="data-errormessage-type-mismatch='Please enter the Online Amount.',
+					data-errormessage-value-missing='Please Enter Online Amount.'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Bank Name</label> <select placeholder="Select Bank Name"
+					class="form-control chosen-select" th:field="${dto.bankName.id}">
+					<option value=""></option>
+					<option th:each="value : ${BANK_NAME_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Cash Amount</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="Cash Amount"
+					th:field="*{cashAmount}"
+					th:attr="data-errormessage-type-mismatch='Please enter the Cash Amount.',
+					data-errormessage-value-missing='Please Enter Cash Amount.'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Token received</label> <span class="mandi">*</span> <select
+					placeholder="Select Token received" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.tokenReceived.id}">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+
+	<p class="bg-info sub_head" id="messageContent">Document Check</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Insurance</label><span class="mandi"> *</span><select
+					placeholder="Select Insurance" class="form-control chosen-select"
+					th:field="${dto.insurance.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Road TAX</label><span class="mandi"> *</span><select
+					placeholder="Select Road TAX" class="form-control chosen-select"
+					th:field="${dto.roadTax.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Permit</label><span class="mandi"> *</span><select
+					placeholder="Select  Permit" class="form-control chosen-select"
+					th:field="${dto.permit.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Fitness</label><span class="mandi"> *</span><select
+					placeholder="Select Fitness" class="form-control chosen-select"
+					th:field="${dto.fitness.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Challan</label><span class="mandi"> *</span><select
+					placeholder="Select Challan" class="form-control chosen-select"
+					th:field="${dto.challan.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>CNG Passing</label><span class="mandi"> *</span><select
+					placeholder="Select CNG Passing" class="form-control chosen-select"
+					th:field="${dto.cngPassing.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>PUC</label><span class="mandi"> *</span><select
+					placeholder="Select PUC" class="form-control chosen-select"
+					th:field="${dto.puc.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Service Status</label><span class="mandi"> *</span><select
+					placeholder="Select Service Status"
+					class="form-control chosen-select"
+					th:field="${dto.serviceStatus.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${SERVICE_STATUS_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<p class="bg-info sub_head" id="messageContent">Vehicle Audit</p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Auditor Name</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Auditor Name"
+					th:field="*{auditorName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Auditor Name without special chars',
+					data-errormessage-value-missing='Please Enter Auditor Name'"
+					required="required"></input>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Insurance Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Insurance Start Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "insuranceEndDate", "prop": "max"}'
+					th:field="*{insuranceStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>PUC Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select PUC Start Date'"
+					data-dependent-validation='{"from": "pucEndDate", "prop": "max"}'
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{pucStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>PT Start Date</label> <input type="date" class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select PT Start Date'"
+					data-dependent-validation='{"from": "ptEndDate", "prop": "max"}'
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{ptStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>CNG Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select CNG Start Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "cngEndDate", "prop": "max"}'
+					th:field="*{cngStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Service Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Service Start Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "serviceEndDate", "prop": "max"}'
+					th:field="*{serviceStartDate}" /> <br />
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Insurance End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Insurance End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "insuranceStartDate", "prop": "min"}'
+					th:field="*{insuranceEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>PUC End Date</label> <input type="date" class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select PUC End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "pucStartDate", "prop": "min"}'
+					th:field="*{pucEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>PT End Date</label> <input type="date" class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select PT End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "ptStartDate", "prop": "min"}'
+					th:field="*{ptEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>CNG End Date</label> <input type="date" class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select CNG End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "cngStartDate", "prop": "min"}'
+					th:field="*{cngEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Service End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Service End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "serviceStartDate", "prop": "min"}'
+					th:field="*{serviceEndDate}" /> <br />
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Road Tax Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Road Tax Start Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "roadTaxEndDate", "prop": "max"}'
+					th:field="*{roadTaxStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Fitness Test Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Fitness Test Start Date'"
+					data-dependent-validation='{"from": "fitnessEndDate", "prop": "max"}'
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{fitnessStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Permit Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Permit Start Date'"
+					data-dependent-validation='{"from": "permitEndDate", "prop": "max"}'
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{permitStartDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Speed Governer Start Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Speed Governer Start Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "speedGovernerEndDate", "prop": "max"}'
+					th:field="*{speedGovernerStartDate}" /> <br />
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Road Tax End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Road Tax End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "roadTaxStartDate", "prop": "min"}'
+					th:field="*{roadTaxEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Fitness Test End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Fitness Test End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "fitnessStartDate", "prop": "min"}'
+					th:field="*{fitnessEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Permit End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Permit End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "permitStartDate", "prop": "min"}'
+					th:field="*{permitEndDate}" /> <br />
+			</div>
+			<div class="form-group">
+				<label>Speed Governer End Date</label> <input type="date"
+					class="form-control"
+					th:attr="data-errormessage-value-missing='Please Select Speed Governer End Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					data-dependent-validation='{"from": "speedGovernerStartDate", "prop": "min"}'
+					th:field="*{speedGovernerEndDate}" /> <br />
+			</div>
+		</div>
+	</div>
+	<p class="bg-info sub_head" id="messageContent">Engine &
+		Transmission</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Engine CC</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Engine CC" th:field="*{engineCc}"
+					th:attr="data-errormessage-type-mismatch='Please enter Engine CC without special chars',
+					data-errormessage-value-missing='Please Enter Engine CC'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Transmission Type</label><select
+					placeholder="Select Transmission Type"
+					class="form-control chosen-select"
+					th:field="${dto.transmissionType.id}">
+					<option value=""></option>
+					<option th:each="value : ${TRANSMISSION_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Gear Box</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Gear Box" th:field="*{gearBox}"
+					th:attr="data-errormessage-type-mismatch='Please enter Gear Box without special chars',
+					data-errormessage-value-missing='Please Enter Gear Box'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>No of cylinder</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="No of cylinder"
+					th:field="*{numberOfCylinder}"
+					th:attr="data-errormessage-type-mismatch='Please enter the No of cylinder.',
+					data-errormessage-value-missing='Please Enter No of cylinder'"></input>
+			</div>
+		</div>
+	</div>
+
+	<p class="bg-info sub_head" id="messageContent">Fuel & performance</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Fuel Type</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Fuel Type" th:field="*{fuelTypeVal}"
+					th:attr="data-errormessage-type-mismatch='Please enter Fuel Type without special chars',
+					data-errormessage-value-missing='Please Enter Fuel Type'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Mileage kmpl</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Mileage kmpl" th:field="*{mileageKmpl}"
+					th:attr="data-errormessage-type-mismatch='Please enter Mileage kmpl without special chars',
+					data-errormessage-value-missing='Please Enter Mileage kmpl'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Fuel Tank Capacity</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Fuel Tank Capacity"
+					th:field="*{fuelTankCapacity}"
+					th:attr="data-errormessage-type-mismatch='Please enter Fuel Tank Capacity without special chars',
+					data-errormessage-value-missing='Please Enter Fuel Tank Capacity'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Oil Capacity</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="Oil Capacity"
+					th:field="*{oilCapacity}"
+					th:attr="data-errormessage-type-mismatch='Please enter the Oil Capacity.',
+					data-errormessage-value-missing='Please Enter Oil Capacity'"></input>
+			</div>
+		</div>
+	</div>
+
+	<p class="bg-info sub_head" id="messageContent">Comfort &
+		Convenience</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Power Steering</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Power Steering"
+					th:field="*{powerSteering}"
+					th:attr="data-errormessage-type-mismatch='Please enter Power Steering without special chars',
+					data-errormessage-value-missing='Please Enter Power Steering'"></input>
+			</div>
+			<div class="form-group">
+				<label>Heater <span class="mandi">*</span></label><select
+					placeholder="Select Heater" class="form-control chosen-select"
+					th:field="${dto.heater.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Parking Sensor <span class="mandi">*</span></label><select
+					placeholder="Select Parking Sensor"
+					class="form-control chosen-select"
+					th:field="${dto.parkingSensor.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Luggage Hook & Net <span class="mandi">*</span></label><select
+					placeholder="Select Luggage Hook & Net"
+					class="form-control chosen-select" th:field="${dto.luggageHook.id}"
+					required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Power Windows-Front</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Power Windows-Front"
+					th:field="*{powerWindowsFront}"
+					th:attr="data-errormessage-type-mismatch='Please enter Power Windows-Front without special chars',
+					data-errormessage-value-missing='Please Enter Power Windows-Front'"></input>
+			</div>
+			<div class="form-group">
+				<label>Adjustable Steering <span class="mandi">*</span></label><select
+					placeholder="Select Adjustable Steering"
+					class="form-control chosen-select"
+					th:field="${dto.adjustableSteering.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Foldable Rear Seat <span class="mandi">*</span></label><select
+					placeholder="Select Foldable Rear Seat"
+					class="form-control chosen-select"
+					th:field="${dto.foldableRearSeat.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Idle Start & Stop time <span class="mandi">*</span></label><select
+					placeholder="Select Idle Start & Stop time"
+					class="form-control chosen-select" th:field="${dto.idleTime.id}"
+					required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Power Windows-Rear</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Power Windows-Rear"
+					th:field="*{powerWindowsRear}"
+					th:attr="data-errormessage-type-mismatch='Please enter Power Windows-Rear without special chars',
+					data-errormessage-value-missing='Please Enter Power Windows-Rear'"></input>
+			</div>
+			<div class="form-group">
+				<label>Accessory Power Outlet <span class="mandi">*</span></label><select
+					placeholder="Select Accessory Power Outlet"
+					class="form-control chosen-select"
+					th:field="${dto.accessoryPowerOutlet.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Keyless Entry <span class="mandi">*</span></label><select
+					placeholder="Select Keyless Entry"
+					class="form-control chosen-select"
+					th:field="${dto.keylessEntry.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Additional Feature</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Additional Feature"
+					th:field="*{additionalFeature}"
+					th:attr="data-errormessage-type-mismatch='Please enter Additional Feature without special chars',
+					data-errormessage-value-missing='Please Enter Additional Feature'"></input>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Air Conditioner</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="Air Conditioner"
+					th:field="*{airConditioner}"
+					th:attr="data-errormessage-type-mismatch='Please enter the Air Conditioner.',
+					data-errormessage-value-missing='Please Enter Air Conditioner'"></input>
+			</div>
+			<div class="form-group">
+				<label>Vanity Mirror <span class="mandi">*</span></label><select
+					placeholder="Select Vanity Mirror"
+					class="form-control chosen-select"
+					th:field="${dto.vanityMirror.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Gear Shift Indicator <span class="mandi">*</span></label><select
+					placeholder="Select Gear Shift Indicator"
+					class="form-control chosen-select"
+					th:field="${dto.gearShiftIndicator.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Passenger Airbag <span class="mandi">*</span></label><select
+					placeholder="Select Passenger Airbag"
+					class="form-control chosen-select"
+					th:field="${dto.passengerAirbag.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+
+	<p class="bg-info sub_head" id="messageContent">Safety</p>
+	<div class="row">
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Anti Lock Braking System <span class="mandi">*</span></label><select
+					placeholder="Select Anti Lock Braking System"
+					class="form-control chosen-select"
+					th:field="${dto.antiLockBrakingSystem.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>No of airbags</span> </label> <input type="number"
+					class="form-control amount" min="1.0" placeholder="No of airbags"
+					th:field="*{noOfAirbags}"
+					th:attr="data-errormessage-type-mismatch='Please enter the No of airbags.',
+					data-errormessage-value-missing='Please Enter No of airbags'"></input>
+			</div>
+			<div class="form-group">
+				<label>Seat Belt Warning <span class="mandi">*</span></label><select
+					placeholder="Select Seat Belt Warning"
+					class="form-control chosen-select"
+					th:field="${dto.seatBeltWarning.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Speed Alert <span class="mandi">*</span></label><select
+					placeholder="Select Speed Alert" class="form-control chosen-select"
+					th:field="${dto.speedAlert.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Central Locking </span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Central Locking"
+					th:field="*{centralLocking}"
+					th:attr="data-errormessage-type-mismatch='Please enter Central Locking without special chars',
+					data-errormessage-value-missing='Please Enter Central Locking'"></input>
+			</div>
+			<div class="form-group">
+				<label>Driver Airbag <span class="mandi">*</span></label><select
+					placeholder="Select Driver Airbag"
+					class="form-control chosen-select"
+					th:field="${dto.driverAirbag.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Door Ajar Warning <span class="mandi">*</span></label><select
+					placeholder="Select Door Ajar Warning"
+					class="form-control chosen-select"
+					th:field="${dto.doorAjarWarning.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Speed sensing auto door lock <span class="mandi">*</span></label><select
+					placeholder="Select Speed sensing auto door lock"
+					class="form-control chosen-select"
+					th:field="${dto.speedSensingDoor.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label>Child Safety Lock <span class="mandi">*</span></label><select
+					placeholder="Select Child Safety Lock"
+					class="form-control chosen-select"
+					th:field="${dto.childSafetyLock.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Passenger Airbag <span class="mandi">*</span></label><select
+					placeholder="Select Passenger Airbag"
+					class="form-control chosen-select"
+					th:field="${dto.passengerAirbag.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Engine Immobilizer <span class="mandi">*</span></label><select
+					placeholder="Select Engine Immobilizer"
+					class="form-control chosen-select"
+					th:field="${dto.engineImmobilizer.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-3">
+			<div class="form-group">
+				<label><span>Anti theft alarm</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Anti theft alarm"
+					th:field="*{antiTheftAlarm}"
+					th:attr="data-errormessage-type-mismatch='Please enter Anti theft alarm without special chars',
+					data-errormessage-value-missing='Please Enter Anti theft alarm'"></input>
+			</div>
+			<div class="form-group">
+				<label>Day & Night Rear view Mirror <span class="mandi">*</span></label><select
+					placeholder="Select Day & Night Rear view Mirror"
+					class="form-control chosen-select"
+					th:field="${dto.dayNightRearViewMirror.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Anti theft device <span class="mandi">*</span></label><select
+					placeholder="Select Anti theft device"
+					class="form-control chosen-select"
+					th:field="${dto.antiTheftDevice.id}" required="required">
+					<option value=""></option>
+					<option th:each="value : ${YES_NO_VALUES}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<p class="bg-info sub_head" id="messageContent">Document Detail</p>
+	<div th:replace="module/common/car_attachments"></div>
+	<p class="bg-info sub_head" id="messageContent">Vehicle Photos &
+		Videos</p>
+	<div th:replace="module/common/vehicle_attachments"></div>
+	<p class="bg-info sub_head" id="messageContent">Customer
+		Sell/Documents</p>
+	<div
+		th:replace="module/common/customer_attachments :: attachments(true)"></div>
+	<div th:replace="module/common/comments_reminder :: reminder"></div>
+</body>
+</html>
+

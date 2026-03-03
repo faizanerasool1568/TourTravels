@@ -6,7 +6,6 @@ import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -55,7 +54,6 @@ public class AdminProfileController {
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
 	public String startPage(ModelMap model) {
-		model.addAttribute("pageTitle", "Create Admin Profile");
 		model.addAttribute("dto", new SearchCriteria());
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
@@ -65,12 +63,13 @@ public class AdminProfileController {
 
 	@RequestMapping(value = "/new", method = { RequestMethod.POST, RequestMethod.GET })
 	public String newPage(Model model, HttpSession session) {
+		model.addAttribute("pageTitle", "Create Admin Profile");
 		model.addAttribute("dto", new AdminProfileVo());
 		model.addAttribute("isEdit", false);
 		model.addAttribute("effectiveFromDate", LocalDate.now());
 		MasterDetailVo detailVo = new MasterDetailVo("ADMIN");
 		model.addAttribute("SERVICES", masterRestController.getServicesDetails(detailVo).getDetails());
-		return BASE_PAGE_URL + "/createAdminProfile :: create";
+		return BASE_PAGE_URL + "/createAdminProfile";
 	}
 
 	@RequestMapping(value = "/create", method = { RequestMethod.POST, RequestMethod.GET })
@@ -93,7 +92,7 @@ public class AdminProfileController {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@RequestMapping(value = "/filter", method = { RequestMethod.POST, RequestMethod.GET })
 	public String summary(@ModelAttribute SearchCriteria dto, @PageableDefault(size = 5) Pageable pageRequest,
-			BindingResult result, ModelMap model, HttpServletRequest request, Locale locale) {
+			BindingResult result, ModelMap model, HttpServletRequest request) {
 		String returnPage = BASE_PAGE_URL + "/admin-start";
 		validate(dto, result);
 		if (result.hasErrors()) {
@@ -125,13 +124,14 @@ public class AdminProfileController {
 	@RequestMapping(value = "/get", method = { RequestMethod.POST, RequestMethod.GET })
 	public String get(IdentityDTO dto, Model model, Pageable pageRequest, HttpServletRequest request,
 			HttpSession session) {
+		model.addAttribute("pageTitle", "Edit Admin Profile");
 		AdminProfileVo adminProfileVo = profileRestController.findById(dto);
 		model.addAttribute("dto", adminProfileVo);
 		model.addAttribute("isEdit", true);
 		model.addAttribute("effectiveFromDate", LocalDate.now());
 		MasterDetailVo detailVo = new MasterDetailVo("ADMIN");
 		model.addAttribute("SERVICES", masterRestController.getServicesDetails(detailVo).getDetails());
-		return BASE_PAGE_URL + "/editAdminProfile :: edit";
+		return BASE_PAGE_URL + "/editAdminProfile";
 	}
 
 	@RequestMapping(value = "/update", method = { RequestMethod.POST, RequestMethod.GET })

@@ -1,0 +1,113 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	xmlns:th="http://www.thymeleaf.org"
+	layout:decorate="layout/adminLayout">
+<body>
+	<section class="content" layout:fragment="content">
+		<hr>
+		<div class="container bootstrap snippets bootdey">
+			<div class="row">
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Customer</p>
+							<i class="fa fa-users fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Customers : 1230</p>
+							<p class="text-semibold">Number of Active Customers : 1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Driver</p>
+							<i class="fa fa-users fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Drivers : 1230</p>
+							<p class="text-semibold">Number of Active Drivers : 1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Tour Travels Partner</p>
+							<i class="fa fa-users fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Partners : 1230</p>
+							<p class="text-semibold">Number of Active Partners : 1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Business Partner</p>
+							<i class="fa fa-users fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Partner : 1230</p>
+							<p class="text-semibold">Number of Active Partner : 1230</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Vehicle</p>
+							<i class="fa fa-car fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Registered Vehicle
+								: 1230</p>
+							<p class="text-semibold">Number of Active Registered Vehicle
+								: 1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Outstation Trip</p>
+							<i class="fa fa-suitcase fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Outstation Trip :
+								1230</p>
+							<p class="text-semibold">Number of Active Outstation Trip :
+								1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Airport Trip</p>
+							<i class="fa fa-plane fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Active Airport Trip : 1230</p>
+							<p class="text-semibold">Number of Active Airport Trip : 1230</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-12">
+					<div class="panel">
+						<div class="panel-body text-center">
+							<p class="mar-btm text-sm">Enquiry</p>
+							<i class="fa fa-question-circle fa-3x"></i>
+							<hr>
+							<p class="text-semibold">Number of Enquiry : 1230</p>
+							<p class="text-semibold">Number of Enquiry : 1230</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/common/pagination.js}"></script>
+	</th:block>
+</body>
+</html>
+
+

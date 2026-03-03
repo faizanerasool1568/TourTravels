@@ -1,0 +1,166 @@
+<div
+	th:if="${(uploadedPhotolist !=null and not uploadedPhotolist.isEmpty()) or maxPhotoUpload!=null or (commonDTOs !=null and not commonDTOs.isEmpty())}"
+	th:fragment="uploadedPhotoListDiv" th:remove="tag" class="col-sm-6">
+	<link rel="stylesheet" th:href="@{/css/slick.css}" />
+	<link rel="stylesheet" th:href="@{/css/slick-theme.css}" />
+	<div
+		th:if="${(uploadedPhotolist !=null and not uploadedPhotolist.isEmpty())}">
+		<button type="button" class="btn btn-primary btn-sm deleteAllPhoto">
+			<span><i class="fa fa-trash-o" aria-hidden="true"></i></span> <span
+				th:remove="tag">Delete</span>
+		</button>
+		<button type="button" class="btn btn-info btn-sm downloadAllPhoto">
+			<span><i class="fa fa-download" aria-hidden="true"></i></span> <span
+				th:remove="tag">Download</span>
+		</button>
+	</div>
+	<div th:if="${maxPhotoUpload!=null}">
+		<div class="alert alert-danger">
+			<span><i class="fa fa-thumbs-down fa-2x pull-left"
+				aria-hidden="true"></i></span>
+			<p th:text="${maxPhotoUpload}">File Upload Limit Exceeds</p>
+		</div>
+	</div>
+	<div th:if="${commonDTOs !=null and not commonDTOs.isEmpty()}">
+		<div class="list-group-item" th:each="commonDTO,stat : ${commonDTOs}">
+			<div class="col-sm-9">
+				<span class="glyphicon glyphicon-paperclip"> </span> <em
+					class="filename" th:text="${commonDTO.attribute2}"></em> </br>
+				<p style="color: red" th:if="${commonDTO.attribute2}"
+					th:text="${commonDTO.attribute1}">File Upload Limit Exceeds</p>
+			</div>
+			<div class="clearfix"></div>
+		</div>
+	</div>
+	<div class="slider-wrapper">
+		<div class="car-slider"></div>
+	</div>
+	<div
+		th:if="${(uploadedPhotolist !=null and not uploadedPhotolist.isEmpty())}"
+		class="slider-wrapper">
+		<div class="slider-count">
+			<span class="current">1</span> / <span class="total">0</span>
+		</div>
+		<div class="my-prev">❮</div>
+		<div class="my-next">❯</div>
+		<div class="car-slider">
+			<div th:each="img, stat : ${uploadedPhotolist.keySet()}">
+				<img th:src="@{'/uploads/' + ${img}}"
+					style="width: 100%; height: 400px; object-fit: cover;">
+			</div>
+		</div>
+	</div>
+	<style>
+.slider-wrapper {
+	position: relative;
+}
+
+.my-prev, .my-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: blue;
+	color: white;
+	border: none;
+	font-size: 30px;
+	width: 40px;
+	height: 40px;
+	cursor: pointer;
+	z-index: 1000;
+}
+
+.my-prev {
+	left: 10px;
+}
+
+.my-next {
+	right: 10px;
+}
+
+/* slick base fixes */
+.car-slider,
+.slick-list,
+.slick-track {
+  width: 100%;
+}
+
+/* slide container MUST have height */
+.slide {
+  position: relative;
+  width: 100%;
+  height: 320px;              /* REQUIRED */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* full image visible */
+.slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* delete icon */
+.delete-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: red;
+  color: #fff;
+  text-align: center;
+  line-height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+</style>
+	<script th:src="@{/js/library/jquery.min.js}"></script>
+	<script th:src="@{/js/library/slick.min.js}"></script>
+
+
+	<script>
+		$(document).ready(
+				function() {
+
+					const $slider = $('.car-slider');
+					const totalSlides = $slider.children().length;
+
+					$('.total').text(totalSlides);
+
+					$slider.on('init afterChange', function(event, slick,
+							currentSlide) {
+						const current = (currentSlide ? currentSlide : 0) + 1;
+						$('.current').text(current);
+					});
+					$slider.slick({
+						dots : true,
+						arrows : false,
+						autoplay : true,
+						autoplaySpeed : 2000,
+						 adaptiveHeight: false,
+						pauseOnHover : true,
+						pauseOnFocus : true,
+						responsive : [ {
+							breakpoint : 1024,
+							settings : {
+								slidesToShow : 2,
+								arrows : true
+							}
+						}, {
+							breakpoint : 768,
+							settings : {
+								slidesToShow : 1,
+								arrows : false
+							}
+						} ]
+					});
+					$('.my-prev').on('click', () => $slider.slick('slickPrev'));
+					$('.my-next').on('click', () => $slider.slick('slickNext'));
+
+				});
+	</script>
+</div>

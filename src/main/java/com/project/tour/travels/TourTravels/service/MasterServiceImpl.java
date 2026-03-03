@@ -1,17 +1,12 @@
 package com.project.tour.travels.TourTravels.service;
 
-import java.io.IOException;
 import java.util.List;
-
-import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.project.tour.travels.TourTravels.domain.DocumentDetail;
 import com.project.tour.travels.TourTravels.dto.DropDownDetailVo;
 import com.project.tour.travels.TourTravels.dto.DropDownWrapper;
-import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
 import com.project.tour.travels.TourTravels.mapper.UserMapper;
 
@@ -34,6 +29,11 @@ public class MasterServiceImpl {
 		List<DropDownDetailVo> details = userMapper.getServicesByCode(vo.getCode());
 		dropDownWrapper.setDetails(details);
 		return dropDownWrapper;
+	}
+
+	public DropDownDetailVo getDetailByTypeCode(MasterDetailVo vo) {
+		DropDownDetailVo detail = userMapper.getConfigurationTypeByTypeCode(vo.getCode());
+		return detail;
 	}
 
 }

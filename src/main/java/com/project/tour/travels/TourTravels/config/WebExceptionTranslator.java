@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
 import com.project.tour.travels.TourTravels.dto.ErrorVM;
+import com.project.tour.travels.TourTravels.exception.InvalidConfigurationException;
 
 @ControllerAdvice
 public class WebExceptionTranslator {
@@ -51,10 +53,28 @@ public class WebExceptionTranslator {
 	@ExceptionHandler({ BusinessException.class })
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	@ResponseBody
-	public ErrorVM handleBusinessException(BusinessException ex, Locale locale) {
+	public ErrorVM handleBusinessException(BusinessException ex) {
 		ErrorVM error = new ErrorVM(ERR_VALIDATION);
 		error.setFieldErrors(ex.getFieldErrors());
 		return error;
 	}
+	
+	@ExceptionHandler({ InvalidConfigurationException.class })
+	@ResponseStatus(HttpStatus.EXPECTATION_FAILED)
+	@ResponseBody
+	public String handleInvalidConfigurationException(InvalidConfigurationException ex, Locale locale) {
+		ObjectMapper mapper = new ObjectMapper();
+		ErrorVM errorVM = null;
+		try {
+			errorVM = mapper.readValue(ex.getMessage(), ErrorVM.class);
+		} catch (Exception e) {
+		}
+		if (null == errorVM) {
+			errorVM = new ErrorVM();
+			errorVM.setMessage(ex.getMessage());
+		}
+		return errorVM.getMessage();
+	}
+
 
 }

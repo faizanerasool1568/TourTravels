@@ -4,13 +4,15 @@ import java.time.LocalDateTime;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
 import javax.persistence.Lob;
+import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 @Entity
 @Table(name = "FND_DOCUMENT_DETAIL")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "idgen", sequenceName = "FND_DOCUMENT_DETAIL_SEQ")
+@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "docdtlgen", sequenceName = "FND_DOCUMENT_DETAIL_SEQ")
 public class DocumentDetail extends AbstractEntity {
 
 	@Column(name = "DOCUMENT_EXT", nullable = false)
@@ -31,6 +33,10 @@ public class DocumentDetail extends AbstractEntity {
 
 	@Column(name = "FILE_NAME")
 	private String fileName;
+
+	@ManyToOne
+	@JoinColumn(name = "BUY_SELL_CAR_ID")
+	private BuySellCar buySellCarPhotos;
 
 	public byte[] getFile() {
 		return file;
@@ -78,6 +84,14 @@ public class DocumentDetail extends AbstractEntity {
 
 	public void setFileName(String fileName) {
 		this.fileName = fileName;
+	}
+
+	public BuySellCar getBuySellCarPhotos() {
+		return buySellCarPhotos;
+	}
+
+	public void setBuySellCarPhotos(BuySellCar buySellCarPhotos) {
+		this.buySellCarPhotos = buySellCarPhotos;
 	}
 
 }

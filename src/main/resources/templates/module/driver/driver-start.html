@@ -1,7 +1,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	xmlns:th="http://www.thymeleaf.org"
-	layout:decorate="/layout/adminLayout">
+	layout:decorate="layout/adminLayout">
 <body>
 	<section class="content" layout:fragment="content">
 		<!--Content Starts Here  -->
@@ -43,9 +43,9 @@
 		<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
 			aria-labelledby="myModalLabel"></div>
 		<div class="panel panel-default">
-			<div th:replace="/module/driver/driverFilter" th:remove="tag"></div>
+			<div th:replace="module/driver/driverFilter" th:remove="tag"></div>
 			<div class="panel-body">
-				<div th:replace="/module/driver/driver-profile-filter-result"
+				<div th:replace="module/driver/driver-profile-filter-result"
 					th:remove="tag"></div>
 			</div>
 		</div>
@@ -56,7 +56,6 @@
 	<th:block layout:fragment="script">
 		<script th:src="@{/js/driver/driver.js}"></script>
 		<script th:src="@{/js/common/pagination.js}"></script>
-		<script th:src="@{/js/common/file-upload.js}"></script>
 	</th:block>
 </body>
 </html>

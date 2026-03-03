@@ -5,7 +5,6 @@ import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -54,7 +53,6 @@ public class DriverProfileController {
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
 	public String startPage(ModelMap model) {
-		model.addAttribute("pageTitle", "Create Driver Profile");
 		model.addAttribute("dto", new SearchCriteria());
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
@@ -65,6 +63,7 @@ public class DriverProfileController {
 	@RequestMapping(value = "/new", method = { RequestMethod.POST, RequestMethod.GET })
 	public String newPage(Model model, HttpSession session) {
 		model.addAttribute("dto", new DriverProfileVo());
+		model.addAttribute("pageTitle", "Create Driver Profile");
 		model.addAttribute("isEdit", false);
 		model.addAttribute("GENDERS", masterRestController.getDetails(new MasterDetailVo("GENDERS")).getDetails());
 		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
@@ -74,7 +73,9 @@ public class DriverProfileController {
 				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
 		model.addAttribute("TOURIST_LICENSE",
 				masterRestController.getDetails(new MasterDetailVo("TOURIST_LICENSE")).getDetails());
-		return BASE_PAGE_URL + "/createDriverProfile :: create";
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/createDriverProfile";
 	}
 
 	@RequestMapping(value = "/create", method = { RequestMethod.POST, RequestMethod.GET })
@@ -97,7 +98,7 @@ public class DriverProfileController {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@RequestMapping(value = "/filter", method = { RequestMethod.POST, RequestMethod.GET })
 	public String summary(@ModelAttribute SearchCriteria dto, @PageableDefault(size = 5) Pageable pageRequest,
-			BindingResult result, ModelMap model, HttpServletRequest request, Locale locale) {
+			BindingResult result, ModelMap model, HttpServletRequest request) {
 		String returnPage = BASE_PAGE_URL + "/driver-start";
 		validate(dto, result);
 		if (result.hasErrors()) {
@@ -129,6 +130,7 @@ public class DriverProfileController {
 	@RequestMapping(value = "/get", method = { RequestMethod.POST, RequestMethod.GET })
 	public String get(IdentityDTO dto, Model model, Pageable pageRequest, HttpServletRequest request,
 			HttpSession session) {
+		model.addAttribute("pageTitle", "Edit Driver Profile");
 		DriverProfileVo vo = profileRestController.findById(dto);
 		model.addAttribute("dto", vo);
 		model.addAttribute("isEdit", true);
@@ -139,7 +141,10 @@ public class DriverProfileController {
 				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
 		model.addAttribute("TOURIST_LICENSE",
 				masterRestController.getDetails(new MasterDetailVo("TOURIST_LICENSE")).getDetails());
-		return BASE_PAGE_URL + "/editDriverProfile :: edit";
+		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/editDriverProfile";
 	}
 
 	@RequestMapping(value = "/update", method = { RequestMethod.POST, RequestMethod.GET })
@@ -176,5 +181,13 @@ public class DriverProfileController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+
+	@PostMapping(value = "/getFragmentByType")
+	public String getFragmentByType(@Valid String code, ModelMap model) {
+		DriverProfileVo outstationVo = new DriverProfileVo();
+		outstationVo.setExperience(code);
+		model.addAttribute("dto", outstationVo);
+		return BASE_PAGE_URL + "/experienceDetail";
 	}
 }

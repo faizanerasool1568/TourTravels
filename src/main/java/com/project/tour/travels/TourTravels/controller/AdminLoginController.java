@@ -1,11 +1,16 @@
 package com.project.tour.travels.TourTravels.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.project.tour.travels.TourTravels.dto.LoginRequestDto;
+import com.project.tour.travels.TourTravels.dto.PasswordForm;
 import com.project.tour.travels.TourTravels.rest.controller.AdminLoginRestController;
 
 @Controller
@@ -36,7 +41,25 @@ public class AdminLoginController {
 		LoginRequestDto loginRequestDto = new LoginRequestDto();
 		model.addAttribute("preLogin", loginRequestDto);
 		// String res = loginRestController.login(loginRequestDto);
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth == null) {
+			System.out.println("Authentication is null!");
+		} else {
+			System.out.println("Authentication: {}" + auth.getClass().getName());
+		}
 		return "login/home";
+	}
+
+	@GetMapping("/prelogin/changePassword")
+	public String showForgotPassword(Model model) {
+		model.addAttribute("passwordForm", new PasswordForm());
+		return "login/fragments/resetPasswordForm";
+	}
+
+	@RequestMapping(value = "/prelogin/generateEmail", method = { RequestMethod.GET, RequestMethod.POST })
+	public String generateEmail(Model model) {
+		model.addAttribute("passwordForm", new PasswordForm());
+		return "login/fragments/resetPasswordForm";
 	}
 
 }

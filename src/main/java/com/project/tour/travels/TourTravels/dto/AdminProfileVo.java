@@ -1,18 +1,14 @@
 package com.project.tour.travels.TourTravels.dto;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.format.annotation.DateTimeFormat.ISO;
 
 public class AdminProfileVo extends AbstractDTO {
 
 	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 8694186944446538174L;
+	* 
+	*/
+	private static final long serialVersionUID = -6763810633032365877L;
 	private Long id;
 	private String userId;
 	private String newPassword;

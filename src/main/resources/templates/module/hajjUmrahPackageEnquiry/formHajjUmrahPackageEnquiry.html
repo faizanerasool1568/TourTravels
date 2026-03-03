@@ -1,0 +1,181 @@
+
+<p class="bg-info sub_head" id="messageContent">Personal Details</p>
+<div class="row">
+	<div class="col-sm-6">
+		<div class="form-group">
+			<label><span>First Name</span><span class="mandi"> *</span></label> <input
+				type="text" class="form-control alpha-numeric-with-space"
+				minlength="2" maxlength="30" placeholder="First Name"
+				th:field="${dto.firstName}"
+				th:attr="data-errormessage-type-mismatch='Please enter First Name without special chars',
+					data-errormessage-value-missing='Please Enter First Name'"
+				required="required"></input>
+		</div>
+		<div class="form-group">
+			<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+			<input type="text" class="form-control only-number"
+				placeholder="Mobile Number" th:field="${dto.mobileNumber}"
+				th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+				required="required"></input>
+		</div>
+		<div class="form-group">
+			<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+				type="text" class="form-control email" placeholder="Email ID"
+				th:field="${dto.email}" minlength="5" maxlength="30" th:readonly="${isEdit}"
+				required="required"
+				th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+		</div>
+	</div>
+	<div class="col-sm-6">
+		<div class="form-group">
+			<label><span>Last Name</span></label> <input type="text"
+				class="form-control alpha-numeric-with-space" minlength="2"
+				maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+				th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
+					data-errormessage-value-missing='Please Enter Last Name'"></input>
+		</div>
+		<div class="form-group">
+			<label><span>WhatsApp Number </span> <span class="mandi">*</span></label>
+			<input type="text" class="form-control only-number"
+				placeholder="WhatsApp Number" th:field="${dto.whatsAppNumber}"
+				th:attr="data-errormessage-type-mismatch='Please enter the valid WhatsApp number.',
+					data-errormessage-value-missing='Please Enter WhatsApp Number'"
+				required="required"></input>
+		</div>
+		<div class="form-group">
+			<label>Gender</label> <span class="mandi">*</span> <select
+				placeholder="Select Gender" required="required"
+				class="form-control chosen-select" th:field="${dto.gender.id}">
+				<option value=""></option>
+				<option th:each="gender : ${GENDERS}" th:value="${gender.id}"
+					th:text="${gender.description}"></option>
+			</select>
+		</div>
+	</div>
+</div>
+
+
+<p class="bg-info sub_head" id="messageContent">Enquiry Detail</p>
+<div class="row">
+	<div class="col-sm-6 form-group">
+		<label>Type of Enquiry</label> <span class="mandi">*</span> <select
+			placeholder="Select Type of Enquiry" required="required"
+			class="form-control chosen-select" th:field="${dto.typeOfEnquiry.id}">
+			<option value=""></option>
+			<option th:each="value : ${ENQUIRY_VALUES}" th:value="${value.id}"
+				th:text="${value.description}"></option>
+		</select>
+	</div>
+</div>
+<div class="row">
+	<div class="col-sm-6">
+		<div class="form-group row">
+			<div class="col-xs-8 form-group">
+				<label>From Date </label> <span class="mandi">*</span> <input
+					type="date" class="form-control past-date"
+					data-dependent-validation='{"from": "toDate", "prop": "max"}'
+					placeholder="DD/MM/YYYY" th:field="${dto.fromDate}"
+					required="required" />
+			</div>
+			<div class="col-xs-4 form-group">
+				<label> From Time </label> <span class="mandi">*</span> <input
+					type="time" class="form-control" th:field="${dto.fromTime}"
+					th:required="required"> </input>
+			</div>
+		</div>
+		<div class="form-group">
+			<label>State</label><span class="mandi"> *</span><select
+				placeholder="Select State" class="form-control chosen-select"
+				th:field="${dto.state.id}" required="required">
+				<option value=""></option>
+				<option th:each="value : ${STATE_VALUES}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label>Package Type</label><span class="mandi"> *</span><select
+				placeholder="Select Package Type" class="form-control chosen-select"
+				th:field="${dto.packageType.id}" required="required">
+				<option value=""></option>
+				<option th:each="value : ${PACKAGE_TYPE_VALUES}"
+					th:value="${value.id}" th:text="${value.description}"></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label>Special Assistance Required</label><span class="mandi"> *</span><select
+				placeholder="Select Special Assistance Required"
+				class="form-control chosen-select"
+				th:field="${dto.specialAssistance.id}" required="required">
+				<option value=""></option>
+				<option th:each="value : ${SPECIAL_ASSIST_VALUES}"
+					th:value="${value.id}" th:text="${value.description}"></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label>Referred By</label> <select placeholder="Select Referred By"
+				class="form-control chosen-select" th:field="${dto.referredBy.id}">
+				<option value=""></option>
+				<option th:each="value : ${REFER_BY}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+	</div>
+	<div class="col-sm-6">
+		<div class="form-group row">
+			<div class="col-xs-8 form-group">
+				<label> To Date </label> <span class="mandi">*</span> <input
+					type="date" class="form-control past-date"
+					data-dependent-validation='{"from": "fromDate", "prop": "min"}'
+					placeholder="DD/MM/YYYY" th:field="${dto.toDate}"
+					required="required"></input>
+			</div>
+			<div class="col-xs-4 form-group">
+				<label> To Time </label> <span class="mandi">*</span> <input
+					type="time" class="form-control" th:field="${dto.toTime}"
+					th:required="required" formnovalidate> </input>
+			</div>
+		</div>
+		<div class="form-group">
+			<label><span>City</span><span class="mandi"> *</span></label> <input
+				type="text" class="form-control alpha-numeric-with-space"
+				minlength="2" maxlength="30" placeholder="City"
+				th:field="${dto.city}"
+				th:attr="data-errormessage-type-mismatch='Please enter City without special chars',
+					data-errormessage-value-missing='Please Enter City'"
+				required="required"></input>
+		</div>
+		<div class="form-group">
+			<label>Number of PAX</label><select
+				placeholder="Select Number of PAX"
+				class="form-control chosen-select" th:field="${dto.numberOfPax.id}">
+				<option value=""></option>
+				<option th:each="value : ${PAX_NUMBERS}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label>Passport Status</label><span class="mandi">*</span><select
+				placeholder="Select Passport Status"
+				class="form-control chosen-select"
+				th:field="${dto.passportStatus.id}" required="required">
+				<option value=""></option>
+				<option th:each="value : ${PASSPORT_STATUS_VALUES}"
+					th:value="${value.id}" th:text="${value.description}"></option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label>Daily Commuter</label><select
+				placeholder="Select Daily Commuter"
+				class="form-control chosen-select"
+				th:field="${dto.dailyCommuter.id}">
+				<option value=""></option>
+				<option th:each="value : ${DAILY_COMMUTER}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+	</div>
+</div>
+<div th:replace="module/common/comments_reminder :: reminder"></div>
+

@@ -27,7 +27,7 @@ import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
-import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
+import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
 import com.project.tour.travels.TourTravels.dto.TourTravelPartnerProfileVo;
 import com.project.tour.travels.TourTravels.mapper.ReportMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
@@ -57,7 +57,7 @@ public class TourTravelPartnerServiceImpl
 
 	@Autowired
 	public TourTravelPartnerServiceImpl() {
-		super(TOUR_SERVICES_CONSTANTS.CREATE_TOUR_PARTNER_USER, TourTravelPartnerServiceImpl.class);
+		super(Tour_Services_Constants.CREATE_TOUR_PARTNER_USER, TourTravelPartnerServiceImpl.class);
 
 	}
 
@@ -105,8 +105,6 @@ public class TourTravelPartnerServiceImpl
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 			loginProfile.setPassword(passwordEncoder.encode(vo.getMobileNumber()));
-			if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
-				loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		} else {
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
@@ -119,7 +117,8 @@ public class TourTravelPartnerServiceImpl
 		userProfileInfo.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
 		userProfileInfo.setExperinceId(configurationValueRepository.findByConfigurationTypeCodeAndCode("EXPERIENCE",
 				vo.getExperience().getCode()));
-
+		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
+			loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		// Personal Address
 		userProfileInfo.setRoomNumber(vo.getRoomNumber());
 		userProfileInfo.setPinCode(vo.getPinCode());
@@ -142,6 +141,12 @@ public class TourTravelPartnerServiceImpl
 		userProfileInfo.setCompanyNagar(vo.getCompanyNagar());
 		userProfileInfo.setCompanyStreet(vo.getCompanyStreet());
 		userProfileInfo.setCompanyNearBy(vo.getCompanyNearBy());
+		userProfileInfo.setGstNumber(vo.getGstNumber());
+		userProfileInfo.setReminderRequired(vo.getReminder());
+		if (vo.getReminder().equals("YES"))
+			userProfileInfo.setReminderDate(vo.getReminderDate());
+		else 
+			userProfileInfo.setReminderDate(null);
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
@@ -185,8 +190,10 @@ public class TourTravelPartnerServiceImpl
 					.setExperience(new CodeAndDescriptionDTO(loginProfile.getUserProfileInfo().getExperinceId().getId(),
 							value.getCode(), value.getDescription()));
 		}
+		if (loginProfile.getUserProfileInfo().getReminderRequired() != null) {
+			DriverProfileVo.setReminder(loginProfile.getUserProfileInfo().getReminderRequired());
+		}
 		helperService.setDocuments(loginProfile.getUserProfileInfo(), DriverProfileVo);
-
 		return DriverProfileVo;
 	}
 
@@ -196,10 +203,10 @@ public class TourTravelPartnerServiceImpl
 		@SuppressWarnings("rawtypes")
 		List list = new ArrayList();
 		list = reportMapper.getTourPartnerReportDownload(searchCriteria);
-		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "WhatsApp Number", "Email ID",
-				"Experience", "Refer By", "Daily Commuter", "Status", "Last Approver Comments", "Created Date",
+		List<String> headers = Arrays.asList("Email ID", "Full Name", "Mobile Number", "WhatsApp Number", "Experience",
+				"Refer By", "Reminder Flag", "Reminder Date", "Status", "Last Approver Comments", "Created Date",
 				"Created By");
-		searchCriteria.setReportName(TOUR_SERVICES_CONSTANTS.CREATE_TOUR_PARTNER_USER);
+		searchCriteria.setReportName(Tour_Services_Constants.CREATE_TOUR_PARTNER_USER);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Tour Partner User Report", searchCriteria);
 		} catch (Exception e) {

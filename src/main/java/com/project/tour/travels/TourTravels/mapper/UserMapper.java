@@ -17,4 +17,6 @@ public interface UserMapper {
 
 	List<DropDownDetailVo> getServicesByCode(@Param("code") String code);
 
+	DropDownDetailVo getConfigurationTypeByTypeCode(@Param("code") String code);
+
 }

@@ -34,7 +34,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -67,7 +67,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -100,7 +100,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -133,7 +133,511 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getBusinessPartnerReport"
+		resultType="com.project.tour.travels.TourTravels.dto.BusinessPartnerProfileVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		USER_ID as email,
+		FULL_NAME as firstName,
+		icv.description as
+		status
+		from user_login_profile ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where
+		USER_TYPE='BUSINESS_PARTNER'
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getVehicleReport"
+		resultType="com.project.tour.travels.TourTravels.dto.VehicleVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		VEHICLE_NUMBER as vehicleNumber,
+		vehicleType.description as vehicleTypeValue,
+		icv.description as
+		status
+		from INF_VEHICLE ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on
+		icv.id=ulp.status_id
+		left join
+		INF_CONFIGURATION_VALUE vehicleType
+		on
+		vehicleType.id=ulp.VEHICLE_TYPE_ID
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getOutstationReport"
+		resultType="com.project.tour.travels.TourTravels.dto.OutstationVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_OUTSTATION_TRIP ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getAirportTripReport"
+		resultType="com.project.tour.travels.TourTravels.dto.AirportRegisterVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_AIRPORT_TRIP ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getAirportEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.AirportEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_AIRPORT_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getHolidayPacakgeEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.HolidayPackageEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_HOLIDAY_PACKAGE_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getHajjUmrahPacakgeEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.HajjUmrahPackageEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_HAJJ_UMRAH_PACKAGE_ENQUIRY ulp
+		left
+		join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getOutstationEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.OutstationEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_OUTSTATION_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getRentCarEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.RentCarEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_RENT_CAR_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getBusinessPartnerEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.BusinessPartnerEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_BUSINESS_PARTNER_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getDriverEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.DriverEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_DRIVER_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getWeddingCarEnquiryReport"
+		resultType="com.project.tour.travels.TourTravels.dto.WeddingCarEnquiryVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		EMAIL_ADDRESS as email,
+		FIRST_NAME as firstName,
+		icv.description as
+		status
+		from INF_WEDDING_CAR_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on icv.id=ulp.status_id
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getUsedCarRegisterReport"
+		resultType="com.project.tour.travels.TourTravels.dto.UsedCarVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		VEHICLE_NUMBER as vehicleNumber,
+		vehicleType.description as vehicleTypeValue,
+		icv.description as
+		status
+		from INF_BUY_SELL_CAR ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on
+		icv.id=ulp.status_id
+		left join
+		INF_CONFIGURATION_VALUE vehicleType
+		on
+		vehicleType.id=ulp.VEHICLE_TYPE_ID
+		where
+		ulp.REGISTER_TYPE=#{reportName}
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getSellCarRegisterReport"
+		resultType="com.project.tour.travels.TourTravels.dto.SellCarVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		VEHICLE_NUMBER as vehicleNumber,
+		vehicleType.description as vehicleTypeValue,
+		icv.description as
+		status
+		from INF_BUY_SELL_CAR ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on
+		icv.id=ulp.status_id
+		left join
+		INF_CONFIGURATION_VALUE vehicleType
+		on
+		vehicleType.id=ulp.VEHICLE_TYPE_ID
+		where
+		ulp.REGISTER_TYPE=#{reportName}
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getBookAppointmentReport"
+		resultType="com.project.tour.travels.TourTravels.dto.BookAppointmentVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		VEHICLE_NUMBER as vehicleNumber,
+		vehicleType.description as vehicleTypeValue,
+		icv.description as
+		status
+		from INF_BOOK_APPOINTMENT ulp
+		left join
+		INF_CONFIGURATION_VALUE icv
+		on
+		icv.id=ulp.status_id
+		left join
+		INF_CONFIGURATION_VALUE vehicleType
+		on
+		vehicleType.id=ulp.VEHICLE_TYPE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -172,7 +676,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -194,12 +698,17 @@
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as approverComments,
 		dc.description as dailyCommuter,
-		refer.description as referredBy
+		refer.description as referredBy,
+		CPI.REMINDER_REQUIRED as reminderRequired,
+		CPI.REMINDER_DATE as
+		reminderDate
 		from
 		user_login_profile ulp
-		left join CUSTOMER_PROFILE_INFO CPI on CPI.ID
+		left join CUSTOMER_PROFILE_INFO
+		CPI on CPI.ID
 		=ULP.CUSTOMER_PROFILE_ID
-		left join INF_CONFIGURATION_VALUE icv on
+		left join INF_CONFIGURATION_VALUE
+		icv on
 		icv.id=ulp.status_id
 		join user_login_profile ulp1 on ulp1.ID
 		=ULP.created_by
@@ -222,7 +731,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -249,9 +758,12 @@
 		approverComments,
 		dc.description as dailyCommuter,
 		refer.description as
-		referredBy
+		referredBy,
+		CPI.REMINDER_REQUIRED as reminderRequired,
+		CPI.REMINDER_DATE as reminderDate
 		from user_login_profile ulp
-		left join CUSTOMER_PROFILE_INFO
+		left join
+		CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
@@ -279,7 +791,7 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
@@ -306,9 +818,12 @@
 		approverComments,
 		dc.description as dailyCommuter,
 		refer.description as
-		referredBy
+		referredBy,
+		CPI.REMINDER_REQUIRED as reminderRequired,
+		CPI.REMINDER_DATE as reminderDate
 		from user_login_profile ulp
-		left join CUSTOMER_PROFILE_INFO
+		left join
+		CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
@@ -336,9 +851,1342 @@
 			and ulp.status_id=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND (upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
 	</select>
 
+	<select id="getBusinessPartnerReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.BusinessPartnerReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.USER_ID as userId,
+		ulp.FULL_NAME as firstName,
+		icv.description as status,
+		CPI.MOBILE_NUMBER as mobileNumber,
+		CPI.EMAIL_ADDRESS as email,
+		CPI.WHATSAPP_NUMBER as whatsAppNumber,
+		CPI.DATE_OF_JOINING as joiningDate,
+		exp.description as experience,
+		CPI.APPROVED_SALARY as salary,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.LAST_NAME as lastName,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		CPI.REMINDER_REQUIRED as reminderRequired,
+		CPI.REMINDER_DATE as reminderDate
+		from user_login_profile ulp
+		left join
+		CUSTOMER_PROFILE_INFO
+		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
+		left join
+		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE exp on exp.id=CPI.EXPERIENCE_ID
+		where
+		ulp.USER_TYPE='BUSINESS_PARTNER'
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
+		</if>
+	</select>
 
+	<select id="getVehicleReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.VehicleReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		vehicle.id as id,
+		vehicle.MOBILE_NUMBER as mobileNumber,
+		vehicle.VEHICLE_NUMBER as vehicleNumber,
+		vehicle.month_id as
+		monthValue,
+		vehicle.REGISTRATION_DATE as registrationDate,
+		TRUNC(vehicle.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		vehicle.MODEL_NUMBER as modelNumber,
+		vehicle.CHESIS_NUMBER as
+		chesisNumber,
+		vehicle.YEAR_ID as yearValue,
+		vehicle.INSURANCE_START_DATE as insuranceStartDate,
+		vehicle.INSURANCE_END_DATE as insuranceEndDate,
+		vehicle.PUC_START_DATE
+		as pucStartDate,
+		vehicle.PUC_END_DATE as pucEndDate,
+		vehicle.ROAD_TAX_START_DATE as roadTaxStartDate,
+		vehicle.ROAD_TAX_END_DATE as roadTaxEndDate,
+		vehicle.FITNESS_START_DATE as fitnessStartDate,
+		vehicle.FITNESS_END_DATE as fitnessEndDate,
+		vehicle.CNG_KIT_START_DATE
+		as cngKitStartDate,
+		vehicle.CNG_KIT_END_DATE as cngKitEndDate,
+		vehicle.PERMIT_START_DATE as permitStartDate,
+		vehicle.PERMIT_END_DATE
+		as permitEndDate,
+		vehicle.COMMENTS as approverComments,
+		icv.description
+		as status,
+		vp.description as vehicleType,
+		numberofOwners.description as
+		numberOfOwner,
+		insuranceProvider.description as insuranceProvider,
+		brandType.description as brandType,
+		ownership.description as ownership,
+		vehicle.REMINDER_REQUIRED as reminderRequired,
+		vehicle.REMINDER_DATE as
+		reminderDate
+		from INF_VEHICLE vehicle
+		left join INF_CONFIGURATION_VALUE
+		icv on
+		icv.id=vehicle.status_id
+		left join user_login_profile ulp1 on
+		ulp1.ID
+		=vehicle.created_by
+		left join INF_CONFIGURATION_VALUE vp on
+		vp.id=vehicle.VEHICLE_TYPE_ID
+		left join INF_CONFIGURATION_VALUE
+		numberofOwners on numberofOwners.id=vehicle.OWNERS_NUMBER_ID
+		left join
+		INF_CONFIGURATION_VALUE insuranceProvider on
+		insuranceProvider.id=vehicle.INSURANCE_PROVIDER_ID
+		left join
+		INF_CONFIGURATION_VALUE brandType on
+		brandType.id=vehicle.BRAND_TYPE_ID
+		left join INF_CONFIGURATION_VALUE
+		ownership on ownership.id=vehicle.OWNERSHIP_ID
+
+		where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(vehicle.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and vehicle.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(vehicle.VEHICLE_NUMBER) LIKE
+			upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getOutstationReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.OutstationReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		CPI.description as type,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		ulp.RETURN_LOCATION as returnLocation,
+		ulp.RETURN_TO as toReturn,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.AMOUNT as amount,
+		ulp.BALANCE_AMOUNT as balanceAmount,
+		ulp.ADV_PAYMENT_AMOUNT as
+		advPaymentAmount,
+		ulp.REMINDER_REQUIRED as reminderRequired,
+		ulp.REMINDER_DATE as reminderDate
+		from INF_OUTSTATION_TRIP ulp
+		left join
+		INF_CONFIGURATION_VALUE
+		CPI on CPI.ID =ULP.TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getAirportTripReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.AirportTripReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		CPI.description as type,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		ulp.RETURN_LOCATION as returnLocation,
+		ulp.RETURN_TO as toReturn,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as reminderDate
+		from
+		INF_AIRPORT_TRIP ulp
+		left join
+		INF_CONFIGURATION_VALUE
+		CPI on CPI.ID
+		=ULP.TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getAirportEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.AirportEnquiryReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		CPI.description as type,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as
+		fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		ulp.RETURN_LOCATION as returnLocation,
+		ulp.RETURN_TO as toReturn,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		enquiry.description
+		as
+		enquiryType
+		from
+		INF_AIRPORT_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE
+		CPI on CPI.ID
+		=ULP.TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getHolidayPackageEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.HolidayPackageReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as
+		fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		dest.description as destination,
+		hp.description as
+		holidayPackage,
+		enquiry.description as enquiryType
+		from
+		INF_HOLIDAY_PACKAGE_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE hp on
+		hp.id=ulp.HOLIDAY_PACKAGE_ID
+		left join
+		INF_CONFIGURATION_VALUE dest on
+		dest.id=ulp.DESTINATION_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on
+		enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getHajjUmrahPackageEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.HajjUmrahPackageReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as
+		fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.CITY as city,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as reminderDate,
+		hp.description as
+		state,
+		dest.description as packageType,
+		sp.description as
+		specialAssistance,
+		ps.description as passportStatus,
+		enquiry.description as enquiryType
+		from
+		INF_HAJJ_UMRAH_PACKAGE_ENQUIRY
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE hp on
+		hp.id=ulp.STATE_ID
+		left join
+		INF_CONFIGURATION_VALUE dest on
+		dest.id=ulp.PACKAGE_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE sp on
+		sp.id=ulp.SPECIAL_ASSISTANCE_ID
+		left join
+		INF_CONFIGURATION_VALUE ps on
+		ps.id=ulp.PASSPORT_STATUS_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getOutstationEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.OutstationEnquiryReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		CPI.description as type,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		ulp.RETURN_LOCATION as returnLocation,
+		ulp.RETURN_TO as toReturn,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as reminderDate,
+		enquiry.description as enquiryType
+		from INF_OUTSTATION_ENQUIRY ulp
+		left
+		join
+		INF_CONFIGURATION_VALUE
+		CPI on CPI.ID =ULP.TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getRentCarEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.RentCarReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.FROM_DATE as fromDate,
+		ulp.TO_DATE as
+		toDate,
+		ulp.FROM_TIME as
+		fromTime,
+		ulp.FROM_TIME as toTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		enquiry.description as enquiryType,
+		withDriver.description as withDriver,
+		carType.description as typeOfCar
+		from INF_RENT_CAR_ENQUIRY ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on
+		enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		withDriver
+		on withDriver.ID
+		=ULP.WITH_DRIVER_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		carType on
+		carType.ID
+		=ULP.CAR_TYPE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+
+	<select id="getBusinessPartnerEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.BusinessPartnerEnquiryReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.CITY as city,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id
+		as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as
+		dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as reminderDate,
+		enquiry.description as enquiryType,
+		state.description as state,
+		industryExperience.description as industryExperience,
+		numberOfYear.description as numberOfYear
+		from
+		INF_BUSINESS_PARTNER_ENQUIRY
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on
+		enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		state on
+		state.ID
+		=ULP.STATE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		industryExperience
+		on industryExperience.ID
+		=ULP.INDUSTRY_EXPERIENCE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		numberOfYear on numberOfYear.ID
+		=ULP.NUMBER_YEARS_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getDriverEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.DriverEnquiryReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.CITY as city,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id
+		as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as
+		dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as reminderDate,
+		enquiry.description as enquiryType,
+		state.description as state,
+		industryExperience.description as industryExperience,
+		numberOfYear.description as numberOfYears,
+		trLicense.description as
+		trLicense,
+		mumbaiExp.description as mumbaiExperience
+		from
+		INF_DRIVER_ENQUIRY
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on
+		refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on
+		enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		state on
+		state.ID
+		=ULP.STATE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		industryExperience
+		on industryExperience.ID
+		=ULP.INDUSTRY_EXPERIENCE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		numberOfYear on numberOfYear.ID
+		=ULP.NUMBER_OF_YEAR_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		trLicense on
+		trLicense.ID
+		=ULP.TR_LICENSE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		mumbaiExp on mumbaiExp.ID
+		=ULP.MUMBAI_EXPERIENCE_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getWeddingCarEnquiryReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.WeddingCarReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL_ADDRESS as email,
+		ulp.WHATSAPP_NUMBER as whatsAppNumber,
+		icv.description as status,
+		ulp.EVENT_DATE as eventDate,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id
+		as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		dc.description as
+		dailyCommuter,
+		refer.description as
+		referredBy,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		enquiry.description as enquiryType,
+		state.description as
+		typeOfCar,
+		industryExperience.description as numberOfSeater,
+		ulp.EVENT_TIME as eventTime,
+		ulp.FROM_LOCATION as fromLocation,
+		ulp.TO_LOCATION as toLocation
+		from INF_WEDDING_CAR_ENQUIRY
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		enquiry on enquiry.ID
+		=ULP.ENQUIRY_TYPE_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE
+		state on state.ID
+		=ULP.CAR_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		industryExperience on industryExperience.ID
+		=ULP.NUMBER_OF_SEATER_ID
+		where
+		1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getUsedCarReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.UsedCarReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL as email,
+		icv.description as status,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id
+		as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		dc.description as vehicleType,
+		ulp.REGISTRATION_NUMBER as
+		registrationNumber,
+		vmi.description as vehicleManufacturer,
+		bt.description as bodyType,
+		si.description as seats,
+		vni.description as
+		vehicleName,
+		ulp.color as color,
+		ulp.MONTH_YEAR_MANUFACTURED as
+		monthYearOfManufacture,
+		fti.description as fuelType,
+		rgType.description
+		as registrationType,
+		ulp.KM_DRIVEN as kmDriven,
+		ulp.PURCHASED_DATE as
+		purchasedDate,
+		ulp.VEHICLE_PRICE as vehiclePrice,
+		ulp.ASKING_PRICE as
+		askingPrice,
+		ulp.FINAL_BUY_PRICE as finalBuyPrice,
+		ulp.FULL_ADDRESS as
+		fullAddress,
+		ulp.CITY as CITY,
+		st.description as
+		state,
+		insurance.description as insurance,
+		rti.description as roadTax,
+		permit.description as permit,
+		fitness.description as fitness,
+		challan.description as challan,
+		serviceStatus.description as
+		serviceStatus,
+		ulp.PT_START_DATE as ptStartDate,
+		ulp.PT_END_DATE as
+		ptEndDate,
+		ulp.SERVICE_START_DATE as serviceStartDate,
+		ulp.SERVICE_END_DATE as serviceEndDate,
+		ulp.VEHICLE_NUMBER as
+		vehicleNumber,
+		ulp.REGISTRATION_DATE as registrationDate,
+		ulp.MODEL_NUMBER as modelNumber,
+		ulp.CHESIS_NUMBER as chesisNumber,
+		ownership.description as ownership,
+		ulp.INSURANCE_START_DATE as
+		insuranceStartDate,
+		ulp.INSURANCE_END_DATE as insuranceEndDate,
+		ulp.PUC_START_DATE as pucStartDate,
+		ulp.PUC_END_DATE as pucEndDate,
+		ulp.ROAD_TAX_START_DATE as roadTaxStartDate,
+		ulp.ROAD_TAX_END_DATE as
+		roadTaxEndDate,
+		ulp.FITNESS_START_DATE as fitnessStartDate,
+		ulp.FITNESS_END_DATE as fitnessEndDate,
+		ulp.PERMIT_START_DATE as
+		permitStartDate,
+		ulp.PERMIT_END_DATE as permitEndDate
+		from
+		INF_BUY_SELL_CAR
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE challan on
+		challan.id=ulp.CHALLAN_ID
+		left join
+		INF_CONFIGURATION_VALUE rgType on
+		rgType.id=ulp.REGISTRATION_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		serviceStatus on
+		serviceStatus.id=ulp.SERVICE_STATUS_ID
+		left join
+		INF_CONFIGURATION_VALUE ownership on
+		ownership.id=ulp.OWNERSHIP_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE insurance on
+		insurance.id=ulp.INSURANCE_ID
+		left join
+		INF_CONFIGURATION_VALUE rti on
+		rti.id=ulp.ROAD_TAX_ID
+		left join
+		INF_CONFIGURATION_VALUE permit on
+		permit.id=ulp.PERMIT_ID
+		left join
+		INF_CONFIGURATION_VALUE fitness on
+		fitness.id=ulp.FITNESS_ID
+		left join
+		INF_CONFIGURATION_VALUE st on
+		st.id=ulp.STATE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		icv
+		on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.VEHICLE_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE vmi on
+		vmi.id=ulp.VEHICLE_MANUFACTURER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE bt
+		on
+		bt.id=ulp.BODY_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE si on
+		si.id=ulp.SEATS_ID
+		left join
+		INF_CONFIGURATION_VALUE vni on
+		vni.id=ulp.VEHICLE_NAME_ID
+		left join
+		INF_CONFIGURATION_VALUE fti on
+		fti.id=ulp.FUEL_TYPE_ID
+		where
+		ulp.REGISTER_TYPE=#{reportName}
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ULP.VEHICLE_NUMBER) LIKE
+			upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getSellCarReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.SellCarReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+		SELECT
+		ulp.id as id,
+		ulp.FIRST_NAME as
+		firstName,
+		ulp.LAST_NAME as
+		lastName,
+		ulp.MOBILE_NUMBER as mobileNumber,
+		ulp.EMAIL as email,
+		icv.description as status,
+		TRUNC(ulp.CREATED_DATE) as createdDate,
+		ulp1.user_id
+		as createdBy,
+		ulp.COMMENTS as
+		approverComments,
+		ulp.REMINDER_REQUIRED as
+		reminderRequired,
+		ulp.REMINDER_DATE as
+		reminderDate,
+		dc.description as vehicleType,
+		ulp.REGISTRATION_NUMBER as
+		registrationNumber,
+		vmi.description as vehicleManufacturer,
+		bt.description as bodyType,
+		si.description as seats,
+		vni.description as
+		vehicleName,
+		ulp.color as color,
+		ulp.MONTH_YEAR_MANUFACTURED as
+		monthYearOfManufacture,
+		fti.description as fuelType,
+		rgType.description
+		as registrationType,
+		ulp.KM_DRIVEN as kmDriven,
+		ulp.PURCHASED_DATE as
+		purchasedDate,
+		ulp.VEHICLE_PRICE as vehiclePrice,
+		ulp.FINAL_SELL_PRICE
+		as finalSellPrice,
+		ulp.FULL_ADDRESS as
+		fullAddress,
+		ulp.CITY as CITY,
+		st.description as
+		state,
+		insurance.description as insurance,
+		rti.description as roadTax,
+		permit.description as permit,
+		fitness.description as fitness,
+		challan.description as challan,
+		serviceStatus.description as
+		serviceStatus,
+		ulp.PT_START_DATE as
+		ptStartDate,
+		ulp.PT_END_DATE as
+		ptEndDate,
+		ulp.SERVICE_START_DATE as
+		serviceStartDate,
+		ulp.SERVICE_END_DATE as serviceEndDate,
+		ulp.VEHICLE_NUMBER as
+		vehicleNumber,
+		ulp.REGISTRATION_DATE as
+		registrationDate,
+		ulp.MODEL_NUMBER as modelNumber,
+		ulp.CHESIS_NUMBER as
+		chesisNumber,
+		ownership.description as ownership,
+		ulp.INSURANCE_START_DATE as
+		insuranceStartDate,
+		ulp.INSURANCE_END_DATE
+		as insuranceEndDate,
+		ulp.PUC_START_DATE as pucStartDate,
+		ulp.PUC_END_DATE as pucEndDate,
+		ulp.ROAD_TAX_START_DATE as
+		roadTaxStartDate,
+		ulp.ROAD_TAX_END_DATE as
+		roadTaxEndDate,
+		ulp.FITNESS_START_DATE as fitnessStartDate,
+		ulp.FITNESS_END_DATE as
+		fitnessEndDate,
+		ulp.PERMIT_START_DATE as
+		permitStartDate,
+		ulp.PERMIT_END_DATE as permitEndDate
+		from
+		INF_BUY_SELL_CAR
+		ulp
+		left join
+		INF_CONFIGURATION_VALUE challan on
+		challan.id=ulp.CHALLAN_ID
+		left join
+		INF_CONFIGURATION_VALUE rgType on
+		rgType.id=ulp.REGISTRATION_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		serviceStatus on
+		serviceStatus.id=ulp.SERVICE_STATUS_ID
+		left join
+		INF_CONFIGURATION_VALUE ownership on
+		ownership.id=ulp.OWNERSHIP_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE insurance on
+		insurance.id=ulp.INSURANCE_ID
+		left join
+		INF_CONFIGURATION_VALUE rti on
+		rti.id=ulp.ROAD_TAX_ID
+		left join
+		INF_CONFIGURATION_VALUE permit on
+		permit.id=ulp.PERMIT_ID
+		left join
+		INF_CONFIGURATION_VALUE fitness on
+		fitness.id=ulp.FITNESS_ID
+		left join
+		INF_CONFIGURATION_VALUE st on
+		st.id=ulp.STATE_ID
+		left join
+		INF_CONFIGURATION_VALUE
+		icv
+		on
+		icv.id=ulp.status_id
+		join
+		user_login_profile ulp1 on ulp1.ID
+		=ULP.created_by
+		left join
+		INF_CONFIGURATION_VALUE dc on
+		dc.id=ulp.VEHICLE_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE vmi on
+		vmi.id=ulp.VEHICLE_MANUFACTURER_ID
+		left
+		join
+		INF_CONFIGURATION_VALUE bt
+		on
+		bt.id=ulp.BODY_TYPE_ID
+		left join
+		INF_CONFIGURATION_VALUE si on
+		si.id=ulp.SEATS_ID
+		left join
+		INF_CONFIGURATION_VALUE vni on
+		vni.id=ulp.VEHICLE_NAME_ID
+		left join
+		INF_CONFIGURATION_VALUE fti on
+		fti.id=ulp.FUEL_TYPE_ID
+		where
+		ulp.REGISTER_TYPE=#{reportName}
+		<if test="_databaseId == 'oracle'">
+			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and ulp.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(ULP.VEHICLE_NUMBER) LIKE
+			upper(#{filterPattern})
+		</if>
+	</select>
+	<select id="getBookAppointmentReportDownload"
+		resultType="com.project.tour.travels.TourTravels.report.dto.BookAppointmentReportVo">
+		<if test=" user != null  and user != ''">
+			<bind name="filterPattern" value="'%'+ user + '%'" />
+		</if>
+	SELECT
+	vehicle.id as id,
+	vehicle.MOBILE_NUMBER as mobileNumber,
+	vehicle.VEHICLE_NUMBER as vehicleNumber,
+	TRUNC(vehicle.CREATED_DATE) as createdDate,
+	ulp1.user_id as createdBy,
+	vehicle.APPOINTMENT_DATE as appointmentDate,
+	vehicle.PROBLEM_DESCRIPTION as problemDescription,
+	vehicle.FULL_NAME as fullName,
+	vehicle.EMAIL as email,
+	vehicle.MOBILE_NUMBER
+	as mobileNumber,
+	vehicle.APPOINTMENT_TIME as appointmentTime,
+	vehicle.COMMENTS as approverComments,
+	icv.description
+	as status,
+	vp.description as vehicleType,
+	appointmentMode.description as
+	appointmentMode,
+	vehicleManufacturer.description as vehicleManufacturer,
+	appointmentType.description as appointmentType,
+	registrationType.description as registrationType,
+	priorityLevel.description as priorityLevel,
+	vehicle.REMINDER_REQUIRED as reminderRequired,
+	vehicle.REMINDER_DATE as
+	reminderDate
+	from INF_BOOK_APPOINTMENT vehicle
+	left join INF_CONFIGURATION_VALUE
+	icv on
+	icv.id=vehicle.status_id
+	left join user_login_profile ulp1 on
+	ulp1.ID
+	=vehicle.created_by
+	left join INF_CONFIGURATION_VALUE vp on
+	vp.id=vehicle.VEHICLE_TYPE_ID
+	left join INF_CONFIGURATION_VALUE
+	appointmentMode on appointmentMode.id=vehicle.APPOINTMENT_MODE_ID
+	left join
+	INF_CONFIGURATION_VALUE vehicleManufacturer on
+	vehicleManufacturer.id=vehicle.VEHICLE_MANUFACTURER_ID
+	left join
+	INF_CONFIGURATION_VALUE appointmentType on
+	appointmentType.id=vehicle.APPOINTMENT_TYPE_ID
+	left join INF_CONFIGURATION_VALUE
+	registrationType on registrationType.id=vehicle.REGISTRATION_TYPE_ID
+	left join INF_CONFIGURATION_VALUE
+	priorityLevel on priorityLevel.id=vehicle.PRIORITY_LEVEL_ID
+
+	where 1=1
+		<if test="_databaseId == 'oracle'">
+			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
+			and trunc(vehicle.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
+		</if>
+		<if test="_databaseId == 'sqlserver'">
+			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
+			23:59:59'
+		</if>
+		<if test="status != null">
+			and vehicle.status_id=#{status}
+		</if>
+		<if test=" user != null  and user != ''">
+			AND upper(vehicle.VEHICLE_NUMBER) LIKE
+			upper(#{filterPattern})
+		</if>
+	</select>
 </mapper>

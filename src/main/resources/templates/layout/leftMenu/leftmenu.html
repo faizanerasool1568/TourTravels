@@ -3,123 +3,111 @@
 	xmlns:th="http://www.thymeleaf.org">
 <body>
 	<aside class="leftnav" th:fragment="leftmenu">
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem active" id="dateline" href="javascript:void(0);"
-					onclick="postToCanvas('dateline');" target="icanvas">Dashboard</a>
-			</div>
+		<nav class="singlelist">
+			<ul>
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="dateline" href="javascript:void(0);"
+					onclick="postToCanvas('/dashboard/home');" target="icanvas">Dashboard</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createAdminProfile" href="javascript:void(0);"
+					onclick="postToCanvas('/admin/start');" target="icanvas">Create
+						Admin Profile</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createCustomerProfile" href="javascript:void(0);"
+					onclick="postToCanvas('/customer/start');" target="icanvas">Create
+						Customer Profile</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createDriverProfile" href="javascript:void(0);"
+					onclick="postToCanvas('/driver/start');" target="icanvas">
+						Create Driver Profile</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createTourPartner" href="javascript:void(0);"
+					onclick="postToCanvas('/jariaPartner/start');" target="icanvas">Create
+						Tour and Travels Partner</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createBusinessPartner" href="javascript:void(0);"
+					onclick="postToCanvas('/businessPartner/start');" target="icanvas">
+						Create Business Partner</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createVehicle" href="javascript:void(0);"
+					onclick="postToCanvas('/vehicle/start');" target="icanvas">Register
+						New Vehicle</a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createOutstation" href="javascript:void(0);"
+					onclick="postToCanvas('/outstation/start');" target="icanvas">Book
+						Outstation </a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="createAirportPickupAndDropRegister" href="javascript:void(0);"
+					onclick="postToCanvas('/airportPickDropRegister/start');"
+					target="icanvas"> Airport Pickup & Drop off </a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem" id="buyCar"
+					href="javascript:void(0);" onclick="postToCanvas('/buyCar/start');"
+					target="icanvas">Buy Used Car</a></li>
+
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="sellCar" href="javascript:void(0);"
+					onclick="postToCanvas('/sellCar/start');" target="icanvas">
+						Sell Used Car </a></li>
+
+				<li class="glossymenu leftMenu"><a class="menuitem"
+					id="bookAppointment" href="javascript:void(0);"
+					onclick="postToCanvas('/bookAppointment/start');" target="icanvas">
+						Book Appointment </a></li>
+
+
+				<li class="glossymenu leftMenu"><a data-toggle="collapse"
+					href="#driver_menu" class="lbl">Enquiries</a>
+					<ul class="collapse" id="driver_menu">
+						<li><a class="lbl1" id="createDriverEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/driverEnquiry/start');" target="icanvas">Driver
+								Enquiry</a></li>
+						<li><a class="lbl1" id="createbusinessPartnerEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/businessPartnerEnquiry/start');"
+							target="icanvas">Partner Enquiry</a></li>
+						<li><a class="lbl1" id="enquireOutstation"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/outstationEnquiry/start');"
+							target="icanvas">Outstation Enquiry</a></li>
+						<li><a class="lbl1" id="createAirportPickupDropEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/airportEnquiry/start');" target="icanvas">Airport
+								Pickup & Drop off Enquiry</a></li>
+
+						<li><a class="lbl1" id="createHolidayPackageEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/holidayPackageEnquiry/start');"
+							target="icanvas">Holiday Package Enquiry</a></li>
+
+						<li><a class="lbl1" id="createHajjUmrahPackageEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/hajjUmrahPackageEnquiry/start');"
+							target="icanvas">Hajj & Umrah Package Enquiry</a></li>
+
+						<li><a class="lbl1" id="createRentCarEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/rentCarEnquiry/start');" target="icanvas">Rent
+								Car Booking Enquiry</a></li>
+
+						<li><a class="lbl1" id="createWeddingCarEnquiry"
+							href="javascript:void(0);"
+							onclick="postToCanvas('/weddingCarEnquiry/start');"
+							target="icanvas">Wedding Car Enquiry</a></li>
+					</ul></li>
+			</ul>
 		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createAdminProfile" href="javascript:void(0);"
-					onclick="postToCanvas('/admin/start');" target="icanvas">Create Admin Profile</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createCustomerProfile" href="javascript:void(0);"
-					onclick="postToCanvas('/customer/start');" target="icanvas">Create Customer Profile</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createDriverProfile" href="javascript:void(0);"
-					onclick="postToCanvas('/driver/start');" target="icanvas">Create Driver Profile</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createTourPartner" href="javascript:void(0);"
-					onclick="postToCanvas('/jariaPartner/start');" target="icanvas">Create Tour and Travels Partner</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createBusinessPartner" href="javascript:void(0);"
-					onclick="postToCanvas('/businessPartner/start');" target="icanvas">Create Business Partner</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createVehicle" href="javascript:void(0);"
-					onclick="postToCanvas('/vehicle/start');" target="icanvas">Register New Vehicle</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createOutStationRegister" href="javascript:void(0);"
-					onclick="postToCanvas('/outstationRegister/start');" target="icanvas">Book Outstation</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createAirportPickupAndDropRegister" href="javascript:void(0);"
-					onclick="postToCanvas('/airportPickDropRegister/start');" target="icanvas">Airport Pickup & Drop off</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createAirportPickupDropEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/airportPickupDropEnquiry/start');" target="icanvas">Airport Pickup & Drop off Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createHolidayPackageEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/holidayPackageEnquiry/start');" target="icanvas">Holiday Package Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createHajjUmrahPackageEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/hajjUmrahPackageEnquiry/start');" target="icanvas">Hajj & Umrah Package Enquiry</a>
-			</div>
-		</nav>
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createOutStationEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/outstationEnquiry/start');" target="icanvas">Outstation Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createRentCarEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/rentCarEnquiry/start');" target="icanvas">Rent Car Booking Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createbusinessPartnerEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/businessPartnerEnquiry/start');" target="icanvas">Business Partner Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createDriverEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/driverEnquiry/start');" target="icanvas">Driver Enquiry</a>
-			</div>
-		</nav>
-		
-		<nav class="multilist">
-			<div class="glossymenu leftMenu">
-				<a class="menuitem" id="createWeddingCarEnquiry" href="javascript:void(0);"
-					onclick="postToCanvas('/weddingCarEnquiry/start');" target="icanvas">Wedding Car Enquiry</a>
-			</div>
-		</nav>
+
 	</aside>
 </body>
 </html>

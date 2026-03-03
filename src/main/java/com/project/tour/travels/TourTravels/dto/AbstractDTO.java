@@ -1,15 +1,20 @@
 package com.project.tour.travels.TourTravels.dto;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 public class AbstractDTO implements Serializable {
-	private static final long serialVersionUID = 5422588710329994661L;
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -4180015207059030282L;
 	private Map<String, String> extras = new HashMap<String, String>();
 	private Long id;
 
@@ -44,6 +49,9 @@ public class AbstractDTO implements Serializable {
 	private String fullPayRecpFileName;
 	private MultipartFile fullPayRecpUploadFile;
 	private Long fullPayRecpDocumentId;
+	private String reminder;
+	@DateTimeFormat(iso = ISO.DATE)
+	private LocalDate reminderDate;
 
 	public Map<String, String> getExtras() {
 		return extras;
@@ -251,6 +259,22 @@ public class AbstractDTO implements Serializable {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public String getReminder() {
+		return reminder;
+	}
+
+	public void setReminder(String reminder) {
+		this.reminder = reminder;
+	}
+
+	public LocalDate getReminderDate() {
+		return reminderDate;
+	}
+
+	public void setReminderDate(LocalDate reminderDate) {
+		this.reminderDate = reminderDate;
 	}
 
 }

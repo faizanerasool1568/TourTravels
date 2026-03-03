@@ -6,12 +6,15 @@
 	</h1>
 	<div class="header_cntrl pull-right">
 		<div class="user_nme pull-right hidden-xs">
-			<span sec:authentication="principal.fullname">Simon Powell</span>
+			<div sec:authorize="isAuthenticated()">
+				<span
+					th:text="${#authentication?.principal?.fullname ?: #authentication?.name}">User</span>
+			</div>
 		</div>
-<!-- 		<form th:action="@{/logout}" method="post"> -->
-<!-- 							<button type="submit" class="list-group-item list-logout"> -->
-<!-- 								<i class="fa fa-sign-out fa-lg"></i> Logout -->
-<!-- 							</button> -->
-<!-- 						</form> -->
+		<!-- 		<form th:action="@{/logout}" method="post"> -->
+		<!-- 							<button type="submit" class="list-group-item list-logout"> -->
+		<!-- 								<i class="fa fa-sign-out fa-lg"></i> Logout -->
+		<!-- 							</button> -->
+		<!-- 						</form> -->
 	</div>
 </header>

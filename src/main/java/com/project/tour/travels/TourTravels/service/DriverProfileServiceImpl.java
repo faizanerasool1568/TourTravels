@@ -1,5 +1,6 @@
 package com.project.tour.travels.TourTravels.service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -28,7 +29,7 @@ import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
-import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
+import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
 import com.project.tour.travels.TourTravels.mapper.ReportMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserLoginProfileRepository;
@@ -55,7 +56,7 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 
 	@Autowired
 	public DriverProfileServiceImpl() {
-		super(TOUR_SERVICES_CONSTANTS.CREATE_DRIVER_USER, DriverProfileServiceImpl.class);
+		super(Tour_Services_Constants.CREATE_DRIVER_USER, DriverProfileServiceImpl.class);
 
 	}
 
@@ -102,8 +103,6 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 			loginProfile.setPassword(passwordEncoder.encode(vo.getMobileNumber()));
-			if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
-				loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		} else {
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
@@ -119,7 +118,8 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 				configurationValueRepository.findByConfigurationTypeCodeAndCode("EXPERIENCE", vo.getExperience()));
 		if (vo.getTouristLicense() != null && vo.getTouristLicense().getId() != null)
 			userProfileInfo.setTouristLicenseId(configurationValueRepository.findOne(vo.getTouristLicense().getId()));
-
+		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
+			loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		// Personal Address
 		userProfileInfo.setRoomNumber(vo.getRoomNumber());
 		userProfileInfo.setPinCode(vo.getPinCode());
@@ -146,9 +146,14 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		userProfileInfo.setCompanyStreet(vo.getCompanyStreet());
 		userProfileInfo.setCompanyNearBy(vo.getCompanyNearBy());
 		// Salary Details
-		userProfileInfo.setApprovedSalary(vo.getApprovedSalary());
-		userProfileInfo.setExpectedSalary(vo.getExpectedSalary());
-		userProfileInfo.setCurrentSalary(vo.getCurrentSalary());
+		userProfileInfo.setApprovedSalary(vo.getApprovedSalary().toString());
+		userProfileInfo.setExpectedSalary(vo.getExpectedSalary().toString());
+		userProfileInfo.setCurrentSalary(vo.getCurrentSalary().toString());
+		userProfileInfo.setReminderRequired(vo.getReminder());
+		if (vo.getReminder().equals("YES"))
+			userProfileInfo.setReminderDate(vo.getReminderDate());
+		else 
+			userProfileInfo.setReminderDate(null);
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
@@ -204,8 +209,13 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 					new CodeAndDescriptionDTO(loginProfile.getUserProfileInfo().getTouristLicenseId().getId(),
 							value.getCode(), value.getDescription()));
 		}
+		DriverProfileVo.setApprovedSalary(new BigDecimal(loginProfile.getUserProfileInfo().getApprovedSalary()));
+		DriverProfileVo.setExpectedSalary(new BigDecimal(loginProfile.getUserProfileInfo().getExpectedSalary()));
+		DriverProfileVo.setCurrentSalary(new BigDecimal(loginProfile.getUserProfileInfo().getCurrentSalary()));
+		if (loginProfile.getUserProfileInfo().getReminderRequired() != null) {
+			DriverProfileVo.setReminder(loginProfile.getUserProfileInfo().getReminderRequired());
+		}
 		helperService.setDocuments(loginProfile.getUserProfileInfo(), DriverProfileVo);
-
 		return DriverProfileVo;
 	}
 
@@ -215,10 +225,10 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		@SuppressWarnings("rawtypes")
 		List list = new ArrayList();
 		list = reportMapper.getDriverReportDownload(searchCriteria);
-		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "WhatsApp Number", "Email ID",
-				"Joining Date", "Experience", "Salary Details", "Refer By", "Daily Commuter", "Status",
-				"Last Approver Comments", "Created Date", "Created By");
-		searchCriteria.setReportName(TOUR_SERVICES_CONSTANTS.CREATE_DRIVER_USER);
+		List<String> headers = Arrays.asList("Email ID", "Full Name", "Mobile Number", "WhatsApp Number",
+				"Joining Date", "Experience", "Salary Details", "Refer By", "Daily Commuter", "Reminder Flag",
+				"Reminder Date", "Status", "Last Approver Comments", "Created Date", "Created By");
+		searchCriteria.setReportName(Tour_Services_Constants.CREATE_DRIVER_USER);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Driver User Report", searchCriteria);
 		} catch (Exception e) {

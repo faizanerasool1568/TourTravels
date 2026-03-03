@@ -21,6 +21,8 @@ public class TourTravelPartnerReportVo {
 	private LocalDate joiningDate;
 	private String experience;
 	private String salary;
+	private String reminderRequired;
+	private LocalDate reminderDate;
 
 	public String getFirstName() {
 		return firstName;
@@ -156,6 +158,22 @@ public class TourTravelPartnerReportVo {
 
 	public void setSalary(String salary) {
 		this.salary = salary;
+	}
+
+	public String getReminderRequired() {
+		return reminderRequired;
+	}
+
+	public void setReminderRequired(String reminderRequired) {
+		this.reminderRequired = reminderRequired;
+	}
+
+	public LocalDate getReminderDate() {
+		return reminderDate;
+	}
+
+	public void setReminderDate(LocalDate reminderDate) {
+		this.reminderDate = reminderDate;
 	}
 
 }

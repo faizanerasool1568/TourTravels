@@ -1,0 +1,155 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
+	<p class="bg-info sub_head" id="messageContent">Book Appointment</p>
+	<div class="row">
+		<div class="col-sm-4">
+			<div class="form-group">
+				<label><span>Full Name</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Full Name"
+					th:field="*{fullName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Full Name without special chars',
+					data-errormessage-value-missing='Please Enter Full Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Vehicle Registration Type</label> <span class="mandi">*</span>
+				<select placeholder="Select Vehicle Registration Type"
+					required="required" class="form-control chosen-select"
+					th:field="${dto.registrationType.id}">
+					<option value=""></option>
+					<option th:each="value : ${REGISTRATION_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label><span>Vehicle Number</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Vehicle Number"
+					th:field="*{vehicleNumber}" th:readonly="${isEdit}"
+					th:attr="data-errormessage-type-mismatch='Please enter Vehicle Number without special chars',
+					data-errormessage-value-missing='Please Enter Vehicle Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Appointment Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Appointment Type" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.appointmentType.id}">
+					<option value=""></option>
+					<option th:each="value : ${APPOINTMENT_TYPE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-4">
+			<div class="form-group">
+				<label><span>Mobile Number</span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="Mobile Number" th:field="*{mobileNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Vehicle Manufacturer</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Manufacturer" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.vehicleManufacturer.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_MANF_TYPE}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Appointment Mode</label> <span class="mandi">*</span> <select
+					placeholder="Select Appointment Mode" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.appointmentMode.id}">
+					<option value=""></option>
+					<option th:each="value : ${APPOINTMENT_MODE_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Appointment Date<span class="mandi"> *</span></label> <input
+					type="date" class="form-control" required="required"
+					th:attr="data-errormessage-value-missing='Please Select Appointment Date'"
+					placeholder="DD/MM/YYYY" autocomplete="off"
+					th:field="*{appointmentDate}" />
+			</div>
+		</div>
+		<div class="col-sm-4">
+			<div class="form-group">
+				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control email" placeholder="Email ID"
+					th:field="*{email}" minlength="5" maxlength="30"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+			</div>
+			<div class="form-group">
+				<label>Vehicle Type</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Type" required="required"
+					class="form-control chosen-select" th:field="${dto.vehicleType.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_TYPE}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Priority Level</label> <span class="mandi">*</span> <select
+					placeholder="Select Priority Level" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.priorityLevel.id}">
+					<option value=""></option>
+					<option th:each="value : ${PRIORITY_LEVEL_VALUES}"
+						th:value="${value.id}" th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label> Appointment Time </label> <span class="mandi">*</span> <input
+					type="time" class="form-control" th:field="${dto.appointmentTime}"
+					th:required="required"> </input>
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="row">
+		<div class="form-group col-sm-6">
+			<label>Problem Description</label><span class="mandi">*</span>
+			<textarea rows="4" cols="50" type="text" class="form-control"
+				minLength="5" maxLength="100" autocomplete="off"
+				placeholder="Problem Description"
+				th:field="${dto.problemDescription}"
+				th:attr="data-errormessage-type-mismatch='Please enter Problem Description without special chars',
+					data-errormessage-value-missing='Please Enter Problem Description'"
+				required="required"></textarea>
+		</div>
+	</div>
+
+	<div th:replace="module/common/comments_reminder :: reminder"></div>
+	<!-- 	<div class="alert alert-info info"> -->
+	<!-- 		<div class="form-group"> -->
+	<!-- 			<div class="checkinput_pos"> -->
+	<!-- 				<label class="checkinput"><input class="check-hidden" -->
+	<!-- 					type="checkbox" required="required" -->
+	<!-- 					th:field="${dto.isTermsAccepted}"> <span> <span>I -->
+	<!-- 							agree to Jariyah Complete Vehicle Care Privacy Policy, Disclaimer -->
+	<!-- 							and Terms & Conditions.</label> -->
+	<!-- 				<div class="ws-errorbox display_block" -->
+	<!-- 					th:if="${#fields.hasErrors('isTermsAccepted')}"> -->
+	<!-- 					<p class="help-block" th:errors="${dto.isTermsAccepted}">Validation -->
+	<!-- 						Message</p> -->
+	<!-- 				</div> -->
+	<!-- 			</div> -->
+	<!-- 		</div> -->
+	<!-- 	</div> -->
+</body>
+</html>
+

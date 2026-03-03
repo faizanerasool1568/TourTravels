@@ -22,7 +22,7 @@
                     $('#aadharFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-                 $("#aadharfail").text("Please upload with valid format");
+            $("#aadharfail").text(textStatus.responseText);
             $("#aadharfail").show();
             $("#aadharSuccess").text("No File Choosen");
             $("#uploadAadharFile").val("");
@@ -54,7 +54,7 @@
                     $('#panFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#panfail").text("Please upload with valid format");
+            $("#panfail").text(textStatus.responseText);
             $("#panfail").show();
             $("#panSuccess").text("No File Choosen");
             $("#uploadPanFile").val("");
@@ -86,7 +86,7 @@
                     $('#dlFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#dlfail").text("Please upload with valid format");
+            $("#dlfail").text(textStatus.responseText);
             $("#dlfail").show();
             $("#dlSuccess").text("No File Choosen");
             $("#uploadDlFile").val("");
@@ -118,7 +118,7 @@
                     $('#billFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#billfail").text("Please upload with valid format");
+            $("#billfail").text(textStatus.responseText);
             $("#billfail").show();
             $("#billSuccess").text("No File Choosen");
             $("#uploadbillFile").val("");
@@ -150,7 +150,7 @@
                     $('#ghumastaFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#ghumastafail").text("Please upload with valid format");
+            $("#ghumastafail").text(textStatus.responseText);
             $("#ghumastafail").show();
             $("#ghumastaSuccess").text("No File Choosen");
             $("#uploadghumastaFile").val("");
@@ -182,7 +182,7 @@
                     $('#advPayRecpFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#advPayRecpfail").text("Please upload with valid format");
+            $("#advPayRecpfail").text(textStatus.responseText);
             $("#advPayRecpfail").show();
             $("#advPayRecpSuccess").text("No File Choosen");
             $("#uploadAdvPayRecpFile").val("");
@@ -214,7 +214,7 @@
                     $('#fullPayRecpFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#fullPayRecpfail").text("Please upload with valid format");
+            $("#fullPayRecpfail").text(textStatus.responseText);
             $("#fullPayRecpfail").show();
             $("#fullPayRecpSuccess").text("No File Choosen");
             $("#uploadfullPayRecpFile").val("");
@@ -246,7 +246,7 @@
                     $('#otherFileName').val(data);
                 },
                 error: function(textStatus, errorThrown) {
-            $("#otherfail").text("Please upload with valid format");
+            $("#otherfail").text(textStatus.responseText);
             $("#otherfail").show();
             $("#otherSuccess").text("No File Choosen");
             $("#uploadOtherFile").val("");
@@ -268,3 +268,4 @@
                               }
 					});
 	});
+	

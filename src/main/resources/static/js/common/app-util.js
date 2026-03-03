@@ -43,7 +43,31 @@ function postToCanvas(path,  paramValue) {
     }
     form.submit();
 }
+function postToCanvasJson(path, parameters) {
+	var form = $('#formMenu');
+	form.attr("method", "post");
+	form.attr("action", getURL(path));
+	form.attr("target", "icanvas");
 
+	form.children()
+		.not(':first-child')
+		.remove();
+	if (parameters != null) {
+		$.each(parameters, function(key, value) {
+			var field = $('<input></input>');
+
+			field.attr("type", "hidden");
+			field.attr("name", key);
+			field.attr("value", value);
+
+			form.append(field);
+		});
+	}
+	// The form needs to be a part of the document in
+	// order for us to be able to submit it.
+	$(document.body).append(form);
+	form.submit();
+}
 
 
 var noSpinner = ["keep-alive", "secure-images","save-usercorporate-template","user-access-session","user-confirm"];
@@ -118,6 +142,14 @@ function showingSpinner() {
 	
 };
 
+
+$(document).on("change", "#reminder", function(e) {
+var id = $("#reminder").val();
+console.log(id);
+   if('NO'==id){
+   $("#reminderDate").val('');
+   }
+});
 
 
 

@@ -1,0 +1,30 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="layout/adminLayout">
+<body>
+	<section class="content" layout:fragment="list-of-items">
+		<form name="frmCreate" id="frmCreate" th:action="@{/save}"
+			method="post" th:object="${dto}" class="ws-validate">
+
+			<div id="ajaxError"></div>
+			<div class="panel panel-default">
+				<div class="panel-body">
+					<div
+						th:replace="module/hajjUmrahPackageEnquiry/formHajjUmrahPackageEnquiry"
+						th:remove="tag"></div>
+					<div th:replace="module/common/createButtons"></div>
+				</div>
+			</div>
+		</form>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/common/hajjUmrahPackageEnquiry.js}"></script>
+		<script th:src="@{/js/common/pagination.js}"></script>
+	</th:block>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,131 @@
+<div class="row">
+	<div class="form-group col-sm-4">
+		<label><span>Upload RC Book</span></label> <br /> <input
+			type="hidden" th:field="${dto.rcFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach RC Book</span><input
+			type="file" th:field="${dto.rcUploadFile}" id="uploadRcFile"
+			class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span> <span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.rcFileName}" th:attr="data-id=${dto.rcDocumentId}">
+			<i class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="rcSuccess" th:text="${dto.rcFileName}"></span>
+		<br /> <span id="rcfail" style="display: none; color: red;"></span> <br />
+		<span th:unless="${dto.rcFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-4">
+		<label><span>Upload Insurance</span></label><br /> <input
+			type="hidden" th:field="${dto.insuranceFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach Insurance</span><input
+			type="file" th:field="${dto.insuranceUploadFile}"
+			id="uploadInsuranceFile" class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span><span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.insuranceFileName}"
+			th:attr="data-id=${dto.insuranceDocumentId}"> <i
+			class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="insuranceSuccess"
+			th:text="${dto.insuranceFileName}"></span> <br /> <span
+			id="insurancefail" style="display: none; color: red;"></span> <br />
+		<span th:unless="${dto.insuranceFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-4">
+		<label><span>Upload PUC</span></label><br /> <input type="hidden"
+			th:field="${dto.pucFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach PUC</span><input
+			type="file" th:field="${dto.pucUploadFile}" id="uploadPucFile"
+			class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span> <span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.pucFileName}" th:attr="data-id=${dto.pucDocumentId}">
+			<i class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="pucSuccess" th:text="${dto.pucFileName}"></span> <br />
+		<span id="pucfail" style="display: none; color: red;"></span> <br />
+		<span th:unless="${dto.pucFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-4">
+		<label><span>Upload PT</span></label><br /> <input type="hidden"
+			th:field="${dto.ptFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach PT</span><input
+			type="file" th:field="${dto.ptUploadFile}" id="uploadPtFile"
+			class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span> <span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.ptFileName}" th:attr="data-id=${dto.ptDocumentId}">
+			<i class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="ptSuccess" th:text="${dto.ptFileName}"></span> <br />
+		<span id="ptfail" style="display: none; color: red;"></span> <br /> <span
+			th:unless="${dto.ptFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-4">
+		<label><span>Upload Speed Governer</span></label><br /> <input
+			type="hidden" th:field="${dto.speedGovernerFileName}"><span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach Speed
+				Governer </span><input type="file"
+			th:field="${dto.speedGovernerUploadFile}"
+			id="uploadSpeedGovernerFile" class="form-control"
+			placeholder="Upload..." onclick="this.value=null;"></input>
+		</span> <span> </span><span class="btn btn-info downloadDoc"
+			th:if="${dto.speedGovernerFileName}"
+			th:attr="data-id=${dto.speedGovernerDocumentId}"> <i
+			class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="speedGovernerSuccess"
+			th:text="${dto.speedGovernerFileName}"></span> <br /> <span
+			id="speedGovernerfail" style="display: none; color: red;"></span> <br />
+		<span th:unless="${dto.speedGovernerFileName}" class="text-primary"></span>
+	</div>
+
+	<div class="form-group col-sm-4">
+		<label><span>Upload Road Tax</span></label><br /> <input
+			type="hidden" th:field="${dto.roadTaxFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach Road Tax </span><input
+			type="file" th:field="${dto.roadTaxUploadFile}"
+			id="uploadRoadTaxFile" class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span><span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.roadTaxFileName}"
+			th:attr="data-id=${dto.roadTaxDocumentId}"> <i
+			class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="roadTaxSuccess" th:text="${dto.roadTaxFileName}"></span>
+		<br /> <span id="roadTaxfail" style="display: none; color: red;"></span>
+		<br /> <span th:unless="${dto.roadTaxFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-4">
+		<label><span>Upload Fitness Certificate</span></label><br /> <input
+			type="hidden" th:field="${dto.fitnessFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach Fitness</span><input
+			type="file" th:field="${dto.fitnessUploadFile}"
+			id="uploadFitnessFile" class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span> <span> </span> <span class="btn btn-info downloadDoc"
+			th:if="${dto.fitnessFileName}"
+			th:attr="data-id=${dto.fitnessDocumentId}"> <i
+			class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="fitnessSuccess" th:text="${dto.fitnessFileName}"></span>
+		<br /> <span id="fitnessfail" style="display: none; color: red;"></span>
+		<br /> <span th:unless="${dto.fitnessFileName}" class="text-primary"></span>
+	</div>
+	<div class="form-group col-sm-6">
+		<label><span>Upload Permit</span></label><br /> <input type="hidden"
+			th:field="${dto.permitFileName}"> <span
+			class="btn btn-success fileinput-button"> <i
+			class="glyphicon glyphicon-file"></i> <span>Attach Permit
+				Documents </span><input type="file" th:field="${dto.permitUploadFile}"
+			id="uploadPermitFile" class="form-control" placeholder="Upload..."
+			onclick="this.value=null;"></input>
+		</span> <span> </span><span class="btn btn-info downloadDoc"
+			th:if="${dto.permitFileName}"
+			th:attr="data-id=${dto.permitDocumentId}"> <i
+			class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+		</span> <br /> <span id="permitSuccess" th:text="${dto.permitFileName}"></span>
+		<br /> <span id="permitfail" style="display: none; color: red;"></span>
+		<br /> <span th:unless="${dto.permitFileName}" class="text-primary"></span>
+	</div>
+</div>

@@ -11,7 +11,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "CUSTOMER_PROFILE_INFO")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "idgen", sequenceName = "CUSTOMER_PROFILE_INFO_SEQ")
+@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "profilegen", sequenceName = "CUSTOMER_PROFILE_INFO_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class UserProfileInfo extends AbstractEntity {
 
@@ -136,6 +136,44 @@ public class UserProfileInfo extends AbstractEntity {
 
 	@Column(name = "APPROVED_SALARY")
 	private String approvedSalary;
+
+	@Column(name = "AGREEMENT_ID")
+	private String agreementId;
+
+	@Column(name = "AGREEMENT_AMOUNT")
+	private String agreementAmount;
+
+	@OneToOne
+	@JoinColumn(name = "LOCKING_PERIOD_ID")
+	private ConfigurationValue lockingPeriodId;
+
+	@OneToOne
+	@JoinColumn(name = "COMPANY_NOTICE_PERIOD_ID")
+	private ConfigurationValue companyNoticePeriodId;
+
+	@OneToOne
+	@JoinColumn(name = "AGREEMENT_REVIEWER_ID")
+	private ConfigurationValue agreementReviewerId;
+
+	@OneToOne
+	@JoinColumn(name = "BREAKING_PENALTY_ID")
+	private ConfigurationValue breakingPenaltyId;
+
+	@OneToOne
+	@JoinColumn(name = "PARTNER_NOTICE_PERIOD_ID")
+	private ConfigurationValue partnerNoticePeriodId;
+
+	@Column(name = "DATE_OF_AGREEMENT")
+	private LocalDate dateOfAgreement;
+
+	@Column(name = "GST_NUMBER")
+	private String gstNumber;
+
+	@Column(name = "REMINDER_REQUIRED")
+	private String reminderRequired;
+
+	@Column(name = "REMINDER_DATE")
+	private LocalDate reminderDate;
 
 	public String getMobileNumber() {
 		return mobileNumber;
@@ -431,6 +469,94 @@ public class UserProfileInfo extends AbstractEntity {
 
 	public void setShopNumber(String shopNumber) {
 		this.shopNumber = shopNumber;
+	}
+
+	public String getAgreementId() {
+		return agreementId;
+	}
+
+	public void setAgreementId(String agreementId) {
+		this.agreementId = agreementId;
+	}
+
+	public String getAgreementAmount() {
+		return agreementAmount;
+	}
+
+	public void setAgreementAmount(String agreementAmount) {
+		this.agreementAmount = agreementAmount;
+	}
+
+	public ConfigurationValue getLockingPeriodId() {
+		return lockingPeriodId;
+	}
+
+	public void setLockingPeriodId(ConfigurationValue lockingPeriodId) {
+		this.lockingPeriodId = lockingPeriodId;
+	}
+
+	public ConfigurationValue getCompanyNoticePeriodId() {
+		return companyNoticePeriodId;
+	}
+
+	public void setCompanyNoticePeriodId(ConfigurationValue companyNoticePeriodId) {
+		this.companyNoticePeriodId = companyNoticePeriodId;
+	}
+
+	public ConfigurationValue getAgreementReviewerId() {
+		return agreementReviewerId;
+	}
+
+	public void setAgreementReviewerId(ConfigurationValue agreementReviewerId) {
+		this.agreementReviewerId = agreementReviewerId;
+	}
+
+	public ConfigurationValue getBreakingPenaltyId() {
+		return breakingPenaltyId;
+	}
+
+	public void setBreakingPenaltyId(ConfigurationValue breakingPenaltyId) {
+		this.breakingPenaltyId = breakingPenaltyId;
+	}
+
+	public ConfigurationValue getPartnerNoticePeriodId() {
+		return partnerNoticePeriodId;
+	}
+
+	public void setPartnerNoticePeriodId(ConfigurationValue partnerNoticePeriodId) {
+		this.partnerNoticePeriodId = partnerNoticePeriodId;
+	}
+
+	public LocalDate getDateOfAgreement() {
+		return dateOfAgreement;
+	}
+
+	public void setDateOfAgreement(LocalDate dateOfAgreement) {
+		this.dateOfAgreement = dateOfAgreement;
+	}
+
+	public String getGstNumber() {
+		return gstNumber;
+	}
+
+	public void setGstNumber(String gstNumber) {
+		this.gstNumber = gstNumber;
+	}
+
+	public String getReminderRequired() {
+		return reminderRequired;
+	}
+
+	public void setReminderRequired(String reminderRequired) {
+		this.reminderRequired = reminderRequired;
+	}
+
+	public LocalDate getReminderDate() {
+		return reminderDate;
+	}
+
+	public void setReminderDate(LocalDate reminderDate) {
+		this.reminderDate = reminderDate;
 	}
 
 }

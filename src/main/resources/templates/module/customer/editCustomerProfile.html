@@ -1,23 +1,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:th="http://www.thymeleaf.org"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-	layout:decorate="/layout/adminLayout">
+	layout:decorate="layout/adminLayout">
 <body>
-	<div class="modal-dialog modal-lg" role="document" th:fragment="edit">
-		<div class="modal-content">
-			<form name="frmUpdate" id="frmUpdate" th:action="@{/save}"
-				method="post" th:object="${dto}" class="ws-validate">
-				<input type="hidden" th:field="*{id}"></input>
-				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal"
-						aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-					<h4 class="modal-title" id="myModalLabel">Edit Customer</h4>
-				</div>
-				<div id="ajaxError"></div>
-				<div class="modal-body">
-					<div th:replace="/module/common/mandatoryField" th:remove="tag"></div>
+	<section class="content" layout:fragment="list-of-items">
+		<form name="frmUpdate" id="frmUpdate" th:action="@{/save}"
+			method="post" th:object="${dto}" class="ws-validate">
+			<input type="hidden" th:field="*{id}"></input>
+
+			<div id="ajaxError"></div>
+			<div class="panel panel-default">
+				<div class="panel-body">
+					<div th:replace="module/common/mandatoryField" th:remove="tag"></div>
 					<p class="bg-info sub_head" id="messageContent">Personal
 						Details</p>
 					<div class="row">
@@ -28,7 +22,7 @@
 										*</span></label> <input type="text"
 									class="form-control alpha-numeric-with-space" maxlength="30"
 									minlength="2" placeholder="First Name" th:field="*{firstName}"
-									th:attr="data-errormessage-type-mismatch='Please enter First Name',
+									th:attr="data-errormessage-type-mismatch='Please enter First Name without special chars',
 					data-errormessage-value-missing='Please Enter First Name'"
 									required="required"></input>
 							</div>
@@ -55,7 +49,7 @@
 								<label><span>Last Name</span></label> <input type="text"
 									class="form-control alpha-numeric-with-space" maxlength="30"
 									minlength="2" placeholder="Last Name" th:field="*{lastName}"
-									th:attr="data-errormessage-type-mismatch='Please enter Last Name',
+									th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 							</div>
 							<div class="form-group">
@@ -87,7 +81,7 @@
 									class="form-control alpha-numeric-with-space" maxlength="30"
 									minlength="1" placeholder="Room / Flat Number"
 									th:field="*{roomNumber}"
-									th:attr="data-errormessage-type-mismatch='Please enter Room / Flat Number',
+									th:attr="data-errormessage-type-mismatch='Please enter Room / Flat Number without special chars',
 					data-errormessage-value-missing='Please Enter Room / Flat Number'"
 									required="required"></input>
 							</div>
@@ -96,7 +90,7 @@
 									type="text" class="form-control alpha-numeric-with-space"
 									maxlength="50" minlength="1" placeholder="Nagar"
 									th:field="*{nagar}"
-									th:attr="data-errormessage-type-mismatch='Please enter Nagar',
+									th:attr="data-errormessage-type-mismatch='Please enter Nagar without special chars',
 					data-errormessage-value-missing='Please Enter Nagar'"
 									required="required"></input>
 							</div>
@@ -105,14 +99,19 @@
 										*</span></label> <input type="text"
 									class="form-control alpha-numeric-with-space" maxlength="20"
 									minlength="1" placeholder="Pin Code" th:field="*{pinCode}"
-									th:attr="data-errormessage-type-mismatch='Please enter Pin Code',
+									th:attr="data-errormessage-type-mismatch='Please enter Pin Code without special chars',
 					data-errormessage-value-missing='Please Enter Pin Code'"
 									required="required"></input>
 							</div>
 							<div class="form-group">
-								<label>Referred By</label><input type="text"
-									class="form-control" th:field="*{referredBy.description}"
-									th:readonly="readonly"> </input>
+								<label>Referred By</label> <select
+									placeholder="Select Referred By"
+									class="form-control chosen-select"
+									th:field="${dto.referredBy.id}">
+									<option value=""></option>
+									<option th:each="value : ${REFER_BY}" th:value="${value.id}"
+										th:text="${value.description}"></option>
+								</select>
 							</div>
 						</div>
 						<div class="col-sm-6">
@@ -121,14 +120,14 @@
 								<input type="text" class="form-control alpha-numeric-with-space"
 									maxlength="50" minlength="5" placeholder="Street"
 									th:field="*{street}" required="required"
-									th:attr="data-errormessage-type-mismatch='Please enter Street',
+									th:attr="data-errormessage-type-mismatch='Please enter Street without special chars',
 					data-errormessage-value-missing='Please Enter Street'"></input>
 							</div>
 							<div class="form-group">
 								<label><span>Near By</span></label> <input type="text"
 									class="form-control alpha-numeric-with-space" maxlength="30"
 									minlength="1" placeholder="Near By" th:field="*{nearBy}"
-									th:attr="data-errormessage-type-mismatch='Please enter Near By',
+									th:attr="data-errormessage-type-mismatch='Please enter Near By without special chars',
 					data-errormessage-value-missing='Please Enter Near By'"></input>
 							</div>
 							<div class="form-group">
@@ -145,42 +144,17 @@
 					</div>
 					<p class="bg-info sub_head" id="messageContent">Attachments</p>
 					<div
-						th:replace="module/common/attachments :: attachments(true, true,false,false,false,false,false,false)"></div>
-					<div class="row">
-						<div class="form-group col-sm-6">
-							<label> Comments</label><span class="mandi">*</span>
-							<textarea rows="4" cols="50" type="text" class="form-control"
-								minLength="5" maxLength="100" autocomplete="off"
-								placeholder="Comments" th:field="${dto.comments}"
-								th:attr="data-errormessage-type-mismatch='Please enter Comments',
-					data-errormessage-value-missing='Please Enter Comments'"
-								required="required"></textarea>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<!-- update -->
-						<button type="button" id="btnUpdate"
-							class="btn btn-primary pull-right">
-							<span><i aria-hidden="true" class="fa fa-refresh"></i></span> <span
-								th:remove="tag">Update</span>
-						</button>
-						<!-- delete -->
-						<div>
-							<button type="button" id="btnDelete" th:attr="data-id=${dto.id}"
-								class="btn btn-danger pull-right">
-								<span><i class="fa fa-trash-o" aria-hidden="true"></i></span> <span>Delete</span>
-							</button>
-						</div>
-
-						<button type="button" id="btnCancel" data-dismiss="modal"
-							class="btn btn-default pull-right">
-							<span>Cancel</span>
-						</button>
-					</div>
+						th:replace="module/common/attachments :: attachments(true, true,false,false,false,false,false,false,false)"></div>
+					<div th:replace="module/common/comments_reminder :: reminder"></div>
+					<div th:replace="module/common/updateButtons"></div>
 				</div>
-			</form>
-		</div>
-	</div>
+			</div>
+		</form>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/customer/customer.js}"></script>
+		<script th:src="@{/js/common/file-upload.js}"></script>
+	</th:block>
 </body>
 </html>
 

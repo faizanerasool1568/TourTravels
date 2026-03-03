@@ -1,7 +1,6 @@
 package com.project.tour.travels.TourTravels.common;
 
 import java.security.SecureRandom;
-import java.util.Locale;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -53,19 +52,18 @@ public class WebUtils {
 		return request.getHeader("User-Agent") != null ? request.getHeader("User-Agent") : "unknown";
 	}
 
-	public static void setPasswordRemainder(HttpServletRequest request, ModelMap model, MessageSource resourceBundle,
-			Locale locale) {
+	public static void setPasswordRemainder(HttpServletRequest request, ModelMap model, MessageSource resourceBundle) {
 		// check MyAuthenticationSuccessHandler code for this session attribute
 		Object pwdReminderDays = request.getSession().getAttribute("password-remainder-days");
 		if (pwdReminderDays != null) {
 			if ("0".equals(pwdReminderDays)) {
-				model.addAttribute("pwdRemainderDays",
-						resourceBundle.getMessage("label.pwd.remainder.immediate", null, locale));
+//				model.addAttribute("pwdRemainderDays",
+//						resourceBundle.getMessage("label.pwd.remainder.immediate", null));
 				model.addAttribute("alerttype", "error");
 			} else if (!"-1".equals(pwdReminderDays)) {
 				String[] args = { (String) pwdReminderDays };
-				model.addAttribute("pwdRemainderDays",
-						resourceBundle.getMessage("label.pwd.remainder.ndays", args, locale));
+//				model.addAttribute("pwdRemainderDays",
+//						resourceBundle.getMessage("label.pwd.remainder.ndays", args));
 				model.addAttribute("alerttype", "warning");
 			}
 			LOGGER.info("pwdRemainderDays :: {}", pwdReminderDays);

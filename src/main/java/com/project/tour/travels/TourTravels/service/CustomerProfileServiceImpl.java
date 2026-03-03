@@ -28,7 +28,7 @@ import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
-import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
+import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
 import com.project.tour.travels.TourTravels.mapper.ReportMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserLoginProfileRepository;
@@ -55,7 +55,7 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 
 	@Autowired
 	public CustomerProfileServiceImpl() {
-		super(TOUR_SERVICES_CONSTANTS.CREATE_CUSTOMER_USER, CustomerProfileServiceImpl.class);
+		super(Tour_Services_Constants.CREATE_CUSTOMER_USER, CustomerProfileServiceImpl.class);
 
 	}
 
@@ -102,8 +102,6 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 			loginProfile.setPassword(passwordEncoder.encode(vo.getMobileNumber()));
-			if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
-				loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		} else {
 			loginProfile.setModifiedDate(LocalDateTime.now());
 			loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
@@ -117,7 +115,15 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 		userProfileInfo.setNagar(vo.getNagar());
 		userProfileInfo.setStreet(vo.getStreet());
 		userProfileInfo.setNearBy(vo.getNearBy());
-		userProfileInfo.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
+		if (vo.getGender() != null && vo.getGender().getId() != null)
+			userProfileInfo.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
+		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
+			loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
+		userProfileInfo.setReminderRequired(vo.getReminder());
+		if (vo.getReminder().equals("YES"))
+			userProfileInfo.setReminderDate(vo.getReminderDate());
+		else 
+			userProfileInfo.setReminderDate(null);
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
@@ -160,6 +166,9 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 			CustomerProfileVo.setReferredBy(new CodeAndDescriptionDTO(loginProfile.getReferById().getId(),
 					value.getCode(), value.getDescription()));
 		}
+		if (loginProfile.getUserProfileInfo().getReminderRequired() != null) {
+			CustomerProfileVo.setReminder(loginProfile.getUserProfileInfo().getReminderRequired());
+		}
 		helperService.setDocuments(loginProfile.getUserProfileInfo(), CustomerProfileVo);
 		return CustomerProfileVo;
 	}
@@ -170,9 +179,10 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 		@SuppressWarnings("rawtypes")
 		List list = new ArrayList();
 		list = reportMapper.getCustomerReportDownload(searchCriteria);
-		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "WhatsApp Number", "Email ID",
-				"Refer By", "Daily Commuter", "Status", "Last Approver Comments", "Created Date", "Created By");
-		searchCriteria.setReportName(TOUR_SERVICES_CONSTANTS.CREATE_CUSTOMER_USER);
+		List<String> headers = Arrays.asList("Email ID", "Full Name", "Mobile Number", "WhatsApp Number", "Refer By",
+				"Daily Commuter", "Reminder Flag", "Reminder Date", "Status", "Last Approver Comments", "Created Date",
+				"Created By");
+		searchCriteria.setReportName(Tour_Services_Constants.CREATE_CUSTOMER_USER);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Customer User Report", searchCriteria);
 		} catch (Exception e) {

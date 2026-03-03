@@ -1,0 +1,221 @@
+
+<div th:if="${dto.type!= null and dto.type.code !=null}" >
+	<p class="bg-info sub_head" id="messageContent">Personal Details</p>
+	<div th:if="${dto.type!= null}" class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>First Name</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="First Name"
+					th:field="${dto.firstName}"
+					th:attr="data-errormessage-type-mismatch='Please enter First Name without special chars',
+					data-errormessage-value-missing='Please Enter First Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Mobile Number </span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="Mobile Number" th:field="${dto.mobileNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid mobile number.',
+					data-errormessage-value-missing='Please Enter Mobile Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
+					type="text" class="form-control email" placeholder="Email ID"
+					th:field="${dto.email}" minlength="5" maxlength="30" th:readonly="${isEdit}"
+					required="required"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
+					data-errormessage-value-missing='Please Enter Email'"></input>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label><span>Last Name</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" minlength="2"
+					maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
+					data-errormessage-value-missing='Please Enter Last Name'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>WhatsApp Number </span> <span class="mandi">*</span></label>
+				<input type="text" class="form-control only-number"
+					placeholder="WhatsApp Number" th:field="${dto.whatsAppNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter the valid WhatsApp number.',
+					data-errormessage-value-missing='Please Enter WhatsApp Number'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Gender</label> <span class="mandi">*</span> <select
+					placeholder="Select Gender" required="required"
+					class="form-control chosen-select" th:field="${dto.gender.id}">
+					<option value=""></option>
+					<option th:each="gender : ${GENDERS}" th:value="${gender.id}"
+						th:text="${gender.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<p th:if="${dto.type!= null and dto.type.code=='PICKUP'}"
+		class="bg-info sub_head" id="messageContent">Pickup Detail</p>
+	<p th:if="${dto.type!= null and dto.type.code=='DROP'}"
+		class="bg-info sub_head" id="messageContent">Drop off Detail</p>
+	<p th:if="${dto.type!= null and dto.type.code=='BOTH_WAY'}"
+		class="bg-info sub_head" id="messageContent">Pickup and Drop off
+		Detail</p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group row">
+				<div class="col-xs-8 form-group">
+					<label>From Date </label> <span class="mandi">*</span> <input
+						type="date" class="form-control past-date"
+						data-dependent-validation='{"from": "toDate", "prop": "max"}'
+						placeholder="DD/MM/YYYY" th:field="${dto.fromDate}"
+						required="required" />
+				</div>
+				<div class="col-xs-4 form-group">
+					<label> From Time </label> <span class="mandi">*</span> <input
+						type="time" class="form-control" th:field="${dto.fromTime}"
+						th:required="required"> </input>
+				</div>
+			</div>
+			<div class="form-group">
+				<label><span>From Location</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="From Location"
+					th:field="${dto.fromLocation}"
+					th:attr="data-errormessage-type-mismatch='Please enter From Location without special chars',
+					data-errormessage-value-missing='Please Enter From Location'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Exact From</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Exact From"
+					th:field="${dto.exactFrom}"
+					th:attr="data-errormessage-type-mismatch='Please enter Exact From without special chars',
+					data-errormessage-value-missing='Please Enter Exact From'"
+					required="required"></input>
+			</div>
+			<div th:if="${dto.type!= null and dto.type.code=='BOTH_WAY'}"
+				class="form-group">
+				<label><span>Return Location</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Return Location"
+					th:field="${dto.returnLocation}"
+					th:attr="data-errormessage-type-mismatch='Please enter Return Location without special chars',
+					data-errormessage-value-missing='Please Enter Return Location'"
+					required="required"></input>
+			</div>
+			<div th:if="${dto.type!= null and dto.type.code=='BOTH_WAY'}"
+				class="form-group">
+				<label><span>Exact From</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Exact From"
+					th:field="${dto.returnExactFrom}"
+					th:attr="data-errormessage-type-mismatch='Please enter Exact From without special chars',
+					data-errormessage-value-missing='Please Enter Exact From'"
+					required="required"></input>
+			</div>
+
+			<div class="form-group">
+				<label>Number of PAX</label><select
+					placeholder="Select Number of PAX"
+					class="form-control chosen-select" th:field="${dto.numberOfPax.id}">
+					<option value=""></option>
+					<option th:each="value : ${PAX_NUMBERS}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Referred By</label> <select placeholder="Select Referred By"
+					class="form-control chosen-select" th:field="${dto.referredBy.id}">
+					<option value=""></option>
+					<option th:each="value : ${REFER_BY}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group row">
+				<div class="col-xs-8 form-group">
+					<label> To Date </label> <span class="mandi">*</span> <input
+						type="date" class="form-control past-date"
+						data-dependent-validation='{"from": "fromDate", "prop": "min"}'
+						placeholder="DD/MM/YYYY" th:field="${dto.toDate}"
+						required="required"></input>
+				</div>
+				<div class="col-xs-4 form-group">
+					<label> To Time </label> <span class="mandi">*</span> <input
+						type="time" class="form-control" th:field="${dto.toTime}"
+						th:required="required" formnovalidate> </input>
+				</div>
+			</div>
+			<div class="form-group">
+				<label><span>To Location</span><span class="mandi"> *</span></label>
+				<input type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="To Location"
+					th:field="${dto.toLocation}"
+					th:attr="data-errormessage-type-mismatch='Please enter To Location without special chars',
+					data-errormessage-value-missing='Please Enter To Location'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label><span>Exact To</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Exact To"
+					th:field="${dto.exactTo}"
+					th:attr="data-errormessage-type-mismatch='Please enter Exact To without special chars',
+					data-errormessage-value-missing='Please Enter Exact To'"
+					required="required"></input>
+			</div>
+
+			<div th:if="${dto.type!= null and dto.type.code=='BOTH_WAY'}"
+				class="form-group">
+				<label><span>Return To</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Return To"
+					th:field="${dto.toReturn}"
+					th:attr="data-errormessage-type-mismatch='Please enter Return To without special chars',
+					data-errormessage-value-missing='Please Enter Return To'"
+					required="required"></input>
+			</div>
+			<div th:if="${dto.type!= null and dto.type.code=='BOTH_WAY'}"
+				class="form-group">
+				<label><span>Exact To</span><span class="mandi"> *</span></label> <input
+					type="text" class="form-control alpha-numeric-with-space"
+					minlength="2" maxlength="30" placeholder="Exact To"
+					th:field="${dto.returnExactTo}"
+					th:attr="data-errormessage-type-mismatch='Please enter Exact To without special chars',
+					data-errormessage-value-missing='Please Enter Exact To'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
+				<label>Vehicle Type</label><select placeholder="Select Vehicle Type"
+					class="form-control chosen-select" th:field="${dto.vehicleType.id}">
+					<option value=""></option>
+					<option th:each="value : ${VEHICLE_TYPE}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Daily Commuter</label><select
+					placeholder="Select Daily Commuter"
+					class="form-control chosen-select"
+					th:field="${dto.dailyCommuter.id}">
+					<option value=""></option>
+					<option th:each="value : ${DAILY_COMMUTER}" th:value="${value.id}"
+						th:text="${value.description}"></option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<!--<div th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther,showTransferCopy)">-->
+	<p class="bg-info sub_head" id="messageContent">Attachments</p>
+	<div
+		th:replace="module/common/attachments :: attachments(true,true,false,false,false,true,true,false,false)"></div>
+	<div
+		th:replace="module/common/comments_reminder :: reminder"></div>
+
+</div>

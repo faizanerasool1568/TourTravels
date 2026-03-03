@@ -7,13 +7,23 @@ public class CodeAndDescriptionDTO {
 	private String code;
 
 	private String description;
-	// DO NOT ADD ANY OTHER FIELDS IN THIS CLASS
 
 	public CodeAndDescriptionDTO(Long id, String code, String description) {
 		super();
 		this.id = id;
 		this.code = code;
 		this.description = description;
+	}
+
+	public CodeAndDescriptionDTO(String description) {
+		super();
+		this.description = description;
+	}
+
+	public CodeAndDescriptionDTO(Long id, String code) {
+		super();
+		this.id = id;
+		this.code = code;
 	}
 
 	public CodeAndDescriptionDTO(Long id) {

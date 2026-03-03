@@ -27,7 +27,7 @@ import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
-import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
+import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
 import com.project.tour.travels.TourTravels.mapper.ReportMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserAccessRightRepository;
@@ -59,7 +59,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 
 	@Autowired
 	public AdminProfileServiceImpl() {
-		super(TOUR_SERVICES_CONSTANTS.CREATE_ADMIN_USER, AdminProfileServiceImpl.class);
+		super(Tour_Services_Constants.CREATE_ADMIN_USER, AdminProfileServiceImpl.class);
 
 	}
 
@@ -178,7 +178,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 		list = reportMapper.getAdminReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "Email ID", "Status",
 				"Created Date", "Created By");
-		searchCriteria.setReportName(TOUR_SERVICES_CONSTANTS.CREATE_ADMIN_USER);
+		searchCriteria.setReportName(Tour_Services_Constants.CREATE_ADMIN_USER);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Admin User Report", searchCriteria);
 		} catch (Exception e) {

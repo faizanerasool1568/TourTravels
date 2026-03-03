@@ -8,22 +8,13 @@ let ADMIN_PROFILE_DELETE_URL = ADMIN_BASE_URL + "/delete";
 let ADMIN_PROFILE_DOWNLOAD_URL = ADMIN_BASE_URL + "/download";
 
 $(document).on("click", "#btnNotifNew", function(e) {
-	     $("#edit").empty();
-		$.ajax({
-			type: 'POST',
-			url: getURL(ADMIN_PROFILE_NEW_URL),
-			processData: false,
-			contentType: false,
-			success: function(data) {
-				showModal($('#myModal'), data);
-				getFocused($("#myModal"));
-				$('.chosen-select').trigger('chosen:updated');
-			}
-		});
+        postToCanvas(ADMIN_PROFILE_NEW_URL);
+	});
+	$(document).on("click", "#btnCancel", function(e) {
+		postToCanvas(ADMIN_PROFILE_SEARCH_URL);
 	});
 	
 	$(document).on("click", "#btnCreate", function(e) {
-		
 			$.ajax({
 				type: 'POST',
 				url: getURL(ADMIN_PROFILE_CREATE_URL),
@@ -34,22 +25,12 @@ $(document).on("click", "#btnNotifNew", function(e) {
 					recordCreatedEvent();
 				}
 			});
-		
 	});
 	
 	$(document).on("click", ".edit-admin-link", function(e) {
-	     $("#myModal").empty(); 
-	     $('#edit').html("");
-		var id = $(this).data("id");
-			$.ajax({
-				type: 'POST',
-				url: getURL(ADMIN_PROFILE_GET_URL),
-				data: { 'id': id },
-				success: function(data) {
-					showModal($("#edit"), data);
-					getFocused($("#edit"));
-				}
-			});
+	postToCanvasJson(ADMIN_PROFILE_GET_URL, {
+		'id': $(this).data("id")
+	});
 	});
 	
 	$(document).on("click", "#btnUpdate", function(e) {

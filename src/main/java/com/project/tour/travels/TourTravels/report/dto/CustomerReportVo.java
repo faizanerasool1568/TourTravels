@@ -18,6 +18,8 @@ public class CustomerReportVo {
 	private String approverComments;
 	private String referredBy;
 	private String dailyCommuter;
+	private String reminderRequired;
+	private LocalDate reminderDate;
 
 	public String getFirstName() {
 		return firstName;
@@ -129,6 +131,22 @@ public class CustomerReportVo {
 
 	public void setUserId(String userId) {
 		this.userId = userId;
+	}
+
+	public String getReminderRequired() {
+		return reminderRequired;
+	}
+
+	public void setReminderRequired(String reminderRequired) {
+		this.reminderRequired = reminderRequired;
+	}
+
+	public LocalDate getReminderDate() {
+		return reminderDate;
+	}
+
+	public void setReminderDate(LocalDate reminderDate) {
+		this.reminderDate = reminderDate;
 	}
 
 }

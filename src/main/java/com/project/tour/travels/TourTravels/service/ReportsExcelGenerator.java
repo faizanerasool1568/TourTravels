@@ -33,11 +33,26 @@ import org.springframework.stereotype.Service;
 import com.project.tour.travels.TourTravels.config.SecurityUtils;
 import com.project.tour.travels.TourTravels.config.WebAppProperties;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
-import com.project.tour.travels.TourTravels.dto.TOUR_SERVICES_CONSTANTS;
+import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
 import com.project.tour.travels.TourTravels.report.dto.AdminReportVo;
+import com.project.tour.travels.TourTravels.report.dto.AirportEnquiryReportVo;
+import com.project.tour.travels.TourTravels.report.dto.AirportTripReportVo;
+import com.project.tour.travels.TourTravels.report.dto.BookAppointmentReportVo;
+import com.project.tour.travels.TourTravels.report.dto.BusinessPartnerEnquiryReportVo;
+import com.project.tour.travels.TourTravels.report.dto.BusinessPartnerReportVo;
 import com.project.tour.travels.TourTravels.report.dto.CustomerReportVo;
+import com.project.tour.travels.TourTravels.report.dto.DriverEnquiryReportVo;
 import com.project.tour.travels.TourTravels.report.dto.DriverReportVo;
+import com.project.tour.travels.TourTravels.report.dto.HajjUmrahPackageReportVo;
+import com.project.tour.travels.TourTravels.report.dto.HolidayPackageReportVo;
+import com.project.tour.travels.TourTravels.report.dto.OutstationEnquiryReportVo;
+import com.project.tour.travels.TourTravels.report.dto.OutstationReportVo;
+import com.project.tour.travels.TourTravels.report.dto.RentCarReportVo;
+import com.project.tour.travels.TourTravels.report.dto.SellCarReportVo;
 import com.project.tour.travels.TourTravels.report.dto.TourTravelPartnerReportVo;
+import com.project.tour.travels.TourTravels.report.dto.UsedCarReportVo;
+import com.project.tour.travels.TourTravels.report.dto.VehicleReportVo;
+import com.project.tour.travels.TourTravels.report.dto.WeddingCarReportVo;
 
 import lombok.RequiredArgsConstructor;
 
@@ -146,17 +161,62 @@ public class ReportsExcelGenerator {
 			row++;
 			LOGGER.debug("ReportsExcelGenerator : generateReport : Header :Done ");
 			switch (dto.getReportName()) {
-			case TOUR_SERVICES_CONSTANTS.CREATE_ADMIN_USER:
+			case Tour_Services_Constants.CREATE_ADMIN_USER:
 				row = setAdminReportSummary(workbook, sheet, list, row);
 				break;
-			case TOUR_SERVICES_CONSTANTS.CREATE_CUSTOMER_USER:
+			case Tour_Services_Constants.CREATE_CUSTOMER_USER:
 				row = setCustomerReportSummary(workbook, sheet, list, row);
 				break;
-			case TOUR_SERVICES_CONSTANTS.CREATE_DRIVER_USER:
+			case Tour_Services_Constants.CREATE_DRIVER_USER:
 				row = setDriverReportSummary(workbook, sheet, list, row);
 				break;
-			case TOUR_SERVICES_CONSTANTS.CREATE_TOUR_PARTNER_USER:
+			case Tour_Services_Constants.CREATE_TOUR_PARTNER_USER:
 				row = setTourPartnerReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.CREATE_BUSINESS_PARTNER_USER:
+				row = setBusinessPartnerReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.VEHICLE_REGISTRATION:
+				row = setVehicleReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.CREATE_OUTSTATION:
+				row = setOutstationReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.CREATE_AIRPORT_PICK_DROP:
+				row = setAirportTripReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.AIRPORT_ENQUIRY:
+				row = setAirportEnquiryReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.HOLIDAY_PACKAGE_ENQUIRY:
+				row = setHolidayPackageReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.HAJJ_UMRAH_PACKAGE_ENQUIRY:
+				row = setHajjUmrahPackageReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.OUTSTATION_ENQUIRY:
+				row = setOutstationEnquiryReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.RENT_CAR_ENQUIRY:
+				row = setRentCarReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.BUSINESS_PARTNER_ENQUIRY:
+				row = setBusinessPartnerEnquiryReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.DRIVER_ENQUIRY:
+				row = setDriverEnquiryReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.WEDDING_CAR_ENQUIRY:
+				row = setWeddingCarReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.BUY_USED_CAR:
+				row = setBuyUsedCarReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.SELL_USED_CAR:
+				row = setSellCarReportSummary(workbook, sheet, list, row);
+				break;
+			case Tour_Services_Constants.BOOK_APPOINTMENT:
+				row = setBookAppointmentReportSummary(workbook, sheet, list, row);
 				break;
 			default:
 				break;
@@ -325,12 +385,6 @@ public class ReportsExcelGenerator {
 
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
-			cell.setCellValue(vo.getEmail());
-
-			columnCount++;
-
-			cell = row.createCell(columnCount);
-			cell.setCellStyle(cellStyle);
 			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
 
 			columnCount++;
@@ -338,6 +392,17 @@ public class ReportsExcelGenerator {
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
 			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
 
 			columnCount++;
 
@@ -421,12 +486,6 @@ public class ReportsExcelGenerator {
 
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
-			cell.setCellValue(vo.getEmail());
-
-			columnCount++;
-
-			cell = row.createCell(columnCount);
-			cell.setCellStyle(cellStyle);
 			cell.setCellValue(helperService.convertDateToString(vo.getJoiningDate()));
 
 			columnCount++;
@@ -452,6 +511,17 @@ public class ReportsExcelGenerator {
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
 			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
 
 			columnCount++;
 
@@ -535,12 +605,6 @@ public class ReportsExcelGenerator {
 
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
-			cell.setCellValue(vo.getEmail());
-
-			columnCount++;
-
-			cell = row.createCell(columnCount);
-			cell.setCellStyle(cellStyle);
 			cell.setCellValue(StringUtils.isNotBlank(vo.getExperience()) ? vo.getExperience() : "-");
 
 			columnCount++;
@@ -553,7 +617,13 @@ public class ReportsExcelGenerator {
 
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
-			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
 
 			columnCount++;
 
@@ -597,6 +667,2491 @@ public class ReportsExcelGenerator {
 
 		}
 		LOGGER.debug("ReportsExcelGenerator : setTourPartnerReportSummary : End");
+		return rowNum;
+	}
+
+	private int setBusinessPartnerReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<BusinessPartnerReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setBusinessPartnerReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			BusinessPartnerReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getUserId());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getExperience()) ? vo.getExperience() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setBusinessPartnerReportSummary : End");
+		return rowNum;
+	}
+
+	private int setVehicleReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<VehicleReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setVehicleReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			VehicleReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getModelNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getChesisNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMonthValue() + "-" + vo.getYearValue());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationDate());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getBrandType()) ? vo.getBrandType() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getNumberOfOwner()) ? vo.getNumberOfOwner() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getOwnership()) ? vo.getOwnership() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getInsuranceProvider()) ? vo.getInsuranceProvider() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getInsuranceStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getInsuranceStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getInsuranceEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPucStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPucStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPucEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getRoadTaxStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getRoadTaxStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getRoadTaxEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getFitnessStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getFitnessStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getFitnessEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getCngKitStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getCngKitStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getCngKitEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPermitStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPermitStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPermitEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setVehicleReportSummary : End");
+		return rowNum;
+	}
+
+	private int setOutstationReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<OutstationReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setOutstationReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			OutstationReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReturnLocation()) ? vo.getReturnLocation() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getToReturn()) ? vo.getToReturn() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAmount());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAdvPaymentAmount());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getBalanceAmount());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setOutstationReportSummary : End");
+		return rowNum;
+	}
+
+	private int setAirportTripReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<AirportTripReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setAirportTripReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			AirportTripReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReturnLocation()) ? vo.getReturnLocation() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getToReturn()) ? vo.getToReturn() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setAirportTripReportSummary : End");
+		return rowNum;
+	}
+
+	private int setAirportEnquiryReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<AirportEnquiryReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setAirportEnquiryReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			AirportEnquiryReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReturnLocation()) ? vo.getReturnLocation() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getToReturn()) ? vo.getToReturn() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setAirportEnquiryReportSummary : End");
+		return rowNum;
+	}
+
+	private int setHolidayPackageReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<HolidayPackageReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setHolidayPackageReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			HolidayPackageReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getHolidayPackage()) ? vo.getHolidayPackage() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDestination()) ? vo.getDestination() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setHolidayPackageReportSummary : End");
+		return rowNum;
+	}
+
+	private int setHajjUmrahPackageReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<HajjUmrahPackageReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setHajjUmrahPackageReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			HajjUmrahPackageReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getState());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCity());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getPackageType()) ? vo.getPackageType() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getSpecialAssistance()) ? vo.getSpecialAssistance() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getPassportStatus()) ? vo.getPassportStatus() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setHajjUmrahPackageReportSummary : End");
+		return rowNum;
+	}
+
+	private int setOutstationEnquiryReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<OutstationEnquiryReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setOutstationEnquiryReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			OutstationEnquiryReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReturnLocation()) ? vo.getReturnLocation() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getToReturn()) ? vo.getToReturn() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setOutstationEnquiryReportSummary : End");
+		return rowNum;
+	}
+
+	private int setRentCarReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<RentCarReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setRentCarReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			RentCarReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getFromDate()) + " " + vo.getFromTime());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getToDate()) + " " + vo.getToTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getTypeOfCar()) ? vo.getTypeOfCar() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getWithDriver()) ? vo.getWithDriver() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setRentCarReportSummary : End");
+		return rowNum;
+	}
+
+	private int setBusinessPartnerEnquiryReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<BusinessPartnerEnquiryReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setBusinessPartnerEnquiryReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			BusinessPartnerEnquiryReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getState());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCity());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getIndustryExperience()) ? vo.getIndustryExperience() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getNumberOfYear()) ? vo.getNumberOfYear() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setBusinessPartnerEnquiryReportSummary : End");
+		return rowNum;
+	}
+
+	private int setDriverEnquiryReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<DriverEnquiryReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setDriverEnquiryReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			DriverEnquiryReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getState());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCity());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getIndustryExperience()) ? vo.getIndustryExperience() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getNumberOfYears()) ? vo.getNumberOfYears() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getTrLicense()) ? vo.getTrLicense() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getMumbaiExperience()) ? vo.getMumbaiExperience() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setDriverEnquiryReportSummary : End");
+		return rowNum;
+	}
+
+	private int setWeddingCarReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<WeddingCarReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setWeddingCarReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			WeddingCarReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getWhatsAppNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEnquiryType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getEventDate()) + " " + vo.getEventTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFromLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getToLocation());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getTypeOfCar()) ? vo.getTypeOfCar() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getNumberOfSeater()) ? vo.getNumberOfSeater() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getReferredBy()) ? vo.getReferredBy() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setWeddingCarReportSummary : End");
+		return rowNum;
+	}
+
+	private int setBuyUsedCarReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<UsedCarReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setBuyUsedCarReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			UsedCarReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleType());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleManufacturer());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getBodyType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getSeats());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleName());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getColor());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMonthYearOfManufacture());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFuelType());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationType());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getKmDriven().toPlainString());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getPurchasedDate());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehiclePrice().toPlainString());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAskingPrice().toPlainString());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFinalBuyPrice().toPlainString());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFullAddress());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getState());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCity());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getInsurance());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRoadTax());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getPermit());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFitness());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getChallan());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getServiceStatus());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getModelNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getChesisNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationDate());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getOwnership());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getInsuranceStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getInsuranceStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getInsuranceEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPucStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPucStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPucEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getRoadTaxStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getRoadTaxStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getRoadTaxEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getFitnessStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getFitnessStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getFitnessEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPtStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPtStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPtEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPermitStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPermitStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPermitEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getServiceStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getServiceStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getServiceEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setBuyUsedCarReportSummary : End");
+		return rowNum;
+	}
+
+	private int setSellCarReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet, List<SellCarReportVo> list,
+			int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setSellCarReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			SellCarReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getLastName()) ? vo.getFirstName() + " " + vo.getLastName()
+					: vo.getFirstName());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleType());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleManufacturer());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getBodyType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getSeats());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleName());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getColor());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMonthYearOfManufacture());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFuelType());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationType());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getKmDriven().toPlainString());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getPurchasedDate());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehiclePrice().toPlainString());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFinalSellPrice().toPlainString());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFullAddress());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getState());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCity());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getInsurance());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRoadTax());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getPermit());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFitness());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getChallan());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getServiceStatus());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getModelNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getChesisNumber());
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationDate());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getOwnership());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getInsuranceStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getInsuranceStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getInsuranceEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPucStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPucStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPucEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getRoadTaxStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getRoadTaxStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getRoadTaxEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getFitnessStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getFitnessStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getFitnessEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPtStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPtStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPtEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getPermitStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getPermitStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getPermitEndDate())
+							: "-");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getServiceStartDate() != null
+							? helperService.convertDateToStringFormat(vo.getServiceStartDate()) + "-"
+									+ helperService.convertDateToStringFormat(vo.getServiceEndDate())
+							: "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setSellCarReportSummary : End");
+		return rowNum;
+	}
+
+	private int setBookAppointmentReportSummary(SXSSFWorkbook workbook, SXSSFSheet sheet,
+			List<BookAppointmentReportVo> list, int rowNum) {
+		LOGGER.debug("ReportsExcelGenerator : setBookAppointmentReportSummary : Enter");
+		CellStyle cellStyle = getCellStyle(workbook);
+		LOGGER.info("Total Records To Write In Sheet : " + list.size());
+
+		for (int i = 0; i < list.size(); i++) {
+			BookAppointmentReportVo vo = list.get(i);
+			Row row = sheet.createRow(rowNum);
+			row.setHeightInPoints((3 * sheet.getDefaultRowHeightInPoints()));
+			int columnCount = 1;
+
+			Cell cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getFullName());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleNumber());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleType());
+
+			columnCount++;
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getRegistrationType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleManufacturer());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getEmail());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getMobileNumber());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAppointmentType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAppointmentMode());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToStringFormat(vo.getAppointmentDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getAppointmentTime());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getPriorityLevel());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getProblemDescription());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue("YES".equals(vo.getReminderRequired()) ? "Yes" : "No");
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(
+					vo.getReminderDate() != null ? helperService.convertDateToString(vo.getReminderDate()) : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getStatus());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getApproverComments());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(helperService.convertDateToString(vo.getCreatedDate()));
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getCreatedBy());
+
+			if (rowNum % WINDOW_SIZE == 0) {
+				try {
+					sheet.flushRows(WINDOW_SIZE); // Retain only the last BATCH_SIZE rows in memory
+				} catch (IOException e) {
+					LOGGER.info("IOException occurred: {}", e.getMessage());
+
+					// e.printStackTrace();
+				}
+			}
+			// Clear the processed data from the list to free up memory
+			if (i >= WINDOW_SIZE) {
+				list.subList(0, Math.min(list.size(), props.getExcelRecordSize())).clear();
+				i = i - props.getExcelRecordSize();
+			}
+			rowNum++;
+
+		}
+		LOGGER.debug("ReportsExcelGenerator : setBookAppointmentReportSummary : End");
 		return rowNum;
 	}
 

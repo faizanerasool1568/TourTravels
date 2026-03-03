@@ -5,7 +5,6 @@ import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -30,8 +29,6 @@ import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
 import com.project.tour.travels.TourTravels.dto.CustomerProfileVo;
-import com.project.tour.travels.TourTravels.dto.DropDownDetailVo;
-import com.project.tour.travels.TourTravels.dto.DropDownWrapper;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
@@ -56,7 +53,6 @@ public class CustomerProfileController {
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
 	public String startPage(ModelMap model) {
-		model.addAttribute("pageTitle", "Create Customer Profile");
 		model.addAttribute("dto", new SearchCriteria());
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
@@ -66,13 +62,16 @@ public class CustomerProfileController {
 
 	@RequestMapping(value = "/new", method = { RequestMethod.POST, RequestMethod.GET })
 	public String newPage(Model model, HttpSession session) {
+		model.addAttribute("pageTitle", "Create Customer Profile");
 		model.addAttribute("dto", new CustomerProfileVo());
 		model.addAttribute("isEdit", false);
 		model.addAttribute("GENDERS", masterRestController.getDetails(new MasterDetailVo("GENDERS")).getDetails());
 		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
 		model.addAttribute("DAILY_COMMUTER",
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
-		return BASE_PAGE_URL + "/createCustomerProfile :: create";
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/createCustomerProfile";
 	}
 
 	@RequestMapping(value = "/create", method = { RequestMethod.POST, RequestMethod.GET })
@@ -95,7 +94,7 @@ public class CustomerProfileController {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@RequestMapping(value = "/filter", method = { RequestMethod.POST, RequestMethod.GET })
 	public String summary(@ModelAttribute SearchCriteria dto, @PageableDefault(size = 5) Pageable pageRequest,
-			BindingResult result, ModelMap model, HttpServletRequest request, Locale locale) {
+			BindingResult result, ModelMap model, HttpServletRequest request) {
 		String returnPage = BASE_PAGE_URL + "/customer-start";
 		validate(dto, result);
 		if (result.hasErrors()) {
@@ -128,12 +127,16 @@ public class CustomerProfileController {
 	public String get(IdentityDTO dto, Model model, Pageable pageRequest, HttpServletRequest request,
 			HttpSession session) {
 		CustomerProfileVo vo = profileRestController.findById(dto);
+		model.addAttribute("pageTitle", "Edit Customer Profile");
 		model.addAttribute("dto", vo);
 		model.addAttribute("isEdit", true);
 		model.addAttribute("GENDERS", masterRestController.getDetails(new MasterDetailVo("GENDERS")).getDetails());
 		model.addAttribute("DAILY_COMMUTER",
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
-		return BASE_PAGE_URL + "/editCustomerProfile :: edit";
+		model.addAttribute("REFER_BY", masterRestController.getDetails(new MasterDetailVo("REFER_BY")).getDetails());
+		model.addAttribute("REMINDER_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		return BASE_PAGE_URL + "/editCustomerProfile";
 	}
 
 	@RequestMapping(value = "/update", method = { RequestMethod.POST, RequestMethod.GET })

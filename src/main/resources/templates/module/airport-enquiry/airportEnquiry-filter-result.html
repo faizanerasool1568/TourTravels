@@ -1,0 +1,66 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sd="http://www.thymeleaf.org/spring-datadialect">
+<body>
+
+	<div th:if="!${page != null and page.getContent()!=null}"
+		class="alert alert-warning text-center">
+		<p>
+			<span>No Records Found</span>
+		</p>
+	</div>
+	<div>
+
+		<div th:replace="module/common/pagination :: pagination"></div>
+
+		
+		
+		<div th:if="${page != null and page.getContent()!=null}"
+			class="table-responsive hidden-xs">
+			<table id="data" class="table table-striped cust_table">
+				<thead>
+					<tr>
+						<th>Email</th>
+						<th>First Name</th>
+						<th>Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="summary : ${page.content}">
+						<td><a href="javascript:void(0);" id="edit"
+							class="edit-admin-link text-primary"
+							th:attr="data-id=${summary.id}" th:text="${summary.email}"></a></td>
+						<td th:text="${summary.firstName}">4114XXXXX5415</td>
+						<td th:text="${summary.status}">125,000.00</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		
+	</div>
+	<div th:if="${page != null and page.getContent()!=null}">
+		<div class="row">
+			<div
+				class="col-sm-offset-7 col-md-offset-7col-lg-offset-8 text-center ">
+				<div class="btn-group" role="group" aria-label="donwload">
+					<div class="btn-group dropup" role="group">
+						<button type="button" class="btn btn-default dropdown-toggle" id="xlsx"
+							 aria-haspopup="true" aria-expanded="false">
+							Download <span class="caret"></span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<style>
+.grid_usersetup .list-group-item p {
+	margin-bottom: 4px;
+}
+
+.breakAll {
+	word-break: break-all;
+}
+</style>
+</body>
+</html>

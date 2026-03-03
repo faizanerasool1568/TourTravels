@@ -1,0 +1,33 @@
+<configuration>
+
+	<!-- Plain appender (no user info) -->
+	<appender name="PLAIN_CONSOLE"
+		class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- Customer request appender (MDC-based) -->
+	<appender name="USER_CONSOLE"
+		class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>[uid=%X{userId} user=%X{username}] %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- MyBatis SQL ONLY -->
+	<logger name="org.apache.ibatis" level="DEBUG"
+		additivity="false">
+		<appender-ref ref="USER_CONSOLE" />
+	</logger>
+
+	<!-- ❌ Explicitly block TRACE (results) -->
+	<logger name="org.apache.ibatis.executor.resultset" level="OFF" />
+
+	<!-- Startup / others -->
+	<root level="INFO">
+		<appender-ref ref="PLAIN_CONSOLE" />
+	</root>
+
+</configuration>

@@ -8,18 +8,10 @@ let PROFILE_DELETE_URL = BASE_URL + "/delete";
 let PROFILE_DOWNLOAD_URL = BASE_URL + "/download";
 
 $(document).on("click", "#btnNotifNew", function(e) {
-	     $("#edit").empty();
-		$.ajax({
-			type: 'POST',
-			url: getURL(PROFILE_NEW_URL),
-			processData: false,
-			contentType: false,
-			success: function(data) {
-				showModal($('#myModal'), data);
-				getFocused($("#myModal"));
-				$('.chosen-select').trigger('chosen:updated');
-			}
-		});
+	            postToCanvas(PROFILE_NEW_URL);
+	});
+	$(document).on("click", "#btnCancel", function(e) {
+		postToCanvas(PROFILE_SEARCH_URL);
 	});
 	
 	$(document).on("click", "#btnCreate", function(e) {
@@ -38,18 +30,9 @@ $(document).on("click", "#btnNotifNew", function(e) {
 	});
 	
 	$(document).on("click", ".edit-admin-link", function(e) {
-	     $("#myModal").empty(); 
-	     $('#edit').html("");
-		var id = $(this).data("id");
-			$.ajax({
-				type: 'POST',
-				url: getURL(PROFILE_GET_URL),
-				data: { 'id': id },
-				success: function(data) {
-					showModal($("#edit"), data);
-					getFocused($("#edit"));
-				}
-			});
+	    postToCanvasJson(PROFILE_GET_URL, {
+		'id': $(this).data("id")
+	});
 	});
 	
 	$(document).on("click", "#btnUpdate", function(e) {

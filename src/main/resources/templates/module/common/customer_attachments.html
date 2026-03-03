@@ -1,0 +1,128 @@
+<div th:fragment="attachments(show)">
+	<div class="row">
+		<div class="form-group col-sm-4">
+			<label><span>Upload Customer Consent</span></label><br /> <input
+				type="hidden" th:field="${dto.customerConsentFileName}"> <span
+				class="btn btn-success fileinput-button"> <i
+				class="glyphicon glyphicon-file"></i> <span>Attach Customer
+					Consent</span><input type="file"
+				th:field="${dto.customerConsentUploadFile}"
+				id="uploadCustomerConsentFile" class="form-control"
+				placeholder="Upload..." onclick="this.value=null;"></input>
+			</span> <span> </span> <span class="btn btn-info downloadDoc"
+				th:if="${dto.customerConsentFileName}"
+				th:attr="data-id=${dto.customerConsentDocumentId}"> <i
+				class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+			</span> <br /> <span id="customerConsentSuccess"
+				th:text="${dto.customerConsentFileName}"></span> <br /> <span
+				id="customerConsentfail" style="display: none; color: red;"></span>
+			<br /> <span th:unless="${dto.customerConsentFileName}"
+				class="text-primary"></span>
+		</div>
+		<div class="form-group col-sm-4">
+			<label><span>Upload Customer Photo</span></label><br /> <input
+				type="hidden" th:field="${dto.customerPhotoFileName}"> <span
+				class="btn btn-success fileinput-button"> <i
+				class="glyphicon glyphicon-file"></i> <span>Attach Customer
+					Photo</span><input type="file" th:field="${dto.customerPhotoUploadFile}"
+				id="uploadCustomerPhotoFile" class="form-control"
+				placeholder="Upload..." onclick="this.value=null;"></input>
+			</span> <span> </span> <span class="btn btn-info downloadDoc"
+				th:if="${dto.customerPhotoFileName}"
+				th:attr="data-id=${dto.customerPhotoDocumentId}"> <i
+				class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+			</span> <br /> <span id="customerPhotoSuccess"
+				th:text="${dto.customerPhotoFileName}"></span> <br /> <span
+				id="customerPhotofail" style="display: none; color: red;"></span> <br />
+			<span th:unless="${dto.customerPhotoFileName}" class="text-primary"></span>
+		</div>
+		<div class="form-group col-sm-4">
+			<label><span>Upload Aadhar Card</span></label> <br /> <input
+				type="hidden" th:field="${dto.aadharFileName}"> <span
+				class="btn btn-success fileinput-button"> <i
+				class="glyphicon glyphicon-file"></i> <span>Attach Aadhar
+					Card</span><input type="file" th:field="${dto.aadharUploadFile}"
+				id="uploadAadharFile" class="form-control" placeholder="Upload..."
+				onclick="this.value=null;"></input>
+			</span> <span> </span> <span class="btn btn-info downloadDoc"
+				th:if="${dto.aadharFileName}"
+				th:attr="data-id=${dto.aadharDocumentId}"> <i
+				class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+			</span> <br /> <span id="aadharSuccess" th:text="${dto.aadharFileName}"></span>
+			<br /> <span id="aadharfail" style="display: none; color: red;"></span>
+			<br /> <span th:unless="${dto.aadharFileName}" class="text-primary"></span>
+		</div>
+	</div>
+	<div th:if="${show}">
+		<div class="row">
+			<div class="form-group col-sm-4">
+				<label><span>Upload Transfer Documents</span></label><br /> <input
+					type="hidden" th:field="${dto.transferFileName}"> <span
+					class="btn btn-success fileinput-button"> <i
+					class="glyphicon glyphicon-file"></i> <span>Attach Transfer
+						Documents </span><input type="file" th:field="${dto.transferUploadFile}"
+					id="uploadTransferFile" class="form-control"
+					placeholder="Upload..." onclick="this.value=null;"></input>
+				</span> <span> </span><span class="btn btn-info downloadDoc"
+					th:if="${dto.transferFileName}"
+					th:attr="data-id=${dto.transferDocumentId}"> <i
+					class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+				</span> <br /> <span id="transferSuccess"
+					th:text="${dto.transferFileName}"></span> <br /> <span
+					id="transferfail" style="display: none; color: red;"></span> <br />
+				<span th:unless="${dto.transferFileName}" class="text-primary"></span>
+			</div>
+			<div class="form-group col-sm-4">
+				<label><span>Upload NOC</span></label><br /> <input type="hidden"
+					th:field="${dto.nocFileName}"> <span
+					class="btn btn-success fileinput-button"> <i
+					class="glyphicon glyphicon-file"></i> <span>Attach NOC </span><input
+					type="file" th:field="${dto.nocUploadFile}" id="uploadNocFile"
+					class="form-control" placeholder="Upload..."
+					onclick="this.value=null;"></input>
+				</span> <span> </span><span class="btn btn-info downloadDoc"
+					th:if="${dto.nocFileName}" th:attr="data-id=${dto.nocDocumentId}">
+					<i class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+				</span> <br /> <span id="nocSuccess" th:text="${dto.nocFileName}"></span>
+				<br /> <span id="nocfail" style="display: none; color: red;"></span>
+				<br /> <span th:unless="${dto.nocFileName}" class="text-primary"></span>
+			</div>
+
+			<div class="form-group col-sm-4">
+				<label><span>Upload Other Documents</span></label><br /> <input
+					type="hidden" th:field="${dto.otherFileName}"> <span
+					class="btn btn-success fileinput-button"> <i
+					class="glyphicon glyphicon-file"></i> <span>Attach Other
+						Documents </span><input type="file" th:field="${dto.otherUploadFile}"
+					id="uploadOtherFile" class="form-control" placeholder="Upload..."
+					onclick="this.value=null;"></input>
+				</span> <span> </span><span class="btn btn-info downloadDoc"
+					th:if="${dto.otherFileName}"
+					th:attr="data-id=${dto.otherDocumentId}"> <i
+					class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+				</span> <br /> <span id="otherSuccess" th:text="${dto.otherFileName}"></span>
+				<br /> <span id="otherfail" style="display: none; color: red;"></span>
+				<br /> <span th:unless="${dto.otherFileName}" class="text-primary"></span>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="form-group col-sm-4">
+			<label><span>Upload Pan Card</span></label><br /> <input
+				type="hidden" th:field="${dto.panFileName}"> <span
+				class="btn btn-success fileinput-button"> <i
+				class="glyphicon glyphicon-file"></i> <span>Attach Pan Card</span><input
+				type="file" th:field="${dto.panUploadFile}" id="uploadPanFile"
+				class="form-control" placeholder="Upload..."
+				onclick="this.value=null;"></input>
+			</span><span> </span> <span class="btn btn-info downloadDoc"
+				th:if="${dto.panFileName}" th:attr="data-id=${dto.panDocumentId}">
+				<i class="glyphicon glyphicon-download-alt"></i> <span>Download</span>
+			</span> <br /> <span id="panSuccess" th:text="${dto.panFileName}"></span> <br />
+			<span id="panfail" style="display: none; color: red;"></span> <br />
+			<span th:unless="${dto.panFileName}" class="text-primary"></span>
+		</div>
+	</div>
+
+</div>
+</div>

@@ -1,0 +1,58 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<div class="panel-heading">
+		<div class="row">
+			<form class="form" th:object="${dto}" id="sellCarFilter"
+				th:action="@{/sellCar/filter}" method="post">
+				<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+					<div class="form-group">
+						<label>Status</label> <select placeholder="Select Status"
+							class="form-control chosen-select" th:field="*{status}">
+							<option th:each="status: ${USER_STATUS}" th:value="${status.id}"
+								th:text="${status.description}"></option>
+						</select>
+					</div>
+				</div>
+				<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+					<div class="form-group">
+						<label>From Date <span class="mandi"> *</span></label> <input
+							type="date" class="form-control" required="required"
+							th:attr="data-errormessage-value-missing='Please Select From Date'"
+							placeholder="DD/MM/YYYY"
+							data-dependent-validation='{"from": "toDate", "prop": "max"}'
+							autocomplete="off" th:field="*{fromDate}" />
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+					<div class="form-group">
+						<label>To Date <span class="mandi"> *</span></label> <input
+							type="date" placeholder="DD/MM/YYYY" required="required"
+							th:attr="data-errormessage-value-missing='Please Select To Date'"
+							data-dependent-validation='{"from": "fromDate", "prop": "min"}'
+							class="form-control" th:field="*{toDate}">
+					</div>
+				</div>
+
+
+				<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+					<div class="form-group">
+						<label><span>Vehicle Number</span></label> <input type="text"
+							class="form-control alpha-numeric-with-space" maxlength="50"
+							minlength="1" placeholder="Vehicle Number" th:field="*{user}"
+							th:attr="data-errormessage-type-mismatch='Please enter Vehicle Number',
+					data-errormessage-value-missing='Please Enter Vehicle Number'"></input>
+					</div>
+				</div>
+				<div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
+					<label>&nbsp;</label> <br />
+					<button class="btn btn-primary" type="submit" id="btnFilter">Filter</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>
+

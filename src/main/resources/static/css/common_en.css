@@ -3270,26 +3270,3 @@ li.new_blink::before{left:auto;right:5px;top:-4px;}
 .tipsIcon{margin-left:2px;font-size:18px;display: inline-block;vertical-align: middle;}
 
 /* css for otp timer */
-
-#OTPcontainer {
-	width: 30px;
-    height: 30px;
-    position: relative;
-    display: inline-block;
-    vertical-align: middle;
-}
-#OTPcontainer1 {
-	width: 30px;
-    height: 30px;
-    position: relative;
-    display: inline-block;
-    vertical-align: middle;
-}
-#OTPcontainer2{
-	width: 30px;
-    height: 30px;
-    position: relative;
-    display: inline-block;
-    vertical-align: middle;
-}
-.spacer20{height: 20px; clear: both;}

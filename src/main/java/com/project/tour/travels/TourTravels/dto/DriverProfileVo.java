@@ -1,5 +1,6 @@
 package com.project.tour.travels.TourTravels.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -47,9 +48,9 @@ public class DriverProfileVo extends AbstractDTO {
 	private String companyStreet;
 	private String companyNearBy;
 
-	private String currentSalary;
-	private String approvedSalary;
-	private String expectedSalary;
+	private BigDecimal currentSalary;
+	private BigDecimal approvedSalary;
+	private BigDecimal expectedSalary;
 
 	private String comments;
 	private String status;
@@ -302,27 +303,27 @@ public class DriverProfileVo extends AbstractDTO {
 		this.companyNearBy = companyNearBy;
 	}
 
-	public String getCurrentSalary() {
+	public BigDecimal getCurrentSalary() {
 		return currentSalary;
 	}
 
-	public void setCurrentSalary(String currentSalary) {
+	public void setCurrentSalary(BigDecimal currentSalary) {
 		this.currentSalary = currentSalary;
 	}
 
-	public String getApprovedSalary() {
+	public BigDecimal getApprovedSalary() {
 		return approvedSalary;
 	}
 
-	public void setApprovedSalary(String approvedSalary) {
+	public void setApprovedSalary(BigDecimal approvedSalary) {
 		this.approvedSalary = approvedSalary;
 	}
 
-	public String getExpectedSalary() {
+	public BigDecimal getExpectedSalary() {
 		return expectedSalary;
 	}
 
-	public void setExpectedSalary(String expectedSalary) {
+	public void setExpectedSalary(BigDecimal expectedSalary) {
 		this.expectedSalary = expectedSalary;
 	}
 

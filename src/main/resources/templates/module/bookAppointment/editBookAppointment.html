@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="layout/adminLayout">
+<body>
+	<section class="content" layout:fragment="list-of-items">
+		<form name="frmUpdate" id="frmUpdate" th:action="@{/save}"
+			method="post" th:object="${dto}" class="ws-validate">
+			<input type="hidden" th:field="*{id}"></input>
+			<div id="ajaxError"></div>
+			<div class="panel panel-default">
+				<div class="panel-body">
+					<div th:replace="module/bookAppointment/formBookAppointment"
+						th:remove="tag"></div>
+					<div th:replace="module/common/updateButtons"></div>
+				</div>
+			</div>
+		</form>
+	</section>
+	<th:block layout:fragment="script">
+		<script th:src="@{/js/common/bookAppointment.js}"></script>
+	</th:block>
+</body>
+</html>
+
+
+
+
