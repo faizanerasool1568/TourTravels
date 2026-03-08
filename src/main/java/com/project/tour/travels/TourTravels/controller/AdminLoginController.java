@@ -22,10 +22,11 @@ public class AdminLoginController {
 
 	@GetMapping("/prelogin/home")
 	public String preLogin(Model model) {
+		model.addAttribute("logout", false);
 		LoginRequestDto loginRequestDto = new LoginRequestDto();
 		model.addAttribute("preLogin", loginRequestDto);
 		// String res = loginRestController.login(loginRequestDto);
-		return "login/login";
+		return "login/loginform";
 	}
 
 	@GetMapping("/prelogin/validateLogin")
@@ -33,7 +34,7 @@ public class AdminLoginController {
 		LoginRequestDto loginRequestDto = new LoginRequestDto();
 		model.addAttribute("preLogin", loginRequestDto);
 		String res = loginRestController.login(loginRequestDto);
-		return "login/login";
+		return "login/loginform";
 	}
 
 	@GetMapping("/login/home")
@@ -60,6 +61,12 @@ public class AdminLoginController {
 	public String generateEmail(Model model) {
 		model.addAttribute("passwordForm", new PasswordForm());
 		return "login/fragments/resetPasswordForm";
+	}
+	
+	@GetMapping("/login/login")
+	public String customerHome(Model model) {
+		model.addAttribute("logout", true);
+	    return "login/login";
 	}
 
 }

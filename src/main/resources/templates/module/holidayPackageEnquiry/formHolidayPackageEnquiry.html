@@ -22,8 +22,8 @@
 		<div class="form-group">
 			<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
 				type="text" class="form-control email" placeholder="Email ID"
-				th:field="${dto.email}" minlength="5" maxlength="30" th:readonly="${isEdit}"
-				required="required"
+				th:field="${dto.email}" minlength="5" maxlength="30"
+				th:readonly="${isEdit}" required="required"
 				th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
 					data-errormessage-value-missing='Please Enter Email'"></input>
 		</div>
@@ -31,8 +31,8 @@
 	<div class="col-sm-6">
 		<div class="form-group">
 			<label><span>Last Name</span></label> <input type="text"
-				class="form-control alpha-numeric-with-space" minlength="2"
-				maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+				class="form-control alpha-numeric-with-space" maxlength="30"
+				placeholder="Last Name" th:field="${dto.lastName}"
 				th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 		</div>
@@ -95,9 +95,9 @@
 				required="required"></input>
 		</div>
 		<div class="form-group">
-			<label>Holiday Package</label><select
+			<label>Holiday Package</label> <span class="mandi">*</span><select
 				placeholder="Select Holiday Package"
-				class="form-control chosen-select"
+				class="form-control chosen-select" required="required"
 				th:field="${dto.holidayPackage.id}">
 				<option value=""></option>
 				<option th:each="value : ${HOLIDAY_PACKAGE_VALUES}"
@@ -147,7 +147,8 @@
 				required="required"></input>
 		</div>
 		<div class="form-group">
-			<label>Destination</label><select placeholder="Select Destination"
+			<label>Destination</label> <span class="mandi">*</span><select
+				placeholder="Select Destination" required="required"
 				class="form-control chosen-select" th:field="${dto.destination.id}">
 				<option value=""></option>
 				<option th:each="value : ${DESTINATION_VALUES}"

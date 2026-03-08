@@ -35,8 +35,8 @@
 		<div class="col-sm-6">
 			<div class="form-group">
 				<label><span>Last Name</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" minlength="5"
-					maxlength="30" placeholder="Last Name" th:field="*{lastName}"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					placeholder="Last Name" th:field="*{lastName}"
 					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 			</div>
@@ -144,6 +144,15 @@
 					required="required"></input>
 			</div>
 			<div class="form-group">
+				<label><span>Company Name</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Company Name"
+					th:field="${dto.companyName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Company Name',
+					data-errormessage-value-missing='Please Enter Company Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
 				<label>Referred By</label> <select placeholder="Select Referred By"
 					class="form-control chosen-select" th:field="${dto.referredBy.id}">
 					<option value=""></option>
@@ -167,6 +176,13 @@
 					minlength="1" placeholder="Near By" th:field="*{permanentNearBy}"
 					th:attr="data-errormessage-type-mismatch='Please enter Near By without special chars',
 					data-errormessage-value-missing='Please Enter Near By'"></input>
+			</div>
+			<div class="form-group">
+				<label><span>GST Number</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" maxlength="50"
+					minlength="3" placeholder="GST Number" th:field="${dto.gstNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter GST Number',
+					data-errormessage-value-missing='Please Enter GST Number'"></input>
 			</div>
 			<div class="form-group">
 				<label>Experience</label> <span class="mandi">*</span> <select
@@ -205,18 +221,20 @@
 					data-errormessage-value-missing='Please Enter Agreement Amount'"></input>
 				</div>
 				<div class="form-group">
-					<label>Locking Period</label> <select
-						placeholder="Select Locking Period"
+					<label>Locking Period</label> <span class="mandi">*</span> <select
+						placeholder="Select Locking Period" required="required"
 						class="form-control chosen-select"
 						th:field="${dto.lockingPeriod.id}">
 						<option value=""></option>
 						<option th:each="value : ${LOCKING_PERIOD}" th:value="${value.id}"
 							th:text="${value.description}"></option>
-					</select>
+					</select> <span class="text-danger"
+						th:if="${#fields.hasErrors('lockingPeriod')}"
+						th:errors="*{lockingPeriod}"> </span>
 				</div>
 				<div class="form-group">
-					<label>Company Notice Period</label> <select
-						placeholder="Select Company Notice Period"
+					<label>Company Notice Period</label> <span class="mandi">*</span><select
+						placeholder="Select Company Notice Period" required="required"
 						class="form-control chosen-select"
 						th:field="${dto.companyNoticePeriod.id}">
 						<option value=""></option>
@@ -243,9 +261,9 @@
 					</select>
 				</div>
 				<div class="form-group">
-					<label>Breaking Penalty</label> <select
+					<label>Breaking Penalty</label> <span class="mandi">*</span> <select
 						placeholder="Select Breaking Penalty"
-						class="form-control chosen-select"
+						class="form-control chosen-select" required="required"
 						th:field="${dto.breakingPenalty.id}">
 						<option value=""></option>
 						<option th:each="value : ${BREAKING_PENALTY}"
@@ -253,8 +271,8 @@
 					</select>
 				</div>
 				<div class="form-group">
-					<label>Partner Notice Period</label> <select
-						placeholder="Select Partner Notice Period"
+					<label>Partner Notice Period</label> <span class="mandi">*</span> <select
+						placeholder="Select Partner Notice Period" required="required"
 						class="form-control chosen-select"
 						th:field="${dto.partnerNoticePeriod.id}">
 						<option value=""></option>

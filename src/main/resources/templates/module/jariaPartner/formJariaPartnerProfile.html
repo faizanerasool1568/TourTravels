@@ -35,8 +35,8 @@
 		<div class="col-sm-6">
 			<div class="form-group">
 				<label><span>Last Name</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" minlength="5"
-					maxlength="30" placeholder="Last Name" th:field="*{lastName}"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					placeholder="Last Name" th:field="*{lastName}"
 					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 			</div>
@@ -144,6 +144,15 @@
 					required="required"></input>
 			</div>
 			<div class="form-group">
+				<label><span>Company Name</span><span class="mandi">
+						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
+					maxlength="30" minlength="1" placeholder="Company Name"
+					th:field="${dto.companyName}"
+					th:attr="data-errormessage-type-mismatch='Please enter Company Name without special chars',
+					data-errormessage-value-missing='Please Enter Company Name'"
+					required="required"></input>
+			</div>
+			<div class="form-group">
 				<label>Referred By</label> <select placeholder="Select Referred By"
 					class="form-control chosen-select" th:field="${dto.referredBy.id}">
 					<option value=""></option>
@@ -169,6 +178,13 @@
 					data-errormessage-value-missing='Please Enter Near By'"></input>
 			</div>
 			<div class="form-group">
+				<label><span>GST Number</span></label> <input type="text"
+					class="form-control alpha-numeric-with-space" maxlength="50"
+					minlength="3" placeholder="GST Number" th:field="${dto.gstNumber}"
+					th:attr="data-errormessage-type-mismatch='Please enter GST Number without special chars',
+					data-errormessage-value-missing='Please Enter GST Number'"></input>
+			</div>
+			<div class="form-group">
 				<label>Experience</label> <span class="mandi">*</span> <select
 					placeholder="Select Experience" required="required"
 					class="form-control chosen-select"
@@ -182,8 +198,7 @@
 		</div>
 	</div>
 	<div id="experienceDiv">
-		<div th:replace="module/jariaPartner/experienceDetail"
-			th:remove="tag"></div>
+		<div th:replace="module/jariaPartner/experienceDetail" th:remove="tag"></div>
 	</div>
 	<!--<div th:fragment="attachments(showAadhar, showPan,showDL,showBill,showGhumasta,showAdvPayRecp,showFullPayRecp,showOther)">-->
 	<p class="bg-info sub_head" id="messageContent">Attachments</p>

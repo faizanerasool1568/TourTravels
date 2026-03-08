@@ -22,9 +22,12 @@ import com.project.tour.travels.TourTravels.domain.UserAccessRight;
 import com.project.tour.travels.TourTravels.domain.UserLoginProfile;
 import com.project.tour.travels.TourTravels.domain.UserProfileInfo;
 import com.project.tour.travels.TourTravels.dto.AdminProfileVo;
+import com.project.tour.travels.TourTravels.dto.DropDownDetailVo;
+import com.project.tour.travels.TourTravels.dto.DropDownWrapper;
 import com.project.tour.travels.TourTravels.dto.ErrorConstants;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
+import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
 import com.project.tour.travels.TourTravels.dto.Tour_Services_Constants;
@@ -56,6 +59,8 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 
 	@Autowired
 	private ReportsExcelGenerator reportsExcelGenerator;
+	@Autowired
+	private MasterServiceImpl masterServiceImpl;
 
 	@Autowired
 	public AdminProfileServiceImpl() {
@@ -118,6 +123,13 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("ADMIN");
 		List<UserAccessRight> rights = new ArrayList<UserAccessRight>();
+		if (vo.getServices().size() == 1 && 0l == vo.getServices().get(0)) {
+			vo.getServices().clear();
+			DropDownWrapper dropDownWrapper = masterServiceImpl.getServicesDetails(new MasterDetailVo("ADMIN"));
+			for (DropDownDetailVo detailVo : dropDownWrapper.getDetails()) {
+				vo.getServices().add(detailVo.getId());
+			}
+		}
 		for (Long id : vo.getServices()) {
 			UserAccessRight right = userAccessRightRepository
 					.getUserAccessRightByUserLoginProfileIdAndUserService(loginProfile.getId(), id);

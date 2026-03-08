@@ -60,4 +60,20 @@
 		INF_CONFIGURATION_TYPE
 		WHERE CODE=#{code}
 	</select>
+	<select id="getDetailByTypeId"
+		resultType="com.project.tour.travels.TourTravels.dto.DropDownDetailVo">
+		SELECT
+		icv.ID as id,
+		icv.code as code,
+		icv.description as
+		description
+		FROM
+		INF_CONFIGURATION_VALUE icv
+		left join INF_CONFIGURATION_VALUE icv1 on icv1.id=#{id}
+		WHERE
+		icv.CONFIGURATION_TYPE_ID = (SELECT ID FROM
+		INF_CONFIGURATION_TYPE WHERE CODE=#{code})
+		and icv.ENABLED='Y' and icv.EXTRA_INFO=icv1.code order by
+		icv.ORDER_BY;
+	</select>
 </mapper>

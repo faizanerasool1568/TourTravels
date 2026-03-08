@@ -17,12 +17,23 @@
 					<div class="row">
 						<div class="col-sm-6">
 							<div class="form-group">
-								<label>Vehicle Type</label> <span class="mandi">*</span> <select
-									placeholder="Select Vehicle Type" required="required"
-									class="form-control chosen-select"
-									th:field="${dto.vehicleType.id}">
+								<label>Vehicle Manufacturer</label> <span class="mandi">*</span>
+								<select placeholder="Select Vehicle Manufacturer"
+									required="required" class="form-control chosen-select"
+									onchange="getOptionsByVehicleManufacturer()" id="brandType"
+									th:field="${dto.brandType.id}">
 									<option value=""></option>
-									<option th:each="value : ${VEHICLE_TYPE}"
+									<option th:each="value : ${VEHICLE_BRAND}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Vehicle Registration Type</label> <span class="mandi">*</span>
+								<select placeholder="Select Vehicle Registration Type"
+									required="required" class="form-control chosen-select"
+									th:field="${dto.vehicleRegistrationType.id}">
+									<option value=""></option>
+									<option th:each="value : ${VEHICLE_REGISTRATION_TYPE}"
 										th:value="${value.id}" th:text="${value.description}"></option>
 								</select>
 							</div>
@@ -94,12 +105,24 @@
 						</div>
 						<div class="col-sm-6">
 							<div class="form-group">
-								<label><span>Model Number</span></label> <input type="text"
-									class="form-control alpha-numeric-with-space" minlength="2"
-									maxlength="30" placeholder="Model Number"
-									th:field="*{modelNumber}"
-									th:attr="data-errormessage-type-mismatch='Please enter Model Number',
-					data-errormessage-value-missing='Please Enter Model Number'"></input>
+								<label>Vehicle Type</label> <span class="mandi">*</span> <select
+									placeholder="Select Vehicle Type" required="required"
+									class="form-control chosen-select"
+									th:field="${dto.vehicleType.id}">
+									<option value=""></option>
+									<option th:each="value : ${VEHICLE_TYPE}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Model Number</label> <span class="mandi">*</span> <select
+									placeholder="Select Model Number" required="required"
+									class="form-control chosen-select" id="modelNumber"
+									th:field="${dto.modelNumber.id}">
+									<option value=""></option>
+									<option th:each="value : ${MODEL_NUMBER_VALUES}"
+										th:value="${value.id}" th:text="${value.description}"></option>
+								</select>
 							</div>
 							<div class="form-group">
 								<label><span>Chesis Number</span></label> <input type="text"
@@ -116,16 +139,6 @@
 									<option value=""></option>
 									<option th:each="value : ${YEARS}" th:value="${value.id}"
 										th:text="${value.description}"></option>
-								</select>
-							</div>
-							<div class="form-group">
-								<label>Brand Type</label> <span class="mandi">*</span> <select
-									placeholder="Select Brand Type" required="required"
-									class="form-control chosen-select"
-									th:field="${dto.brandType.id}">
-									<option value=""></option>
-									<option th:each="value : ${VEHICLE_BRAND}"
-										th:value="${value.id}" th:text="${value.description}"></option>
 								</select>
 							</div>
 							<div class="form-group">

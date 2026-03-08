@@ -109,8 +109,10 @@ public class AirportEnquiryServiceImpl extends AbstractCrudService<AirportEnquir
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		
 		entity.setEnquiryType(configurationValueRepository.findOne(vo.getTypeOfEnquiry().getId()));
 
@@ -122,7 +124,6 @@ public class AirportEnquiryServiceImpl extends AbstractCrudService<AirportEnquir
 			entity.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
 
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;

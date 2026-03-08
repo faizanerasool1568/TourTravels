@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
@@ -139,7 +140,8 @@ public class BusinessPartnerServiceImpl
 
 		// Agreement Information
 		userProfileInfo.setAgreementId(vo.getAgreementId());
-		userProfileInfo.setAgreementAmount(vo.getAgreementAmount().toString());
+		if (vo.getAgreementAmount() != null)
+			userProfileInfo.setAgreementAmount(vo.getAgreementAmount().toString());
 		userProfileInfo.setDateOfAgreement(vo.getDateOfAgreement());
 		if (vo.getLockingPeriod() != null && vo.getLockingPeriod().getId() != null)
 			userProfileInfo.setLockingPeriodId(configurationValueRepository.findOne(vo.getLockingPeriod().getId()));
@@ -157,15 +159,16 @@ public class BusinessPartnerServiceImpl
 		userProfileInfo.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			userProfileInfo.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			userProfileInfo.setReminderDate(null);
+			loginProfile.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
 				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("BUSINESS_PARTNER");
-		loginProfile.setComments(vo.getComments());
 		loginProfile = loginProfileRepository.saveAndFlush(loginProfile);
 		vo.setId(loginProfile.getId());
 		return vo;

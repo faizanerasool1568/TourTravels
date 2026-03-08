@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.BusinessPartnerEnquiryVo;
 import com.project.tour.travels.TourTravels.dto.CommonDTO;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
@@ -56,11 +57,17 @@ public class BuyCarController {
 	private @Autowired FileUploadCommonController fileUploadCommonController;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/buyCar-start";
 	}
 
@@ -266,5 +273,13 @@ public class BuyCarController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+	
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		UsedCarVo outstationVo = new UsedCarVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

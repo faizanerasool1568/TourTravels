@@ -153,15 +153,16 @@ public class SecurityConfiguration {
 				.formLogin().loginPage("/prelogin/home").usernameParameter("userLogin").passwordParameter("password")
 				.loginProcessingUrl("/prelogin/validateLogin")
 				// .authenticationDetailsSource(new MyExtraAuthenticationDetailsSource())
-				//.defaultSuccessUrl("/login/home", true)
-				.defaultSuccessUrl("/login/home", true)
-				.successHandler(myAuthenticationSuccessHandler)
-				//.failureHandler(authenticationFailureHandler)
+				// .defaultSuccessUrl("/login/home", true)
+				.defaultSuccessUrl("/login/home", true).successHandler(myAuthenticationSuccessHandler)
+				// .failureHandler(authenticationFailureHandler)
 
-				//.and().logout().logoutUrl("/logout").addLogoutHandler(myLogoutHandler)
-				//.logoutSuccessHandler(myLogoutSuccessHandler).invalidateHttpSession(true)
-				
-				.and().csrf().disable();
+				// .and().logout().logoutUrl("/logout").addLogoutHandler(myLogoutHandler)
+				// .logoutSuccessHandler(myLogoutSuccessHandler).invalidateHttpSession(true)
+
+				.and().csrf().disable()
+				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login/login")
+						.invalidateHttpSession(true).deleteCookies("JSESSIONID"));
 		// .csrfTokenRepository(new CustomCsrfTokenRepository());
 		// .logout(LogoutConfigurer::permitAll);
 		// .formLogin(

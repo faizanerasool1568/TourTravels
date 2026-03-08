@@ -104,8 +104,10 @@ public class HajjUmrahPackageEnquiryServiceImpl
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		entity.setEnquiryType(configurationValueRepository.findOne(vo.getTypeOfEnquiry().getId()));
 		if (vo.getNumberOfPax() != null && vo.getNumberOfPax().getId() != null)
 			entity.setNumberOfPax(configurationValueRepository.findOne(vo.getNumberOfPax().getId()));
@@ -117,7 +119,6 @@ public class HajjUmrahPackageEnquiryServiceImpl
 			entity.setPassportStatus(configurationValueRepository.findOne(vo.getPassportStatus().getId()));
 
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;

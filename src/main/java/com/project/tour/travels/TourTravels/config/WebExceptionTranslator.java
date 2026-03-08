@@ -1,7 +1,5 @@
 package com.project.tour.travels.TourTravels.config;
 
-import java.util.Locale;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
@@ -58,11 +56,11 @@ public class WebExceptionTranslator {
 		error.setFieldErrors(ex.getFieldErrors());
 		return error;
 	}
-	
+
 	@ExceptionHandler({ InvalidConfigurationException.class })
 	@ResponseStatus(HttpStatus.EXPECTATION_FAILED)
 	@ResponseBody
-	public String handleInvalidConfigurationException(InvalidConfigurationException ex, Locale locale) {
+	public String handleInvalidConfigurationException(InvalidConfigurationException ex) {
 		ObjectMapper mapper = new ObjectMapper();
 		ErrorVM errorVM = null;
 		try {
@@ -75,6 +73,5 @@ public class WebExceptionTranslator {
 		}
 		return errorVM.getMessage();
 	}
-
 
 }

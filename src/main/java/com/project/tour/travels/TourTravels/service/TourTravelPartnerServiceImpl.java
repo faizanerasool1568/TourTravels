@@ -145,15 +145,16 @@ public class TourTravelPartnerServiceImpl
 		userProfileInfo.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			userProfileInfo.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			userProfileInfo.setReminderDate(null);
+			loginProfile.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
 				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("TOUR_PARTNER");
-		loginProfile.setComments(vo.getComments());
 		loginProfile = loginProfileRepository.saveAndFlush(loginProfile);
 		vo.setId(loginProfile.getId());
 		return vo;

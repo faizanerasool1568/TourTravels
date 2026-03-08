@@ -3,7 +3,7 @@
 	xmlns:sd="http://www.thymeleaf.org/spring-datadialect">
 <body>
 
-	<div th:if="!${page != null and page.getContent()!=null}"
+	<div th:if="${page != null and #lists.isEmpty(page.content)}"
 		class="alert alert-warning text-center">
 		<p>
 			<span>No Records Found</span>
@@ -13,7 +13,7 @@
 
 		<div th:replace="module/common/pagination :: pagination"></div>
 
-		<div th:if="${page != null and page.getContent()!=null}"
+		<div th:if="${page != null and !#lists.isEmpty(page.content)}"
 			class="table-responsive hidden-xs" id="payment-reports">
 			<table id="data" class="table table-striped cust_table">
 				<thead>
@@ -36,7 +36,7 @@
 		</div>
 
 	</div>
-	<div th:if="${page != null and page.getContent()!=null}">
+	<div th:if="${page != null and !#lists.isEmpty(page.content)}">
 		<div class="row">
 			<div
 				class="col-sm-offset-7 col-md-offset-7col-lg-offset-8 text-center ">

@@ -32,6 +32,7 @@ import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
 import com.project.tour.travels.TourTravels.dto.CodeAndDescriptionDTO;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
+import com.project.tour.travels.TourTravels.dto.HolidayPackageEnquiryVo;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
 import com.project.tour.travels.TourTravels.dto.OutstationVo;
@@ -68,11 +69,17 @@ public class OutstationController {
 	}
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("ENQUIRY_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/outstation-start";
 		// return BASE_PAGE_URL +"/mapForm";
 	}
@@ -217,5 +224,13 @@ public class OutstationController {
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/formOutstation";
+	}
+	
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		OutstationVo outstationVo = new OutstationVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

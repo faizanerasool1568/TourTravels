@@ -24,7 +24,7 @@ public class BusinessPartnerValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "whatsAppNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "gender", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "gender.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "roomNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "nagar", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "pinCode", ErrorConstants.REQUIRED_FIELD);
@@ -33,10 +33,15 @@ public class BusinessPartnerValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "permanentNagar", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "permanentPinCode", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "permanentStreet", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "experience", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "experience.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmptyOrWhitespace(err, "lockingPeriod.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "breakingPenalty.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "companyNoticePeriod.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "partnerNoticePeriod.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "companyName", ErrorConstants.REQUIRED_FIELD);
 
+		
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 5) {
 				err.rejectValue("firstName", "Minimum 5 characters required");
@@ -57,9 +62,7 @@ public class BusinessPartnerValidator extends AbstractValidator {
 				err.rejectValue("email", "Maximum 30 characters allowed");
 			}
 
-			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() < 5) {
-				err.rejectValue("lastName", "Minimum 5 characters required");
-			}
+			
 			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() > 30) {
 				err.rejectValue("lastName", "Maximum 30 characters allowed");
 			}
@@ -94,12 +97,7 @@ public class BusinessPartnerValidator extends AbstractValidator {
 			if (StringUtils.isNotBlank(DriverProfileVo.getNearBy()) && DriverProfileVo.getNearBy().length() > 30) {
 				err.rejectValue("nearBy", "Maximum 30 characters allowed");
 			}
-			if (DriverProfileVo.getComments().length() < 5) {
-				err.rejectValue("comments", "Minimum 5 characters required");
-			}
-			if (DriverProfileVo.getComments().length() > 100) {
-				err.rejectValue("comments", "Maximum 100 characters allowed");
-			}
+			
 
 			if (DriverProfileVo.getPermanentRoomNumber().length() < 1) {
 				err.rejectValue("permanentRoomNumber", "Minimum 1 characters required");
@@ -136,6 +134,13 @@ public class BusinessPartnerValidator extends AbstractValidator {
 			}
 			if (DriverProfileVo.getReminder().equals("YES") && DriverProfileVo.getReminderDate() == null) {
 				err.rejectValue("reminderDate", ErrorConstants.REQUIRED_FIELD);
+				err.rejectValue("comments", ErrorConstants.REQUIRED_FIELD);
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() < 5) {
+					err.rejectValue("comments", "Minimum 5 characters required");
+				}
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() > 100) {
+					err.rejectValue("comments", "Maximum 100 characters allowed");
+				}
 			}
 		}
 	}

@@ -36,4 +36,11 @@ public class MasterServiceImpl {
 		return detail;
 	}
 
+	public List<DropDownDetailVo> getDetailByTypeId(MasterDetailVo vo) {
+		List<DropDownDetailVo> detail = userMapper.getDetailByTypeId(vo.getCode(), vo.getId());
+		if (detail.isEmpty())
+			detail.add(new DropDownDetailVo(0l, "NOT_APPLICABLE", "Not Applicable"));
+		return detail;
+	}
+
 }

@@ -24,7 +24,7 @@ public class OutstationValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "whatsAppNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "gender", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "gender.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "fromDate", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "toDate", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "fromTime", ErrorConstants.REQUIRED_FIELD);
@@ -37,8 +37,8 @@ public class OutstationValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "amount", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "balanceAmount", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "advPaymentAmount", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfPax.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 2) {
@@ -60,19 +60,12 @@ public class OutstationValidator extends AbstractValidator {
 				err.rejectValue("email", "Maximum 30 characters allowed");
 			}
 
-			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() < 2) {
-				err.rejectValue("lastName", "Minimum 2 characters required");
-			}
+			
 			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() > 30) {
 				err.rejectValue("lastName", "Maximum 30 characters allowed");
 			}
 
-			if (DriverProfileVo.getComments().length() < 5) {
-				err.rejectValue("comments", "Minimum 5 characters required");
-			}
-			if (DriverProfileVo.getComments().length() > 100) {
-				err.rejectValue("comments", "Maximum 100 characters allowed");
-			}
+			
 			if ("BOTH_WAY".equals(DriverProfileVo.getType().getCode())) {
 				ValidationUtils.rejectIfEmpty(err, "returnLocation", ErrorConstants.REQUIRED_FIELD);
 				ValidationUtils.rejectIfEmpty(err, "toReturn", ErrorConstants.REQUIRED_FIELD);
@@ -81,6 +74,14 @@ public class OutstationValidator extends AbstractValidator {
 			}
 			if (DriverProfileVo.getReminder().equals("YES") && DriverProfileVo.getReminderDate() == null) {
 				err.rejectValue("reminderDate", ErrorConstants.REQUIRED_FIELD);
+				err.rejectValue("comments", ErrorConstants.REQUIRED_FIELD);
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() < 5) {
+					err.rejectValue("comments", "Minimum 5 characters required");
+				}
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() > 100) {
+					err.rejectValue("comments", "Maximum 100 characters allowed");
+				}
+
 			}
 
 		}

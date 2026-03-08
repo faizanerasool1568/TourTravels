@@ -65,8 +65,9 @@ public class Vehicle extends AbstractEntity {
 	@Column(name = "VEHICLE_PRICE")
 	private String vehiclePrice;
 
-	@Column(name = "MODEL_NUMBER")
-	private String modelNumber;
+	@OneToOne
+	@JoinColumn(name = "MODEL_NUMBER_ID")
+	private ConfigurationValue modelNumber;
 
 	@Column(name = "CHESIS_NUMBER")
 	private String chesisNumber;
@@ -170,6 +171,18 @@ public class Vehicle extends AbstractEntity {
 
 	@Column(name = "REMINDER_DATE")
 	private LocalDate reminderDate;
+
+	@OneToOne
+	@JoinColumn(name = "VEHICLE_REGISTRATION_TYPE_ID")
+	private ConfigurationValue vehicleRegistrationType;
+
+	public ConfigurationValue getVehicleRegistrationType() {
+		return vehicleRegistrationType;
+	}
+
+	public void setVehicleRegistrationType(ConfigurationValue vehicleRegistrationType) {
+		this.vehicleRegistrationType = vehicleRegistrationType;
+	}
 
 	public LocalDateTime getCreatedDate() {
 		return createdDate;
@@ -291,11 +304,11 @@ public class Vehicle extends AbstractEntity {
 		this.vehiclePrice = vehiclePrice;
 	}
 
-	public String getModelNumber() {
+	public ConfigurationValue getModelNumber() {
 		return modelNumber;
 	}
 
-	public void setModelNumber(String modelNumber) {
+	public void setModelNumber(ConfigurationValue modelNumber) {
 		this.modelNumber = modelNumber;
 	}
 

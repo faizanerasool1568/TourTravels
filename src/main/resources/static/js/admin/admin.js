@@ -54,7 +54,7 @@ $(document).on("click", "#btnNotifNew", function(e) {
 		var id = $(this).data("id");
 		$.confirm({
 			title: 'Delete Confirmation',
-			content: 'Are you Sure?',
+			content: 'Are you sure, Do you want to delete this record ?',
 			rtl: false,
 			type: 'red',
 			escapeKey: 'No',
@@ -103,3 +103,23 @@ $(document).on("click", "#btnNotifNew", function(e) {
 		});
 
 	});
+	
+$(document).on("change", "#services", function(evt, params) {
+	var $s = $(this);
+	if (params.selected && params.selected == "0") {
+		// disable the select
+		$('.service2-options').prop('selected', false);
+		$('#pService').prop('selected', true);
+		$s.children('.service2-options').not(':selected').each(function() {
+			$(this).attr('disabled', 'disabled');
+		});
+	}
+	else if (params.deselected && params.deselected == "0") {
+		// enable back
+		$s.children('.service2-options').each(function() {
+			$(this).removeAttr('disabled');
+		});
+	}
+	// force chosen update
+	$('.chosen-select').trigger('chosen:updated');
+});

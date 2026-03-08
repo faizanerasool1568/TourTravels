@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.DriverEnquiryVo;
 import com.project.tour.travels.TourTravels.dto.DriverProfileVo;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
@@ -52,11 +53,17 @@ public class DriverProfileController {
 	private @Autowired ValidationUtils validationUtils;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/driver-start";
 	}
 
@@ -189,5 +196,13 @@ public class DriverProfileController {
 		outstationVo.setExperience(code);
 		model.addAttribute("dto", outstationVo);
 		return BASE_PAGE_URL + "/experienceDetail";
+	}
+	
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		DriverProfileVo outstationVo = new DriverProfileVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

@@ -7,6 +7,7 @@ public class VehicleReportVo {
 	private Long id;
 	private String vehicleType;
 	private String mobileNumber;
+	private String vehicleRegistrationType;
 
 	private String status;
 	private LocalDate createdDate;
@@ -43,9 +44,17 @@ public class VehicleReportVo {
 
 	private LocalDate permitStartDate;
 	private LocalDate permitEndDate;
-	
+
 	private String reminderRequired;
 	private LocalDate reminderDate;
+
+	public String getVehicleRegistrationType() {
+		return vehicleRegistrationType;
+	}
+
+	public void setVehicleRegistrationType(String vehicleRegistrationType) {
+		this.vehicleRegistrationType = vehicleRegistrationType;
+	}
 
 	public String getMobileNumber() {
 		return mobileNumber;
@@ -302,6 +311,5 @@ public class VehicleReportVo {
 	public void setYearValue(String yearValue) {
 		this.yearValue = yearValue;
 	}
-	
 
 }

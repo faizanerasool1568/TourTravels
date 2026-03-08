@@ -5,6 +5,7 @@ import java.time.Year;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +33,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.CodeAndDescriptionDTO;
 import com.project.tour.travels.TourTravels.dto.DropDownDetailVo;
 import com.project.tour.travels.TourTravels.dto.DropDownWrapper;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
@@ -58,11 +60,17 @@ public class VehicleController {
 	private @Autowired ValidationUtils validationUtils;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/vehicle-start";
 	}
 
@@ -74,7 +82,7 @@ public class VehicleController {
 		DropDownDetailVo vo = masterRestController.getDetailByTypeCode(new MasterDetailVo("YEAR_APPLICABLE"));
 		int currentYear = Year.now().getValue();
 		List<Long> years = LongStream.rangeClosed(currentYear - Integer.parseInt(vo.getDescription()), currentYear)
-				.boxed().collect(Collectors.toList());
+				.boxed().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
 		model.addAttribute("VEHICLE_TYPE",
 				masterRestController.getDetails(new MasterDetailVo("VEHICLE_TYPE")).getDetails());
 		model.addAttribute("OWNERS", masterRestController.getDetails(new MasterDetailVo("OWNERS")).getDetails());
@@ -91,6 +99,8 @@ public class VehicleController {
 		model.addAttribute("YEARS", getYears(years));
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		model.addAttribute("VEHICLE_REGISTRATION_TYPE",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_REGISTRATION_TYPE")).getDetails());
 		return BASE_PAGE_URL + "/createVehicle";
 	}
 
@@ -171,7 +181,6 @@ public class VehicleController {
 	public String get(IdentityDTO dto, Model model, Pageable pageRequest, HttpServletRequest request,
 			HttpSession session) {
 		VehicleVo vo = profileRestController.findById(dto);
-		model.addAttribute("dto", vo);
 		model.addAttribute("isEdit", true);
 		model.addAttribute("pageTitle", "Edit Vehicle Registration");
 		DropDownDetailVo detailVo = masterRestController.getDetailByTypeCode(new MasterDetailVo("YEAR_APPLICABLE"));
@@ -195,6 +204,18 @@ public class VehicleController {
 		model.addAttribute("YEARS", getYears(years));
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
+		model.addAttribute("VEHICLE_REGISTRATION_TYPE",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_REGISTRATION_TYPE")).getDetails());
+		if (vo.getModelNumber() != null)
+			model.addAttribute("MODEL_NUMBER_VALUES",
+					masterRestController.getDetails(new MasterDetailVo("MODEL_NUMBER_VALUES")).getDetails());
+		else {
+			List<DropDownDetailVo> detail = new ArrayList<>();
+			detail.add(new DropDownDetailVo(0l, "NOT_APPLICABLE", "Not Applicable"));
+			model.addAttribute("MODEL_NUMBER_VALUES", detail);
+			vo.setModelNumber(new CodeAndDescriptionDTO(0l));
+		}
+		model.addAttribute("dto", vo);
 		return BASE_PAGE_URL + "/editVehicle";
 	}
 
@@ -231,5 +252,19 @@ public class VehicleController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		VehicleVo outstationVo = new VehicleVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
+	}
+
+	@PostMapping(value = "/getFragmentByVehicleManufacturer")
+	@ResponseBody
+	public List<DropDownDetailVo> getFragmentByVehicleManufacturer(@Valid Long id, ModelMap model) {
+		return masterRestController.getDetailByTypeId(new MasterDetailVo("MODEL_NUMBER_VALUES", id));
 	}
 }

@@ -20,18 +20,19 @@ public class VehicleValidator extends AbstractValidator {
 	public void validate(Object obj, Errors err, boolean isCreate) {
 
 		VehicleVo DriverProfileVo = (VehicleVo) obj;
-		ValidationUtils.rejectIfEmpty(err, "vehicleType", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "vehicleType.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "vehicleNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "month", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "month.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "registrationDate", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "numberOfOwner", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfOwner.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "sellerName", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "year", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "brandType", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "ownership", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "year.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "brandType.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "ownership.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "vehicleRegistrationType.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "modelNumber.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getVehicleNumber().length() < 1) {
@@ -55,15 +56,6 @@ public class VehicleValidator extends AbstractValidator {
 			if (StringUtils.isNotBlank(DriverProfileVo.getVehiclePrice())
 					&& DriverProfileVo.getVehiclePrice().length() > 20) {
 				err.rejectValue("vehiclePrice", "Maximum 20 characters allowed");
-			}
-
-			if (StringUtils.isNotBlank(DriverProfileVo.getModelNumber())
-					&& DriverProfileVo.getModelNumber().length() < 2) {
-				err.rejectValue("modelNumber", "Minimum 2 characters required");
-			}
-			if (StringUtils.isNotBlank(DriverProfileVo.getModelNumber())
-					&& DriverProfileVo.getModelNumber().length() > 20) {
-				err.rejectValue("modelNumber", "Maximum 20 characters allowed");
 			}
 
 			if (StringUtils.isNotBlank(DriverProfileVo.getChesisNumber())
@@ -116,6 +108,15 @@ public class VehicleValidator extends AbstractValidator {
 			}
 			if (DriverProfileVo.getReminder().equals("YES") && DriverProfileVo.getReminderDate() == null) {
 				err.rejectValue("reminderDate", ErrorConstants.REQUIRED_FIELD);
+				err.rejectValue("comments", ErrorConstants.REQUIRED_FIELD);
+
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() < 5) {
+					err.rejectValue("comments", "Minimum 5 characters required");
+				}
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() > 100) {
+					err.rejectValue("comments", "Maximum 100 characters allowed");
+				}
+
 			}
 		}
 

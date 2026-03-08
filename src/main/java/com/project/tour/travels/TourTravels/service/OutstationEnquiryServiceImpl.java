@@ -118,10 +118,11 @@ public class OutstationEnquiryServiceImpl extends AbstractCrudService<Outstation
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;

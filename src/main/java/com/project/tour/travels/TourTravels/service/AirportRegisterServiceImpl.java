@@ -110,8 +110,10 @@ public class AirportRegisterServiceImpl extends AbstractCrudService<AirportRegis
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		if (vo.getNumberOfPax() != null && vo.getNumberOfPax().getId() != null)
 			entity.setNumberOfPax(configurationValueRepository.findOne(vo.getNumberOfPax().getId()));
 		if (vo.getVehicleType() != null && vo.getVehicleType().getId() != null)
@@ -122,7 +124,6 @@ public class AirportRegisterServiceImpl extends AbstractCrudService<AirportRegis
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, entity);
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;
@@ -182,7 +183,7 @@ public class AirportRegisterServiceImpl extends AbstractCrudService<AirportRegis
 		List list = new ArrayList();
 		list = reportMapper.getAirportTripReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("Booking Type", "Full Name", "Mobile Number", "WhatsApp Number",
-				"Email ID", "From Date and Time", "To Date and Time", "From Location", "To Location",
+				"Email ID", "From Date and Time", "Return / Drop Off Date and Time", "From Location", "To Location",
 				"Return From Location", "Return To Location", "Refer By", "Daily Commuter", "Reminder Flag",
 				"Reminder Date", "Status", "Last Approver Comments", "Created Date", "Created By");
 		searchCriteria.setReportName(Tour_Services_Constants.CREATE_AIRPORT_PICK_DROP);

@@ -152,8 +152,10 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		userProfileInfo.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			userProfileInfo.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			userProfileInfo.setReminderDate(null);
+			loginProfile.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
@@ -162,7 +164,6 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		loginProfile.setUserTypeInfo("DRIVER");
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			loginProfile.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
-		loginProfile.setComments(vo.getComments());
 		loginProfile = loginProfileRepository.saveAndFlush(loginProfile);
 		vo.setId(loginProfile.getId());
 		return vo;

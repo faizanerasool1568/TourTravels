@@ -30,6 +30,8 @@ import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.AdminProfileVo;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.DropDownDetailVo;
+import com.project.tour.travels.TourTravels.dto.DropDownWrapper;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
@@ -53,18 +55,26 @@ public class AdminProfileController {
 	private @Autowired ValidationUtils validationUtils;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/admin-start";
 	}
 
 	@RequestMapping(value = "/new", method = { RequestMethod.POST, RequestMethod.GET })
 	public String newPage(Model model, HttpSession session) {
 		model.addAttribute("pageTitle", "Create Admin Profile");
-		model.addAttribute("dto", new AdminProfileVo());
+		AdminProfileVo AdminProfileVo = new AdminProfileVo();
+		AdminProfileVo.getServices().add(0l);
+		model.addAttribute("dto", AdminProfileVo);
 		model.addAttribute("isEdit", false);
 		model.addAttribute("effectiveFromDate", LocalDate.now());
 		MasterDetailVo detailVo = new MasterDetailVo("ADMIN");
@@ -102,6 +112,8 @@ public class AdminProfileController {
 		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
 				request);
 		WebUtils.setPageAndLinks(searchResultPage, model);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
 		model.addAttribute("dto", dto);
@@ -126,11 +138,16 @@ public class AdminProfileController {
 			HttpSession session) {
 		model.addAttribute("pageTitle", "Edit Admin Profile");
 		AdminProfileVo adminProfileVo = profileRestController.findById(dto);
-		model.addAttribute("dto", adminProfileVo);
 		model.addAttribute("isEdit", true);
 		model.addAttribute("effectiveFromDate", LocalDate.now());
 		MasterDetailVo detailVo = new MasterDetailVo("ADMIN");
-		model.addAttribute("SERVICES", masterRestController.getServicesDetails(detailVo).getDetails());
+		List<DropDownDetailVo> downDetailVos = masterRestController.getServicesDetails(detailVo).getDetails();
+		model.addAttribute("SERVICES", downDetailVos);
+		if (downDetailVos.size() == adminProfileVo.getServices().size()) {
+			adminProfileVo.getServices().clear();
+			adminProfileVo.getServices().add(0l);
+		}
+		model.addAttribute("dto", adminProfileVo);
 		return BASE_PAGE_URL + "/editAdminProfile";
 	}
 

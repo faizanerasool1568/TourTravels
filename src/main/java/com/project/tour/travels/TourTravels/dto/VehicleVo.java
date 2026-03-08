@@ -13,6 +13,7 @@ public class VehicleVo extends AbstractDTO {
 	 */
 	private static final long serialVersionUID = 8694186944446538174L;
 	private CodeAndDescriptionDTO vehicleType;
+	private CodeAndDescriptionDTO vehicleRegistrationType;
 	private String vehicleTypeValue;
 
 	private String mobileNumber;
@@ -25,7 +26,7 @@ public class VehicleVo extends AbstractDTO {
 	private String sellerName;
 	private String vehiclePrice;
 	private CodeAndDescriptionDTO insuranceProvider;
-	private String modelNumber;
+	private CodeAndDescriptionDTO modelNumber;
 	private String chesisNumber;
 
 	private CodeAndDescriptionDTO year;
@@ -190,11 +191,11 @@ public class VehicleVo extends AbstractDTO {
 		this.insuranceProvider = insuranceProvider;
 	}
 
-	public String getModelNumber() {
+	public CodeAndDescriptionDTO getModelNumber() {
 		return modelNumber;
 	}
 
-	public void setModelNumber(String modelNumber) {
+	public void setModelNumber(CodeAndDescriptionDTO modelNumber) {
 		this.modelNumber = modelNumber;
 	}
 
@@ -510,9 +511,18 @@ public class VehicleVo extends AbstractDTO {
 		this.transferCopyDocumentId = transferCopyDocumentId;
 	}
 
+	public CodeAndDescriptionDTO getVehicleRegistrationType() {
+		return vehicleRegistrationType;
+	}
+
+	public void setVehicleRegistrationType(CodeAndDescriptionDTO vehicleRegistrationType) {
+		this.vehicleRegistrationType = vehicleRegistrationType;
+	}
+
 	@Override
 	public String toString() {
-		return "VehicleVo [vehicleType=" + vehicleType + ", mobileNumber=" + mobileNumber + ", vehicleNumber="
+		return "VehicleVo [vehicleType=" + vehicleType + ", vehicleRegistrationType=" + vehicleRegistrationType
+				+ ", vehicleTypeValue=" + vehicleTypeValue + ", mobileNumber=" + mobileNumber + ", vehicleNumber="
 				+ vehicleNumber + ", month=" + month + ", registrationDate=" + registrationDate + ", numberOfOwner="
 				+ numberOfOwner + ", sellerName=" + sellerName + ", vehiclePrice=" + vehiclePrice
 				+ ", insuranceProvider=" + insuranceProvider + ", modelNumber=" + modelNumber + ", chesisNumber="
@@ -531,31 +541,9 @@ public class VehicleVo extends AbstractDTO {
 				+ ", cngKitFileName=" + cngKitFileName + ", cngKitUploadFile=" + cngKitUploadFile
 				+ ", cngKitDocumentId=" + cngKitDocumentId + ", permitFileName=" + permitFileName
 				+ ", permitUploadFile=" + permitUploadFile + ", permitDocumentId=" + permitDocumentId + ", comments="
-				+ comments + ", status=" + status + ", getMobileNumber()=" + getMobileNumber() + ", getComments()="
-				+ getComments() + ", getStatus()=" + getStatus() + ", getVehicleType()=" + getVehicleType()
-				+ ", getVehicleNumber()=" + getVehicleNumber() + ", getMonth()=" + getMonth()
-				+ ", getRegistrationDate()=" + getRegistrationDate() + ", getNumberOfOwner()=" + getNumberOfOwner()
-				+ ", getSellerName()=" + getSellerName() + ", getVehiclePrice()=" + getVehiclePrice()
-				+ ", getInsuranceProvider()=" + getInsuranceProvider() + ", getModelNumber()=" + getModelNumber()
-				+ ", getChesisNumber()=" + getChesisNumber() + ", getYear()=" + getYear() + ", getBrandType()="
-				+ getBrandType() + ", getOwnership()=" + getOwnership() + ", getPaymentType()=" + getPaymentType()
-				+ ", getInsuranceType()=" + getInsuranceType() + ", getInsuranceStartDate()=" + getInsuranceStartDate()
-				+ ", getInsuranceEndDate()=" + getInsuranceEndDate() + ", getPucStartDate()=" + getPucStartDate()
-				+ ", getPucEndDate()=" + getPucEndDate() + ", getRoadTaxStartDate()=" + getRoadTaxStartDate()
-				+ ", getRoadTaxEndDate()=" + getRoadTaxEndDate() + ", getFitnessStartDate()=" + getFitnessStartDate()
-				+ ", getFitnessEndDate()=" + getFitnessEndDate() + ", getCngKitStartDate()=" + getCngKitStartDate()
-				+ ", getCngKitEndDate()=" + getCngKitEndDate() + ", getPermitStartDate()=" + getPermitStartDate()
-				+ ", getPermitEndDate()=" + getPermitEndDate() + ", getInsuranceFileName()=" + getInsuranceFileName()
-				+ ", getInsuranceUploadFile()=" + getInsuranceUploadFile() + ", getInsuranceDocumentId()="
-				+ getInsuranceDocumentId() + ", getPucFileName()=" + getPucFileName() + ", getPucUploadFile()="
-				+ getPucUploadFile() + ", getPucDocumentId()=" + getPucDocumentId() + ", getRoadTaxFileName()="
-				+ getRoadTaxFileName() + ", getRoadTaxUploadFile()=" + getRoadTaxUploadFile()
-				+ ", getRoadTaxDocumentId()=" + getRoadTaxDocumentId() + ", getFitnessFileName()="
-				+ getFitnessFileName() + ", getFitnessUploadFile()=" + getFitnessUploadFile()
-				+ ", getFitnessDocumentId()=" + getFitnessDocumentId() + ", getCngKitFileName()=" + getCngKitFileName()
-				+ ", getCngKitUploadFile()=" + getCngKitUploadFile() + ", getCngKitDocumentId()="
-				+ getCngKitDocumentId() + ", getPermitFileName()=" + getPermitFileName() + ", getPermitUploadFile()="
-				+ getPermitUploadFile() + ", getPermitDocumentId()=" + getPermitDocumentId() + "]";
+				+ comments + ", status=" + status + ", transferCopyFileName=" + transferCopyFileName
+				+ ", transferCopyUploadFile=" + transferCopyUploadFile + ", transferCopyDocumentId="
+				+ transferCopyDocumentId + "]";
 	}
 
 }

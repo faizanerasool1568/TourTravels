@@ -128,12 +128,13 @@ public class OutstationServiceImpl extends AbstractCrudService<OutstationVo, Use
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, entity);
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;
@@ -200,7 +201,7 @@ public class OutstationServiceImpl extends AbstractCrudService<OutstationVo, Use
 		List list = new ArrayList();
 		list = reportMapper.getOutstationReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("Booking Type", "Full Name", "Mobile Number", "WhatsApp Number",
-				"Email ID", "Outstation From Date and Time", "Outstation To Date and Time", "From Location",
+				"Email ID", "Outstation From Date and Time", "Outstation To/Return Date and Time", "From Location",
 				"To Location", "Return From Location", "Return To Location", "Final Amount", "Advance Paid Amount",
 				"Balance Amount", "Refer By", "Daily Commuter", "Reminder Flag", "Reminder Date", "Status",
 				"Last Approver Comments", "Created Date", "Created By");

@@ -122,8 +122,10 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 		userProfileInfo.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			userProfileInfo.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			userProfileInfo.setReminderDate(null);
+			loginProfile.setComments(vo.getComments());
+		}
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
@@ -131,7 +133,6 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 		loginProfile.setUserTypeInfo("CUSTOMER");
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			loginProfile.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
-		loginProfile.setComments(vo.getComments());
 		loginProfile = loginProfileRepository.saveAndFlush(loginProfile);
 		vo.setId(loginProfile.getId());
 		return vo;

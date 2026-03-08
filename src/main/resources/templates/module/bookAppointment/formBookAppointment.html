@@ -16,19 +16,20 @@
 					required="required"></input>
 			</div>
 			<div class="form-group">
-				<label>Vehicle Registration Type</label> <span class="mandi">*</span>
-				<select placeholder="Select Vehicle Registration Type"
-					required="required" class="form-control chosen-select"
-					th:field="${dto.registrationType.id}">
+				<label>Vehicle Manufacturer</label> <span class="mandi">*</span> <select
+					placeholder="Select Vehicle Manufacturer" required="required"
+					class="form-control chosen-select"
+					th:field="${dto.vehicleManufacturer.id}">
 					<option value=""></option>
-					<option th:each="value : ${REGISTRATION_TYPE_VALUES}"
+					<option th:each="value : ${VEHICLE_BRAND}"
 						th:value="${value.id}" th:text="${value.description}"></option>
 				</select>
 			</div>
 			<div class="form-group">
 				<label><span>Vehicle Number</span><span class="mandi">
 						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
-					maxlength="30" minlength="1" placeholder="Vehicle Number"
+					maxlength="12" minlength="12"
+					placeholder="Enter place holder value as 'MH03AL4786', All in caps and length 12 digit"
 					th:field="*{vehicleNumber}" th:readonly="${isEdit}"
 					th:attr="data-errormessage-type-mismatch='Please enter Vehicle Number without special chars',
 					data-errormessage-value-missing='Please Enter Vehicle Number'"
@@ -48,19 +49,20 @@
 		<div class="col-sm-4">
 			<div class="form-group">
 				<label><span>Mobile Number</span> <span class="mandi">*</span></label>
-				<input type="text" class="form-control only-number"
-					placeholder="Mobile Number" th:field="*{mobileNumber}"
+				<input type="text" class="form-control only-number" maxlength="10"
+					minlength="10" placeholder="Mobile Number"
+					th:field="*{mobileNumber}"
 					th:attr="data-errormessage-type-mismatch='Please enter the valid Mobile number.',
 					data-errormessage-value-missing='Please Enter Mobile Number'"
 					required="required"></input>
 			</div>
 			<div class="form-group">
-				<label>Vehicle Manufacturer</label> <span class="mandi">*</span> <select
-					placeholder="Select Vehicle Manufacturer" required="required"
-					class="form-control chosen-select"
-					th:field="${dto.vehicleManufacturer.id}">
+				<label>Vehicle Registration Type</label> <span class="mandi">*</span>
+				<select placeholder="Select Vehicle Registration Type"
+					required="required" class="form-control chosen-select"
+					th:field="${dto.registrationType.id}">
 					<option value=""></option>
-					<option th:each="value : ${VEHICLE_MANF_TYPE}"
+					<option th:each="value : ${VEHICLE_REGISTRATION_TYPE}"
 						th:value="${value.id}" th:text="${value.description}"></option>
 				</select>
 			</div>

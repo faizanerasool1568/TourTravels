@@ -35,6 +35,7 @@ import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.dto.MasterDetailVo;
 import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
+import com.project.tour.travels.TourTravels.dto.RentCarEnquiryVo;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
 import com.project.tour.travels.TourTravels.dto.SellCarVo;
 import com.project.tour.travels.TourTravels.rest.controller.MasterRestController;
@@ -56,11 +57,17 @@ public class SellCarController {
 	private @Autowired FileUploadCommonController fileUploadCommonController;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/sellCar-start";
 	}
 
@@ -266,5 +273,13 @@ public class SellCarController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+	
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		SellCarVo outstationVo = new SellCarVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

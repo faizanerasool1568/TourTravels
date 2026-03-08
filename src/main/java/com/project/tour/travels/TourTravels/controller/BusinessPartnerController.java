@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
+import com.project.tour.travels.TourTravels.dto.BookAppointmentVo;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
 import com.project.tour.travels.TourTravels.dto.BusinessPartnerProfileVo;
 import com.project.tour.travels.TourTravels.dto.CodeAndDescriptionDTO;
@@ -53,11 +54,17 @@ public class BusinessPartnerController {
 	private @Autowired ValidationUtils validationUtils;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/businessPartner-start";
 	}
 
@@ -202,5 +209,13 @@ public class BusinessPartnerController {
 		outstationVo.setExperience(new CodeAndDescriptionDTO(1l, code));
 		model.addAttribute("dto", outstationVo);
 		return BASE_PAGE_URL + "/experienceDetail";
+	}
+
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		BusinessPartnerProfileVo outstationVo = new BusinessPartnerProfileVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

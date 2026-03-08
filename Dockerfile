@@ -18,7 +18,6 @@ WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
-ENV SPRING_PROFILES_ACTIVE=prod
 
 # Limit Java memory to avoid 512MB crash
 ENTRYPOINT ["java","-Xms128m","-Xmx256m","-jar","app.jar"]

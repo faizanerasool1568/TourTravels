@@ -9,12 +9,17 @@
 			<div sec:authorize="isAuthenticated()">
 				<span
 					th:text="${#authentication?.principal?.fullname ?: #authentication?.name}">User</span>
+					&nbsp;&nbsp;&nbsp;
+				<a href="#"
+					onclick="document.getElementById('logoutForm').submit();"
+					style="color: white; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 5px; background-color: #ef4444; transition: background-color 0.3s;">
+					Logout </a>
+
+				<!-- Hidden form -->
+				<form id="logoutForm" th:action="@{/logout}" method="post"
+					style="display: none;"></form>
 			</div>
+
 		</div>
-		<!-- 		<form th:action="@{/logout}" method="post"> -->
-		<!-- 							<button type="submit" class="list-group-item list-logout"> -->
-		<!-- 								<i class="fa fa-sign-out fa-lg"></i> Logout -->
-		<!-- 							</button> -->
-		<!-- 						</form> -->
 	</div>
 </header>

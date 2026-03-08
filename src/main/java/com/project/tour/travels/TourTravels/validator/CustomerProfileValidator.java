@@ -24,12 +24,11 @@ public class CustomerProfileValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "whatsAppNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "gender", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "gender.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "roomNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "nagar", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "pinCode", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "street", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
@@ -53,10 +52,7 @@ public class CustomerProfileValidator extends AbstractValidator {
 				err.rejectValue("email", "Maximum 30 characters allowed");
 			}
 
-			if (StringUtils.isNotBlank(customerProfileVo.getLastName())
-					&& customerProfileVo.getLastName().length() < 2) {
-				err.rejectValue("lastName", "Minimum 2 characters required");
-			}
+			
 			if (StringUtils.isNotBlank(customerProfileVo.getLastName())
 					&& customerProfileVo.getLastName().length() > 30) {
 				err.rejectValue("lastName", "Maximum 30 characters allowed");
@@ -92,14 +88,15 @@ public class CustomerProfileValidator extends AbstractValidator {
 			if (StringUtils.isNotBlank(customerProfileVo.getNearBy()) && customerProfileVo.getNearBy().length() > 30) {
 				err.rejectValue("nearBy", "Maximum 30 characters allowed");
 			}
-			if (customerProfileVo.getComments().length() < 5) {
-				err.rejectValue("comments", "Minimum 5 characters required");
-			}
-			if (customerProfileVo.getComments().length() > 100) {
-				err.rejectValue("comments", "Maximum 100 characters allowed");
-			}
 			if (customerProfileVo.getReminder().equals("YES") && customerProfileVo.getReminderDate() == null) {
 				err.rejectValue("reminderDate", ErrorConstants.REQUIRED_FIELD);
+				err.rejectValue("comments", ErrorConstants.REQUIRED_FIELD);
+				if (customerProfileVo.getComments() != null && customerProfileVo.getComments().length() < 5) {
+					err.rejectValue("comments", "Minimum 5 characters required");
+				}
+				if (customerProfileVo.getComments() != null && customerProfileVo.getComments().length() > 100) {
+					err.rejectValue("comments", "Maximum 100 characters allowed");
+				}
 			}
 		}
 	}

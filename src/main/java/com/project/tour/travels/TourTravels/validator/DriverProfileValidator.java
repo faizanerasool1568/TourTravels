@@ -24,7 +24,7 @@ public class DriverProfileValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "whatsAppNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mobileNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "email", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "gender", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "gender.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "dateOfJoining", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "roomNumber", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "nagar", ErrorConstants.REQUIRED_FIELD);
@@ -35,11 +35,10 @@ public class DriverProfileValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "permanentPinCode", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "permanentStreet", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "experience", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "touristLicense", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "touristLicense.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "currentSalary", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "approvedSalary", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "expectedSalary", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "comments", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
@@ -62,9 +61,7 @@ public class DriverProfileValidator extends AbstractValidator {
 				err.rejectValue("email", "Maximum 30 characters allowed");
 			}
 
-			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() < 2) {
-				err.rejectValue("lastName", "Minimum 2 characters required");
-			}
+			
 			if (StringUtils.isNotBlank(DriverProfileVo.getLastName()) && DriverProfileVo.getLastName().length() > 30) {
 				err.rejectValue("lastName", "Maximum 30 characters allowed");
 			}
@@ -98,12 +95,6 @@ public class DriverProfileValidator extends AbstractValidator {
 			}
 			if (StringUtils.isNotBlank(DriverProfileVo.getNearBy()) && DriverProfileVo.getNearBy().length() > 30) {
 				err.rejectValue("nearBy", "Maximum 30 characters allowed");
-			}
-			if (DriverProfileVo.getComments().length() < 5) {
-				err.rejectValue("comments", "Minimum 5 characters required");
-			}
-			if (DriverProfileVo.getComments().length() > 100) {
-				err.rejectValue("comments", "Maximum 100 characters allowed");
 			}
 
 			if (DriverProfileVo.getPermanentRoomNumber().length() < 1) {
@@ -141,6 +132,13 @@ public class DriverProfileValidator extends AbstractValidator {
 			}
 			if (DriverProfileVo.getReminder().equals("YES") && DriverProfileVo.getReminderDate() == null) {
 				err.rejectValue("reminderDate", ErrorConstants.REQUIRED_FIELD);
+				err.rejectValue("comments", ErrorConstants.REQUIRED_FIELD);
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() < 5) {
+					err.rejectValue("comments", "Minimum 5 characters required");
+				}
+				if (DriverProfileVo.getComments() != null && DriverProfileVo.getComments().length() > 100) {
+					err.rejectValue("comments", "Maximum 100 characters allowed");
+				}
 			}
 		}
 	}

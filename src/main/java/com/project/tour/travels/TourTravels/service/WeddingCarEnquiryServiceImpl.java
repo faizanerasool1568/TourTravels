@@ -101,8 +101,10 @@ public class WeddingCarEnquiryServiceImpl extends AbstractCrudService<WeddingCar
 		entity.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			entity.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			entity.setReminderDate(null);
+			entity.setComments(vo.getComments());
+		}
 		entity.setEnquiryType(configurationValueRepository.findOne(vo.getTypeOfEnquiry().getId()));
 
 		if (vo.getNumberOfPax() != null && vo.getNumberOfPax().getId() != null)
@@ -113,7 +115,6 @@ public class WeddingCarEnquiryServiceImpl extends AbstractCrudService<WeddingCar
 			entity.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
 
 		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
-		entity.setComments(vo.getComments());
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;

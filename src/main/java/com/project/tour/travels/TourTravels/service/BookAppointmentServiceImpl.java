@@ -82,10 +82,11 @@ public class BookAppointmentServiceImpl extends AbstractCrudService<BookAppointm
 		vehicle.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			vehicle.setReminderDate(vo.getReminderDate());
-		else
+		else {
 			vehicle.setReminderDate(null);
+			vehicle.setComments(vo.getComments());
+		}
 		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
-		vehicle.setComments(vo.getComments());
 		vehicle = repository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;

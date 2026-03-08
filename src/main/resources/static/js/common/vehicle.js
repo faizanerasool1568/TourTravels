@@ -57,7 +57,7 @@ $(document).on("click", "#btnNotifNew", function(e) {
 		var id = $(this).data("id");
 		$.confirm({
 			title: 'Delete Confirmation',
-			content: 'Are you Sure?',
+			content: 'Are you sure, Do you want to delete this record ?',
 			rtl: false,
 			type: 'red',
 			escapeKey: 'No',
@@ -329,3 +329,48 @@ $(document).on("click", "#btnNotifNew", function(e) {
             }            
         });
     });
+    
+    function getOptionsByReminder(){
+    $("#comments_remind_date").empty();
+	var userType = $("#reminder").val();
+	$.ajax({
+			type: 'POST',
+			url: getURL(BASE_URL+"/getFragmentByReminderType"),
+			data: {
+				'code': userType
+			},
+			success: function(data) {
+				showFragment($('#comments_remind_date'),data);
+			}
+	});
+}
+
+ function getOptionsByVehicleManufacturer(){
+ var brandType = $("#brandType").val();
+	$("#modelNumber").empty();
+			$('#modelNumber').trigger("chosen:updated");
+	if (brandType != '') {
+		$.ajax({
+			type: 'POST',
+			url: getURL(BASE_URL+"/getFragmentByVehicleManufacturer"),
+			data: {
+				'id': brandType
+			},
+			success: function(data) {
+				var defOption = "<option selected value =''>Select an Option</option>";
+				$("#modelNumber").append(defOption);
+
+				data.forEach(function(item, i) {
+					var option = "<option value =" + item.id + ">" + item.description
+						+ "</option>";
+					$("#modelNumber").append(option);
+				});
+				$('#modelNumber').trigger("chosen:updated");
+			}
+		});
+	} else {
+		var defOption = "<option selected value =''>Select an Option</option>";
+		$("#modelNumber").append(defOption);
+		$('#modelNumber').trigger("chosen:updated");
+	}
+}

@@ -55,7 +55,7 @@ $(document).on("click", "#btnNotifNew", function(e) {
 		var id = $(this).data("id");
 		$.confirm({
 			title: 'Delete Confirmation',
-			content: 'Are you Sure?',
+			content: 'Are you sure, Do you want to delete this record ?',
 			rtl: false,
 			type: 'red',
 			escapeKey: 'No',
@@ -105,3 +105,18 @@ $(document).on("click", "#xlsx", function(e) {
 		});
 
 	});
+	
+	function getOptionsByReminder(){
+    $("#comments_remind_date").empty();
+	var userType = $("#reminder").val();
+	$.ajax({
+			type: 'POST',
+			url: getURL(BASE_URL+"/getFragmentByReminderType"),
+			data: {
+				'code': userType
+			},
+			success: function(data) {
+				showFragment($('#comments_remind_date'),data);
+			}
+	});
+}

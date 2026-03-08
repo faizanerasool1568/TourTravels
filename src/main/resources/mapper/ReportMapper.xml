@@ -36,6 +36,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getCustomerProfileReport"
@@ -69,6 +70,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getDriverProfileReport"
@@ -102,6 +104,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getTourPartnerReport"
@@ -135,6 +138,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getBusinessPartnerReport"
@@ -168,6 +172,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getVehicleReport"
@@ -205,6 +210,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getOutstationReport"
@@ -237,6 +243,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getAirportTripReport"
@@ -269,6 +276,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getAirportEnquiryReport"
@@ -301,6 +309,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getHolidayPacakgeEnquiryReport"
@@ -333,6 +342,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getHajjUmrahPacakgeEnquiryReport"
 		resultType="com.project.tour.travels.TourTravels.dto.HajjUmrahPackageEnquiryVo">
@@ -365,6 +375,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getOutstationEnquiryReport"
@@ -397,6 +408,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getRentCarEnquiryReport"
@@ -429,6 +441,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getBusinessPartnerEnquiryReport"
@@ -461,6 +474,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getDriverEnquiryReport"
@@ -493,6 +507,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getWeddingCarEnquiryReport"
@@ -525,6 +540,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getUsedCarRegisterReport"
@@ -563,6 +579,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getSellCarRegisterReport"
@@ -601,6 +618,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getBookAppointmentReport"
@@ -639,6 +657,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getAdminReportDownload"
@@ -678,6 +697,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getCustomerReportDownload"
@@ -733,6 +753,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getDriverReportDownload"
@@ -793,6 +814,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getTourPartnerReportDownload"
@@ -853,6 +875,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getBusinessPartnerReportDownload"
@@ -913,6 +936,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getVehicleReportDownload"
@@ -929,7 +953,6 @@
 		vehicle.REGISTRATION_DATE as registrationDate,
 		TRUNC(vehicle.CREATED_DATE) as createdDate,
 		ulp1.user_id as createdBy,
-		vehicle.MODEL_NUMBER as modelNumber,
 		vehicle.CHESIS_NUMBER as
 		chesisNumber,
 		vehicle.YEAR_ID as yearValue,
@@ -952,6 +975,8 @@
 		icv.description
 		as status,
 		vp.description as vehicleType,
+		vrt.description as vehicleRegistrationType,
+		model.description as modelNumber,
 		numberofOwners.description as
 		numberOfOwner,
 		insuranceProvider.description as insuranceProvider,
@@ -979,7 +1004,10 @@
 		brandType.id=vehicle.BRAND_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
 		ownership on ownership.id=vehicle.OWNERSHIP_ID
-
+        left join INF_CONFIGURATION_VALUE vrt on
+		vrt.id=vehicle.VEHICLE_REGISTRATION_TYPE_ID
+		left join INF_CONFIGURATION_VALUE model on
+		model.id=vehicle.MODEL_NUMBER_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -996,6 +1024,7 @@
 			AND upper(vehicle.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getOutstationReportDownload"
@@ -1064,6 +1093,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getAirportTripReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.AirportTripReportVo">
@@ -1134,6 +1164,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getAirportEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.AirportEnquiryReportVo">
@@ -1215,6 +1246,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getHolidayPackageEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.HolidayPackageReportVo">
@@ -1296,6 +1328,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getHajjUmrahPackageEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.HajjUmrahPackageReportVo">
@@ -1384,6 +1417,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getOutstationEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.OutstationEnquiryReportVo">
@@ -1454,6 +1488,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getRentCarEnquiryReportDownload"
@@ -1538,6 +1573,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 
 	<select id="getBusinessPartnerEnquiryReportDownload"
@@ -1623,6 +1659,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getDriverEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.DriverEnquiryReportVo">
@@ -1719,6 +1756,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getWeddingCarEnquiryReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.WeddingCarReportVo">
@@ -1796,6 +1834,7 @@
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getUsedCarReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.UsedCarReportVo">
@@ -1954,6 +1993,7 @@
 			AND upper(ULP.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getSellCarReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.SellCarReportVo">
@@ -2118,61 +2158,62 @@
 			AND upper(ULP.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 	<select id="getBookAppointmentReportDownload"
 		resultType="com.project.tour.travels.TourTravels.report.dto.BookAppointmentReportVo">
 		<if test=" user != null  and user != ''">
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
-	SELECT
-	vehicle.id as id,
-	vehicle.MOBILE_NUMBER as mobileNumber,
-	vehicle.VEHICLE_NUMBER as vehicleNumber,
-	TRUNC(vehicle.CREATED_DATE) as createdDate,
-	ulp1.user_id as createdBy,
-	vehicle.APPOINTMENT_DATE as appointmentDate,
-	vehicle.PROBLEM_DESCRIPTION as problemDescription,
-	vehicle.FULL_NAME as fullName,
-	vehicle.EMAIL as email,
-	vehicle.MOBILE_NUMBER
-	as mobileNumber,
-	vehicle.APPOINTMENT_TIME as appointmentTime,
-	vehicle.COMMENTS as approverComments,
-	icv.description
-	as status,
-	vp.description as vehicleType,
-	appointmentMode.description as
-	appointmentMode,
-	vehicleManufacturer.description as vehicleManufacturer,
-	appointmentType.description as appointmentType,
-	registrationType.description as registrationType,
-	priorityLevel.description as priorityLevel,
-	vehicle.REMINDER_REQUIRED as reminderRequired,
-	vehicle.REMINDER_DATE as
-	reminderDate
-	from INF_BOOK_APPOINTMENT vehicle
-	left join INF_CONFIGURATION_VALUE
-	icv on
-	icv.id=vehicle.status_id
-	left join user_login_profile ulp1 on
-	ulp1.ID
-	=vehicle.created_by
-	left join INF_CONFIGURATION_VALUE vp on
-	vp.id=vehicle.VEHICLE_TYPE_ID
-	left join INF_CONFIGURATION_VALUE
-	appointmentMode on appointmentMode.id=vehicle.APPOINTMENT_MODE_ID
-	left join
-	INF_CONFIGURATION_VALUE vehicleManufacturer on
-	vehicleManufacturer.id=vehicle.VEHICLE_MANUFACTURER_ID
-	left join
-	INF_CONFIGURATION_VALUE appointmentType on
-	appointmentType.id=vehicle.APPOINTMENT_TYPE_ID
-	left join INF_CONFIGURATION_VALUE
-	registrationType on registrationType.id=vehicle.REGISTRATION_TYPE_ID
-	left join INF_CONFIGURATION_VALUE
-	priorityLevel on priorityLevel.id=vehicle.PRIORITY_LEVEL_ID
+		SELECT
+		vehicle.id as id,
+		vehicle.MOBILE_NUMBER as mobileNumber,
+		vehicle.VEHICLE_NUMBER as vehicleNumber,
+		TRUNC(vehicle.CREATED_DATE) as createdDate,
+		ulp1.user_id as createdBy,
+		vehicle.APPOINTMENT_DATE as appointmentDate,
+		vehicle.PROBLEM_DESCRIPTION as problemDescription,
+		vehicle.FULL_NAME as fullName,
+		vehicle.EMAIL as email,
+		vehicle.MOBILE_NUMBER
+		as mobileNumber,
+		vehicle.APPOINTMENT_TIME as appointmentTime,
+		vehicle.COMMENTS as approverComments,
+		icv.description
+		as status,
+		vp.description as vehicleType,
+		appointmentMode.description as
+		appointmentMode,
+		vehicleManufacturer.description as vehicleManufacturer,
+		appointmentType.description as appointmentType,
+		registrationType.description as registrationType,
+		priorityLevel.description as priorityLevel,
+		vehicle.REMINDER_REQUIRED as reminderRequired,
+		vehicle.REMINDER_DATE as
+		reminderDate
+		from INF_BOOK_APPOINTMENT vehicle
+		left join INF_CONFIGURATION_VALUE
+		icv on
+		icv.id=vehicle.status_id
+		left join user_login_profile ulp1 on
+		ulp1.ID
+		=vehicle.created_by
+		left join INF_CONFIGURATION_VALUE vp on
+		vp.id=vehicle.VEHICLE_TYPE_ID
+		left join INF_CONFIGURATION_VALUE
+		appointmentMode on appointmentMode.id=vehicle.APPOINTMENT_MODE_ID
+		left join
+		INF_CONFIGURATION_VALUE vehicleManufacturer on
+		vehicleManufacturer.id=vehicle.VEHICLE_MANUFACTURER_ID
+		left join
+		INF_CONFIGURATION_VALUE appointmentType on
+		appointmentType.id=vehicle.APPOINTMENT_TYPE_ID
+		left join INF_CONFIGURATION_VALUE
+		registrationType on registrationType.id=vehicle.REGISTRATION_TYPE_ID
+		left join INF_CONFIGURATION_VALUE
+		priorityLevel on priorityLevel.id=vehicle.PRIORITY_LEVEL_ID
 
-	where 1=1
+		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(vehicle.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
@@ -2188,5 +2229,6 @@
 			AND upper(vehicle.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
+		order by ulp.CREATED_DATE desc
 	</select>
 </mapper>

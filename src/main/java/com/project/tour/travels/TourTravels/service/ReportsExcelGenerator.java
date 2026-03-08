@@ -785,6 +785,18 @@ public class ReportsExcelGenerator {
 
 			Cell cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
+			cell.setCellValue(StringUtils.isNotBlank(vo.getBrandType()) ? vo.getBrandType() : "-");
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
+			cell.setCellValue(vo.getVehicleRegistrationType());
+
+			columnCount++;
+
+			cell = row.createCell(columnCount);
+			cell.setCellStyle(cellStyle);
 			cell.setCellValue(vo.getVehicleType());
 
 			columnCount++;
@@ -820,12 +832,6 @@ public class ReportsExcelGenerator {
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
 			cell.setCellValue(vo.getRegistrationDate());
-
-			columnCount++;
-
-			cell = row.createCell(columnCount);
-			cell.setCellStyle(cellStyle);
-			cell.setCellValue(StringUtils.isNotBlank(vo.getBrandType()) ? vo.getBrandType() : "-");
 
 			columnCount++;
 

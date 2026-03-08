@@ -21,7 +21,6 @@ import com.project.tour.travels.TourTravels.dto.CommonDetailVo;
 import com.project.tour.travels.TourTravels.mapper.UserMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserAccessRightRepository;
-import com.project.tour.travels.TourTravels.repo.UserLoginProfileRepository;
 
 @Service("myDBUserDetailsService")
 public class MyDBUserDetailsService implements UserDetailsService {
@@ -29,9 +28,6 @@ public class MyDBUserDetailsService implements UserDetailsService {
 	private static final Logger logger = LoggerFactory.getLogger(MyDBUserDetailsService.class);
 
 	private @Autowired UserMapper userMapper;
-
-	@Autowired
-	private UserLoginProfileRepository userLoginProfileRepository;
 
 	@Autowired
 	private UserAccessRightRepository accessRightRepository;

@@ -37,8 +37,10 @@
 									placeholder="Select Services" required="required"
 									class="form-control chosen-select" th:field="*{services}"
 									multiple>
-									<option th:each="service : ${SERVICES}"
-										th:value="${service.id}" th:text="${service.description}"></option>
+									<option value="0" id="pService">ALL</option>
+									<option disabled='disabled' class='service2-options'
+										th:each="service : ${SERVICES}" th:value="${service.id}"
+										th:text="${service.description}"></option>
 								</select>
 							</div>
 						</div>

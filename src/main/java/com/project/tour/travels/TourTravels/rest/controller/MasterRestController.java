@@ -1,5 +1,7 @@
 package com.project.tour.travels.TourTravels.rest.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,6 +33,11 @@ public class MasterRestController {
 	@GetMapping("/get-detail-typeCode")
 	public DropDownDetailVo getDetailByTypeCode(@RequestBody MasterDetailVo loginRequestDto) {
 		return serviceImpl.getDetailByTypeCode(loginRequestDto);
+	}
+
+	@GetMapping("/get-detail-typeId")
+	public List<DropDownDetailVo> getDetailByTypeId(@RequestBody MasterDetailVo loginRequestDto) {
+		return serviceImpl.getDetailByTypeId(loginRequestDto);
 	}
 
 }

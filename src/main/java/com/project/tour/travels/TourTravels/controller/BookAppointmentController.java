@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
+import com.project.tour.travels.TourTravels.dto.AirportRegisterVo;
 import com.project.tour.travels.TourTravels.dto.BookAppointmentVo;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
 import com.project.tour.travels.TourTravels.dto.CommonDTO;
@@ -56,11 +57,17 @@ public class BookAppointmentController {
 	private @Autowired ValidationUtils validationUtils;
 
 	@RequestMapping(value = "/start", method = { RequestMethod.GET, RequestMethod.POST })
-	public String startPage(ModelMap model) {
-		model.addAttribute("dto", new SearchCriteria());
+	public String startPage(ModelMap model, @PageableDefault(size = 5) Pageable pageRequest,
+			HttpServletRequest request) {
+		SearchCriteria dto = new SearchCriteria();
+		PageWrapperDTO searchResultPage = (PageWrapperDTO) profileRestController.findBySearchTerm(dto, pageRequest,
+				request);
+		WebUtils.setPageAndLinks(searchResultPage, model);
+		model.addAttribute("dto", dto);
 		MasterDetailVo detailVo = new MasterDetailVo("COMMON_STATUS");
 		model.addAttribute("USER_STATUS", masterRestController.getDetails(detailVo).getDetails());
-		model.addAttribute("page", null);
+		if (searchResultPage.getPage() == null)
+			model.addAttribute("page", null);
 		return BASE_PAGE_URL + "/bookAppointment-start";
 	}
 
@@ -75,10 +82,10 @@ public class BookAppointmentController {
 				masterRestController.getDetails(new MasterDetailVo("VEHICLE_TYPE")).getDetails());
 		model.addAttribute("PRIORITY_LEVEL_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("PRIORITY_LEVEL_VALUES")).getDetails());
-		model.addAttribute("VEHICLE_MANF_TYPE",
-				masterRestController.getDetails(new MasterDetailVo("VEHICLE_MANF_TYPE")).getDetails());
-		model.addAttribute("REGISTRATION_TYPE_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("REGISTRATION_TYPE_VALUES")).getDetails());
+		model.addAttribute("VEHICLE_BRAND",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_BRAND")).getDetails());
+		model.addAttribute("VEHICLE_REGISTRATION_TYPE",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_REGISTRATION_TYPE")).getDetails());
 		model.addAttribute("APPOINTMENT_TYPE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("APPOINTMENT_TYPE_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
@@ -148,10 +155,10 @@ public class BookAppointmentController {
 				masterRestController.getDetails(new MasterDetailVo("VEHICLE_TYPE")).getDetails());
 		model.addAttribute("PRIORITY_LEVEL_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("PRIORITY_LEVEL_VALUES")).getDetails());
-		model.addAttribute("VEHICLE_MANF_TYPE",
-				masterRestController.getDetails(new MasterDetailVo("VEHICLE_MANF_TYPE")).getDetails());
-		model.addAttribute("REGISTRATION_TYPE_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("REGISTRATION_TYPE_VALUES")).getDetails());
+		model.addAttribute("VEHICLE_BRAND",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_BRAND")).getDetails());
+		model.addAttribute("VEHICLE_REGISTRATION_TYPE",
+				masterRestController.getDetails(new MasterDetailVo("VEHICLE_REGISTRATION_TYPE")).getDetails());
 		model.addAttribute("APPOINTMENT_TYPE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("APPOINTMENT_TYPE_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
@@ -193,5 +200,13 @@ public class BookAppointmentController {
 			session.setAttribute("fileName", fileName);
 		}
 		return fileName;
+	}
+
+	@PostMapping(value = "/getFragmentByReminderType")
+	public String getFragmentByReminderType(@Valid String code, ModelMap model) {
+		BookAppointmentVo outstationVo = new BookAppointmentVo();
+		outstationVo.setReminder(code);
+		model.addAttribute("dto", outstationVo);
+		return "module/common/comments_date";
 	}
 }

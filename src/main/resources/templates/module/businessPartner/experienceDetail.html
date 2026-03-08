@@ -7,15 +7,6 @@
 	<div class="row">
 		<div class="col-sm-6">
 			<div class="form-group">
-				<label><span>Company Name</span><span class="mandi">
-						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
-					maxlength="30" minlength="1" placeholder="Company Name"
-					th:field="${dto.companyName}"
-					th:attr="data-errormessage-type-mismatch='Please enter Company Name',
-					data-errormessage-value-missing='Please Enter Company Name'"
-					required="required"></input>
-			</div>
-			<div class="form-group">
 				<label><span>Shop / Flat Number</span><span class="mandi">
 						*</span></label> <input type="text" class="form-control alpha-numeric-with-space"
 					maxlength="30" minlength="1" placeholder="Shop / Flat Number"
@@ -44,13 +35,6 @@
 			</div>
 		</div>
 		<div class="col-sm-6">
-			<div class="form-group">
-				<label><span>GST Number</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" maxlength="50"
-					minlength="3" placeholder="GST Number" th:field="${dto.gstNumber}"
-					th:attr="data-errormessage-type-mismatch='Please enter GST Number',
-					data-errormessage-value-missing='Please Enter GST Number'"></input>
-			</div>
 			<div class="form-group">
 				<label><span>Street</span><span class="mandi"> *</span></label> <input
 					type="text" class="form-control alpha-numeric-with-space"

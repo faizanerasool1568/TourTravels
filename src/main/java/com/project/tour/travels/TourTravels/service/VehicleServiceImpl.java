@@ -75,7 +75,8 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 		vehicle.setRegistrationDate(vo.getRegistrationDate());
 		vehicle.setNumberofOwners(configurationValueRepository.findOne(vo.getNumberOfOwner().getId()));
 		vehicle.setSellerName(vo.getSellerName());
-		vehicle.setModelNumber(vo.getModelNumber());
+		if (vo.getModelNumber() != null && vo.getModelNumber().getId() != null && vo.getModelNumber().getId() != 0l)
+			vehicle.setModelNumber(configurationValueRepository.findOne(vo.getModelNumber().getId()));
 		vehicle.setChesisNumber(vo.getChesisNumber());
 		vehicle.setVehiclePrice(vo.getVehiclePrice());
 		if (vo.getInsuranceProvider() != null && vo.getInsuranceProvider().getId() != null)
@@ -87,6 +88,9 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 			vehicle.setPaymentType(configurationValueRepository.findOne(vo.getPaymentType().getId()));
 		if (vo.getInsuranceType() != null && vo.getInsuranceType().getId() != null)
 			vehicle.setInsuranceType(configurationValueRepository.findOne(vo.getInsuranceType().getId()));
+		if (vo.getVehicleRegistrationType() != null && vo.getVehicleRegistrationType().getId() != null)
+			vehicle.setVehicleRegistrationType(
+					configurationValueRepository.findOne(vo.getVehicleRegistrationType().getId()));
 		vehicle.setInsuranceStartDate(vo.getInsuranceStartDate());
 		vehicle.setInsuranceEndDate(vo.getInsuranceEndDate());
 		vehicle.setPucStartDate(vo.getPucStartDate());
@@ -102,12 +106,13 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 		vehicle.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			vehicle.setReminderDate(vo.getReminderDate());
-		else 
+		else {
 			vehicle.setReminderDate(null);
+			vehicle.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, vehicle);
 		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
-		vehicle.setComments(vo.getComments());
 		vehicle = vehicleRepository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;
@@ -150,6 +155,13 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 		if (vehicle.getReminderRequired() != null) {
 			vehicleVo.setReminder(vehicle.getReminderRequired());
 		}
+		if (vehicle.getVehicleRegistrationType() != null) {
+			vehicleVo.setVehicleRegistrationType(
+					new CodeAndDescriptionDTO(vehicle.getVehicleRegistrationType().getId()));
+		}
+		if (vehicle.getModelNumber() != null) {
+			vehicleVo.setModelNumber(new CodeAndDescriptionDTO(vehicle.getModelNumber().getId()));
+		}
 		helperService.setDocuments(vehicle, vehicleVo);
 		return vehicleVo;
 	}
@@ -185,11 +197,11 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 		@SuppressWarnings("rawtypes")
 		List list = new ArrayList();
 		list = reportMapper.getVehicleReportDownload(searchCriteria);
-		List<String> headers = Arrays.asList("Vehicle Type", "Vehicle Number", "Mobile Number", "Model Number",
-				"Chesis Number", "Vehicle Month and Year", "Registration Date", "Brand Type", "Number of Owners",
-				"Ownership", "Insurance Provider", "Insurance Validity", "PUC Validity", "Road Tax Validity",
-				"Fitness Validity", "CNG Kit Validity", "Permit Validity", "Reminder Flag", "Reminder Date", "Status",
-				"Last Approver Comments", "Created Date", "Created By");
+		List<String> headers = Arrays.asList("Vehicle Manufacturer", "Vehicle Registration Type", "Vehicle Type",
+				"Vehicle Number", "Mobile Number", "Model Number", "Chesis Number", "Vehicle Month and Year",
+				"Registration Date", "Number of Owners", "Ownership", "Insurance Provider", "Insurance Validity",
+				"PUC Validity", "Road Tax Validity", "Fitness Validity", "CNG Kit Validity", "Permit Validity",
+				"Reminder Flag", "Reminder Date", "Status", "Last Approver Comments", "Created Date", "Created By");
 		searchCriteria.setReportName(Tour_Services_Constants.VEHICLE_REGISTRATION);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Vehicle Report", searchCriteria);

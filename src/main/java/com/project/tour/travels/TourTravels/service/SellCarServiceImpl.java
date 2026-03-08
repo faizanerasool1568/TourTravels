@@ -187,8 +187,10 @@ public class SellCarServiceImpl extends AbstractCrudService<SellCarVo, UserLogin
 		vehicle.setReminderRequired(vo.getReminder());
 		if (vo.getReminder().equals("YES"))
 			vehicle.setReminderDate(vo.getReminderDate());
-		else
+		else {
 			vehicle.setReminderDate(null);
+			vehicle.setComments(vo.getComments());
+		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, vehicle);
 		if (null != vo.getAttachedPhotos() && vo.getAttachedPhotos().size() > 0) {
@@ -216,7 +218,6 @@ public class SellCarServiceImpl extends AbstractCrudService<SellCarVo, UserLogin
 			}
 		}
 		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
-		vehicle.setComments(vo.getComments());
 		vehicle = repository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;

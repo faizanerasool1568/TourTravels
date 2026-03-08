@@ -1,5 +1,5 @@
 
-<div th:if="${dto.type!= null and dto.type.code !=null}" >
+<div th:if="${dto.type!= null and dto.type.code !=null}">
 	<p class="bg-info sub_head" id="messageContent">Personal Details</p>
 	<div th:if="${dto.type!= null}" class="row">
 		<div class="col-sm-6">
@@ -23,8 +23,8 @@
 			<div class="form-group">
 				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
 					type="text" class="form-control email" placeholder="Email ID"
-					th:field="${dto.email}" minlength="5" maxlength="30" th:readonly="${isEdit}"
-					required="required"
+					th:field="${dto.email}" minlength="5" maxlength="30"
+					th:readonly="${isEdit}" required="required"
 					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
 					data-errormessage-value-missing='Please Enter Email'"></input>
 			</div>
@@ -32,8 +32,8 @@
 		<div class="col-sm-6">
 			<div class="form-group">
 				<label><span>Last Name</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" minlength="2"
-					maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					placeholder="Last Name" th:field="${dto.lastName}"
 					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 			</div>
@@ -140,14 +140,14 @@
 		<div class="col-sm-6">
 			<div class="form-group row">
 				<div class="col-xs-8 form-group">
-					<label> To Date </label> <span class="mandi">*</span> <input
+					<label> Return / Drop Off  Date </label> <span class="mandi">*</span> <input
 						type="date" class="form-control past-date"
 						data-dependent-validation='{"from": "fromDate", "prop": "min"}'
 						placeholder="DD/MM/YYYY" th:field="${dto.toDate}"
 						required="required"></input>
 				</div>
 				<div class="col-xs-4 form-group">
-					<label> To Time </label> <span class="mandi">*</span> <input
+					<label> Return / Drop Off  Time </label> <span class="mandi">*</span> <input
 						type="time" class="form-control" th:field="${dto.toTime}"
 						th:required="required" formnovalidate> </input>
 				</div>
@@ -215,7 +215,6 @@
 	<p class="bg-info sub_head" id="messageContent">Attachments</p>
 	<div
 		th:replace="module/common/attachments :: attachments(true,true,false,false,false,true,true,false,false)"></div>
-	<div
-		th:replace="module/common/comments_reminder :: reminder"></div>
+	<div th:replace="module/common/comments_reminder :: reminder"></div>
 
 </div>
