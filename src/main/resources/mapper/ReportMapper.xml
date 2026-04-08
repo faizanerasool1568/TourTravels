@@ -1684,6 +1684,8 @@
 		approverComments,
 		dc.description as
 		dailyCommuter,
+		pcc.description as
+		policeVerification,
 		refer.description as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
@@ -1708,6 +1710,9 @@
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.id=ulp.DAILY_COMMUTER_ID
+		left join
+		INF_CONFIGURATION_VALUE pcc on
+		pcc.id=ulp.POLICE_VERIFICATION_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on

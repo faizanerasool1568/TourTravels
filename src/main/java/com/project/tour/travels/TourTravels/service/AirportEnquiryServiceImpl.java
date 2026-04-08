@@ -187,7 +187,7 @@ public class AirportEnquiryServiceImpl extends AbstractCrudService<AirportEnquir
 		List list = new ArrayList();
 		list = reportMapper.getAirportEnquiryReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("Booking Type", "Full Name", "Mobile Number", "WhatsApp Number",
-				"Email ID", "Type of Enquiry", "From Date and Time", "To Date and Time", "From Location", "To Location",
+				"Email ID", "Type of Enquiry", "From Date and Time", "Return / Drop Off Date and Time", "From Location", "To Location",
 				"Return From Location", "Return To Location", "Refer By", "Daily Commuter", "Reminder Flag",
 				"Reminder Date", "Status", "Last Approver Comments", "Created Date", "Created By");
 		searchCriteria.setReportName(Tour_Services_Constants.AIRPORT_ENQUIRY);

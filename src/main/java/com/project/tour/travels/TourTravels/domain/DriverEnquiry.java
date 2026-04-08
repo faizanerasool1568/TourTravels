@@ -35,6 +35,10 @@ public class DriverEnquiry extends EnquiryCommonEntity {
 	private ConfigurationValue dailyCommuterId;
 
 	@OneToOne
+	@JoinColumn(name = "POLICE_VERIFICATION_ID")
+	private ConfigurationValue policeVerificationId;
+
+	@OneToOne
 	@JoinColumn(name = "NUMBER_OF_YEAR_ID")
 	private ConfigurationValue numberOfYear;
 
@@ -45,6 +49,14 @@ public class DriverEnquiry extends EnquiryCommonEntity {
 	@OneToOne
 	@JoinColumn(name = "MUMBAI_EXPERIENCE_ID")
 	private ConfigurationValue mumbaiExperience;
+
+	public ConfigurationValue getPoliceVerificationId() {
+		return policeVerificationId;
+	}
+
+	public void setPoliceVerificationId(ConfigurationValue policeVerificationId) {
+		this.policeVerificationId = policeVerificationId;
+	}
 
 	public ConfigurationValue getReferById() {
 		return referById;

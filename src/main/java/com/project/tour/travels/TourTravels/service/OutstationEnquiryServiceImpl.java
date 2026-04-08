@@ -187,7 +187,7 @@ public class OutstationEnquiryServiceImpl extends AbstractCrudService<Outstation
 		List list = new ArrayList();
 		list = reportMapper.getOutstationEnquiryReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("Booking Type", "Full Name", "Mobile Number", "WhatsApp Number",
-				"Email ID", "Type of Enquiry", "Outstation From Date and Time", "Outstation To Date and Time",
+				"Email ID", "Type of Enquiry", "Outstation From Date and Time", "Outstation To / Return Date and Time",
 				"From Location", "To Location", "Return From Location", "Return To Location", "Refer By",
 				"Daily Commuter", "Reminder Flag", "Reminder Date", "Status", "Last Approver Comments", "Created Date",
 				"Created By");

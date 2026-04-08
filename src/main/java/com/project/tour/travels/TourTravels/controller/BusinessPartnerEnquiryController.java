@@ -75,14 +75,14 @@ public class BusinessPartnerEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
 		model.addAttribute("STATE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("STATE_VALUES")).getDetails());
-		model.addAttribute("EXPERIENCE",
-				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("YES_NO_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("YES_NO_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
 		model.addAttribute("NUMBER_OF_YEARS",
 				masterRestController.getDetails(new MasterDetailVo("NUMBER_OF_YEARS")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("BUSINESS_PARTNER_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("BUSINESS_PARTNER_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/createBusinessPartnerEnquiry";
 	}
 
@@ -148,14 +148,14 @@ public class BusinessPartnerEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
 		model.addAttribute("STATE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("STATE_VALUES")).getDetails());
-		model.addAttribute("EXPERIENCE",
-				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("YES_NO_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("YES_NO_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
 		model.addAttribute("NUMBER_OF_YEARS",
 				masterRestController.getDetails(new MasterDetailVo("NUMBER_OF_YEARS")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("BUSINESS_PARTNER_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("BUSINESS_PARTNER_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/editBusinessPartnerEnquiry";
 	}
 

@@ -33,6 +33,7 @@ public class RentCarEnquiryValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "toLocation", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfPax.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 2) {

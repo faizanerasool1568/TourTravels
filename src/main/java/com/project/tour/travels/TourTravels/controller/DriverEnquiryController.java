@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.project.tour.travels.TourTravels.common.WebUtils;
 import com.project.tour.travels.TourTravels.config.ValidationUtils;
 import com.project.tour.travels.TourTravels.dto.BusinessException;
+import com.project.tour.travels.TourTravels.dto.CodeAndDescriptionDTO;
 import com.project.tour.travels.TourTravels.dto.CustomerProfileVo;
 import com.project.tour.travels.TourTravels.dto.DriverEnquiryVo;
 import com.project.tour.travels.TourTravels.dto.FieldErrorVM;
@@ -75,16 +76,16 @@ public class DriverEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
 		model.addAttribute("STATE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("STATE_VALUES")).getDetails());
-		model.addAttribute("EXPERIENCE",
-				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("YES_NO_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("YES_NO_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
 		model.addAttribute("TR_LICENSE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("TR_LICENSE_VALUES")).getDetails());
-		model.addAttribute("NUMBER_OF_YEARS",
-				masterRestController.getDetails(new MasterDetailVo("NUMBER_OF_YEARS")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("EXPERIENCE",
+				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("DRIVER_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("DRIVER_ENQUIRY_VALUES")).getDetails());
 		model.addAttribute("MUMBAI_EXPERIENCE",
 				masterRestController.getDetails(new MasterDetailVo("MUMBAI_EXPERIENCE")).getDetails());
 		return BASE_PAGE_URL + "/createDriverEnquiry";
@@ -152,16 +153,16 @@ public class DriverEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
 		model.addAttribute("STATE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("STATE_VALUES")).getDetails());
-		model.addAttribute("EXPERIENCE",
-				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("YES_NO_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("YES_NO_VALUES")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
 		model.addAttribute("TR_LICENSE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("TR_LICENSE_VALUES")).getDetails());
-		model.addAttribute("NUMBER_OF_YEARS",
-				masterRestController.getDetails(new MasterDetailVo("NUMBER_OF_YEARS")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("EXPERIENCE",
+				masterRestController.getDetails(new MasterDetailVo("EXPERIENCE")).getDetails());
+		model.addAttribute("DRIVER_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("DRIVER_ENQUIRY_VALUES")).getDetails());
 		model.addAttribute("MUMBAI_EXPERIENCE",
 				masterRestController.getDetails(new MasterDetailVo("MUMBAI_EXPERIENCE")).getDetails());
 		return BASE_PAGE_URL + "/editDriverEnquiry";
@@ -208,5 +209,15 @@ public class DriverEnquiryController {
 		outstationVo.setReminder(code);
 		model.addAttribute("dto", outstationVo);
 		return "module/common/comments_date";
+	}
+	
+	@PostMapping(value = "/getFragmentByEnquiryType")
+	public String getFragmentByEnquiryType(@Valid String code, ModelMap model) {
+		DriverEnquiryVo outstationVo = new DriverEnquiryVo();
+		outstationVo.setTypeOfEnquiry(new CodeAndDescriptionDTO(1l, code));
+		model.addAttribute("dto", outstationVo);
+		model.addAttribute("DAILY_COMMUTER",
+				masterRestController.getDetails(new MasterDetailVo("DAILY_COMMUTER")).getDetails());
+		return "module/common/daily_commuter_fragment";
 	}
 }

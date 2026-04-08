@@ -20,6 +20,7 @@ public class DriverEnquiryReportVo {
 
 	private String referredBy;
 	private String dailyCommuter;
+	private String policeVerification;
 
 	private String status;
 	private LocalDate createdDate;
@@ -42,6 +43,14 @@ public class DriverEnquiryReportVo {
 
 	public void setEmail(String email) {
 		this.email = email;
+	}
+
+	public String getPoliceVerification() {
+		return policeVerification;
+	}
+
+	public void setPoliceVerification(String policeVerification) {
+		this.policeVerification = policeVerification;
 	}
 
 	public String getFirstName() {

@@ -122,3 +122,18 @@ function getOptionsByReminder(){
 			}
 	});
 }
+
+function getFragmentByEnquiryType(){
+    $("#daily_commuter_fragment").empty();
+	var userType = $("#enquiryType").val();
+	$.ajax({
+			type: 'POST',
+			url: getURL(BASE_URL+"/getFragmentByEnquiryType"),
+			data: {
+				'code': userType
+			},
+			success: function(data) {
+				showFragment($('#daily_commuter_fragment'),data);
+			}
+	});
+}

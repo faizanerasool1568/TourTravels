@@ -23,8 +23,8 @@
 			<div class="form-group">
 				<label><span>Email- ID</span> <span class="mandi">*</span></label> <input
 					type="text" class="form-control email" placeholder="Email ID"
-					th:field="${dto.email}" minlength="5" maxlength="30" th:readonly="${isEdit}"
-					required="required"
+					th:field="${dto.email}" minlength="5" maxlength="30"
+					th:readonly="${isEdit}" required="required"
 					th:attr="data-errormessage-type-mismatch='Please enter the valid Email ID.',
 					data-errormessage-value-missing='Please Enter Email'"></input>
 			</div>
@@ -32,8 +32,8 @@
 		<div class="col-sm-6">
 			<div class="form-group">
 				<label><span>Last Name</span></label> <input type="text"
-					class="form-control alpha-numeric-with-space" 
-					maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+					class="form-control alpha-numeric-with-space" maxlength="30"
+					placeholder="Last Name" th:field="${dto.lastName}"
 					th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 			</div>
@@ -67,8 +67,8 @@
 				class="form-control chosen-select"
 				th:field="${dto.typeOfEnquiry.id}">
 				<option value=""></option>
-				<option th:each="value : ${ENQUIRY_VALUES}" th:value="${value.id}"
-					th:text="${value.description}"></option>
+				<option th:each="value : ${OUTSTATION_ENQUIRY_VALUES}"
+					th:value="${value.id}" th:text="${value.description}"></option>
 			</select>
 		</div>
 	</div>
@@ -128,8 +128,8 @@
 			</div>
 
 			<div class="form-group">
-				<label>Number of PAX</label><select
-					placeholder="Select Number of PAX"
+				<label>Number of PAX</label><span class="mandi"> *</span><select
+					placeholder="Select Number of PAX" required="required"
 					class="form-control chosen-select" th:field="${dto.numberOfPax.id}">
 					<option value=""></option>
 					<option th:each="value : ${PAX_NUMBERS}" th:value="${value.id}"
@@ -148,14 +148,14 @@
 		<div class="col-sm-6">
 			<div class="form-group row">
 				<div class="col-xs-8 form-group">
-					<label> To Date </label> <span class="mandi">*</span> <input
+					<label> To / Return Date </label> <span class="mandi">*</span> <input
 						type="date" class="form-control past-date"
 						data-dependent-validation='{"from": "fromDate", "prop": "min"}'
 						placeholder="DD/MM/YYYY" th:field="${dto.toDate}"
 						required="required"></input>
 				</div>
 				<div class="col-xs-4 form-group">
-					<label> To Time </label> <span class="mandi">*</span> <input
+					<label> To / Return Time </label> <span class="mandi">*</span> <input
 						type="time" class="form-control" th:field="${dto.toTime}"
 						th:required="required" formnovalidate> </input>
 				</div>

@@ -88,7 +88,8 @@ public class RentCarEnquiryServiceImpl extends AbstractCrudService<RentCarEnquir
 		entity.setMobileNumber(vo.getMobileNumber());
 		entity.setWhatsAppNumber(vo.getMobileNumber());
 		entity.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
-		entity.setWithDriver(configurationValueRepository.findOne(vo.getWithDriver().getId()));
+		if (vo.getWithDriver() != null && vo.getWithDriver().getId() != null)
+			entity.setWithDriver(configurationValueRepository.findOne(vo.getWithDriver().getId()));
 		entity.setTypeOfCar(configurationValueRepository.findOne(vo.getTypeOfCar().getId()));
 
 		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)

@@ -159,8 +159,8 @@ public class OutstationEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("VEHICLE_TYPE")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("OUTSTATION_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("OUTSTATION_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/editOutstationEnquiry";
 	}
 
@@ -219,8 +219,8 @@ public class OutstationEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("VEHICLE_TYPE")).getDetails());
 		model.addAttribute("REMINDER_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("REMINDER_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("OUTSTATION_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("OUTSTATION_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/formOutstationEnquiry";
 	}
 	

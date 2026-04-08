@@ -31,8 +31,8 @@
 	<div class="col-sm-6">
 		<div class="form-group">
 			<label><span>Last Name</span></label> <input type="text"
-				class="form-control alpha-numeric-with-space" 
-				maxlength="30" placeholder="Last Name" th:field="${dto.lastName}"
+				class="form-control alpha-numeric-with-space" maxlength="30"
+				placeholder="Last Name" th:field="${dto.lastName}"
 				th:attr="data-errormessage-type-mismatch='Please enter Last Name without special chars',
 					data-errormessage-value-missing='Please Enter Last Name'"></input>
 		</div>
@@ -97,8 +97,8 @@
 				required="required"></input>
 		</div>
 		<div class="form-group">
-			<label>Number of PAX</label><select
-				placeholder="Select Number of PAX"
+			<label>Number of PAX</label><span class="mandi">*</span> <select
+				placeholder="Select Number of PAX" required="required"
 				class="form-control chosen-select" th:field="${dto.numberOfPax.id}">
 				<option value=""></option>
 				<option th:each="value : ${PAX_NUMBERS}" th:value="${value.id}"

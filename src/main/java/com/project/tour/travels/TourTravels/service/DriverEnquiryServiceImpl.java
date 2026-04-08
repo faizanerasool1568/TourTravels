@@ -102,7 +102,8 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 			entity.setReminderDate(null);
 			entity.setComments(vo.getComments());
 		}
-		entity.setEnquiryType(configurationValueRepository.findOne(vo.getTypeOfEnquiry().getId()));
+		entity.setEnquiryType(configurationValueRepository.findByConfigurationTypeCodeAndCode("DRIVER_ENQUIRY_VALUES",
+				vo.getTypeOfEnquiry().getCode()));
 
 		if (vo.getNumberOfYears() != null && vo.getNumberOfYears().getId() != null)
 			entity.setNumberOfYear(configurationValueRepository.findOne(vo.getNumberOfYears().getId()));
@@ -110,6 +111,8 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 			entity.setTrLicense(configurationValueRepository.findOne(vo.getTrLicense().getId()));
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			entity.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
+		if (vo.getPoliceVerification() != null && vo.getPoliceVerification().getId() != null)
+			entity.setPoliceVerificationId(configurationValueRepository.findOne(vo.getPoliceVerification().getId()));
 		if (vo.getMumbaiExperience() != null && vo.getMumbaiExperience().getId() != null)
 			entity.setMumbaiExperience(configurationValueRepository.findOne(vo.getMumbaiExperience().getId()));
 
@@ -140,6 +143,12 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 			ConfigurationValue value = configurationValueRepository.findOne(loginProfile.getDailyCommuterId().getId());
 			DriverProfileVo.setDailyCommuter(new CodeAndDescriptionDTO(loginProfile.getDailyCommuterId().getId(),
 					value.getCode(), value.getDescription()));
+		}
+		if (loginProfile.getPoliceVerificationId() != null) {
+			ConfigurationValue value = configurationValueRepository
+					.findOne(loginProfile.getPoliceVerificationId().getId());
+			DriverProfileVo.setPoliceVerification(new CodeAndDescriptionDTO(
+					loginProfile.getPoliceVerificationId().getId(), value.getCode(), value.getDescription()));
 		}
 		if (loginProfile.getReferById() != null) {
 			ConfigurationValue value = configurationValueRepository.findOne(loginProfile.getReferById().getId());
@@ -191,8 +200,8 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 		list = reportMapper.getDriverEnquiryReportDownload(searchCriteria);
 		List<String> headers = Arrays.asList("Full Name", "Mobile Number", "WhatsApp Number", "Email ID",
 				"Type of Enquiry", "State", "City", "Industry Experience", "Number of Years", "TR License",
-				"Mumbai Experience", "Refer By", "Daily Commuter", "Reminder Flag", "Reminder Date", "Status",
-				"Last Approver Comments", "Created Date", "Created By");
+				"Mumbai Experience", "Refer By", "Daily Commuter/Police Verification", "Reminder Flag", "Reminder Date",
+				"Status", "Last Approver Comments", "Created Date", "Created By");
 		searchCriteria.setReportName(Tour_Services_Constants.DRIVER_ENQUIRY);
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Driver Enquiry Report", searchCriteria);

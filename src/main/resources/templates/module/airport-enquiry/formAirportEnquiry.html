@@ -149,14 +149,14 @@
 		<div class="col-sm-6">
 			<div class="form-group row">
 				<div class="col-xs-8 form-group">
-					<label> To Date </label> <span class="mandi">*</span> <input
+					<label> Return / Drop Off  Date </label> <span class="mandi">*</span> <input
 						type="date" class="form-control past-date"
 						data-dependent-validation='{"from": "fromDate", "prop": "min"}'
 						placeholder="DD/MM/YYYY" th:field="${dto.toDate}"
 						required="required"></input>
 				</div>
 				<div class="col-xs-4 form-group">
-					<label> To Time </label> <span class="mandi">*</span> <input
+					<label> Return / Drop Off Time </label> <span class="mandi">*</span> <input
 						type="time" class="form-control" th:field="${dto.toTime}"
 						th:required="required" formnovalidate> </input>
 				</div>

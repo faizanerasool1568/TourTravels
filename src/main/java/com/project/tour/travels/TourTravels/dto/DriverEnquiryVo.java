@@ -18,6 +18,7 @@ public class DriverEnquiryVo extends AbstractDTO {
 	private CodeAndDescriptionDTO state;
 	private CodeAndDescriptionDTO referredBy;
 	private CodeAndDescriptionDTO dailyCommuter;
+	private CodeAndDescriptionDTO policeVerification;
 	private CodeAndDescriptionDTO industyExperience;
 
 	private CodeAndDescriptionDTO trLicense;
@@ -26,6 +27,14 @@ public class DriverEnquiryVo extends AbstractDTO {
 
 	private String comments;
 	private String status;
+
+	public CodeAndDescriptionDTO getPoliceVerification() {
+		return policeVerification;
+	}
+
+	public void setPoliceVerification(CodeAndDescriptionDTO policeVerification) {
+		this.policeVerification = policeVerification;
+	}
 
 	public String getMobileNumber() {
 		return mobileNumber;

@@ -35,6 +35,7 @@ public class HolidayPackageEnquiryValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "holidayPackage.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "destination.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfPax.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 2) {

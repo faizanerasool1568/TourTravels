@@ -85,8 +85,8 @@ public class HajjUmrahPackageEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("SPECIAL_ASSIST_VALUES")).getDetails());
 		model.addAttribute("PASSPORT_STATUS_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("PASSPORT_STATUS_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("HAJJ_UMRAH_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("HAJJ_UMRAH_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/createHajjUmrahPackageEnquiry";
 	}
 
@@ -163,8 +163,8 @@ public class HajjUmrahPackageEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("SPECIAL_ASSIST_VALUES")).getDetails());
 		model.addAttribute("PASSPORT_STATUS_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("PASSPORT_STATUS_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("HAJJ_UMRAH_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("HAJJ_UMRAH_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/editHajjUmrahPackageEnquiry";
 	}
 

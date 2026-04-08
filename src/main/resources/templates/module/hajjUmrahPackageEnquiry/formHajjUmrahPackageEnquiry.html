@@ -64,7 +64,7 @@
 			placeholder="Select Type of Enquiry" required="required"
 			class="form-control chosen-select" th:field="${dto.typeOfEnquiry.id}">
 			<option value=""></option>
-			<option th:each="value : ${ENQUIRY_VALUES}" th:value="${value.id}"
+			<option th:each="value : ${HAJJ_UMRAH_ENQUIRY_VALUES}" th:value="${value.id}"
 				th:text="${value.description}"></option>
 		</select>
 	</div>

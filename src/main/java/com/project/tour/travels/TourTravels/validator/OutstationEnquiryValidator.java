@@ -35,6 +35,7 @@ public class OutstationEnquiryValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "exactTo", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfPax.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 2) {

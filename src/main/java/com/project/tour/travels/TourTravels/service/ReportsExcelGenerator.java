@@ -2212,7 +2212,8 @@ public class ReportsExcelGenerator {
 
 			cell = row.createCell(columnCount);
 			cell.setCellStyle(cellStyle);
-			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter() : "-");
+			cell.setCellValue(StringUtils.isNotBlank(vo.getDailyCommuter()) ? vo.getDailyCommuter()
+					: (StringUtils.isNotBlank(vo.getPoliceVerification()) ? vo.getPoliceVerification() : "-"));
 			columnCount++;
 
 			cell = row.createCell(columnCount);

@@ -33,6 +33,7 @@ public class WeddingCarEnquiryValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "typeOfCar.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "numberOfSeater.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "numberOfPax.id", ErrorConstants.REQUIRED_FIELD);
 
 		if (!err.hasErrors()) {
 			if (DriverProfileVo.getFirstName().length() < 2) {

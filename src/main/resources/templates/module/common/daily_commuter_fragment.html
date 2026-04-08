@@ -1,0 +1,28 @@
+<div
+	th:if="${dto.typeOfEnquiry!= null  and dto.typeOfEnquiry.code != null}"
+	id="daily_commuter_fragment">
+	<div th:if="${dto.typeOfEnquiry.code != 'JOB_ON_DEMAND'}">
+		<div class="form-group">
+			<label>Daily Commuter</label><select
+				placeholder="Select Daily Commuter"
+				class="form-control chosen-select"
+				th:field="${dto.dailyCommuter.id}">
+				<option value=""></option>
+				<option th:each="value : ${DAILY_COMMUTER}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+	</div>
+	<div th:if="${dto.typeOfEnquiry.code == 'JOB_ON_DEMAND'}">
+		<div class="form-group">
+			<label>Police Verification (PCC)</label><select
+				placeholder="Select Police Verification (PCC)"
+				class="form-control chosen-select"
+				th:field="${dto.policeVerification.id}">
+				<option value=""></option>
+				<option th:each="value : ${DAILY_COMMUTER}" th:value="${value.id}"
+					th:text="${value.description}"></option>
+			</select>
+		</div>
+	</div>
+</div>

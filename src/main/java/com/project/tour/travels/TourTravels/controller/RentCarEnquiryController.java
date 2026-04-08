@@ -83,8 +83,8 @@ public class RentCarEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("WITH_DRIVER_VALUES")).getDetails());
 		model.addAttribute("CAR_TYPE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("CAR_TYPE_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("RENT_CAR_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("RENT_CAR_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/createRentCarEnquiry";
 	}
 
@@ -158,8 +158,8 @@ public class RentCarEnquiryController {
 				masterRestController.getDetails(new MasterDetailVo("WITH_DRIVER_VALUES")).getDetails());
 		model.addAttribute("CAR_TYPE_VALUES",
 				masterRestController.getDetails(new MasterDetailVo("CAR_TYPE_VALUES")).getDetails());
-		model.addAttribute("ENQUIRY_VALUES",
-				masterRestController.getDetails(new MasterDetailVo("ENQUIRY_VALUES")).getDetails());
+		model.addAttribute("RENT_CAR_ENQUIRY_VALUES",
+				masterRestController.getDetails(new MasterDetailVo("RENT_CAR_ENQUIRY_VALUES")).getDetails());
 		return BASE_PAGE_URL + "/editRentCarEnquiry";
 	}
 
