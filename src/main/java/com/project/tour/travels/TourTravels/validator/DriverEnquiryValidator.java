@@ -28,7 +28,7 @@ public class DriverEnquiryValidator extends AbstractValidator {
 		ValidationUtils.rejectIfEmpty(err, "reminder", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "state.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "city", ErrorConstants.REQUIRED_FIELD);
-		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.id", ErrorConstants.REQUIRED_FIELD);
+		ValidationUtils.rejectIfEmpty(err, "typeOfEnquiry.code", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "industyExperience.id", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "trLicense", ErrorConstants.REQUIRED_FIELD);
 		ValidationUtils.rejectIfEmpty(err, "mumbaiExperience.id", ErrorConstants.REQUIRED_FIELD);
