@@ -147,9 +147,9 @@ public class SecurityConfiguration {
 		http.headers().frameOptions().disable().and()
 				.authorizeHttpRequests(request -> request.antMatchers("/prelogin/**").permitAll().antMatchers("/css/**")
 						.permitAll().antMatchers("/scripts/**").permitAll().antMatchers("/images/**").permitAll()
-						.antMatchers("/js/**").permitAll().antMatchers("/fonts/**").permitAll()
-						.antMatchers("/prelogin/validateLogin").permitAll().antMatchers("/favicon.ico/**").permitAll()
-						.anyRequest().authenticated())
+						.antMatchers("/webfonts/**").permitAll().antMatchers("/js/**").permitAll()
+						.antMatchers("/fonts/**").permitAll().antMatchers("/prelogin/validateLogin").permitAll()
+						.antMatchers("/favicon.ico/**").permitAll().anyRequest().authenticated())
 				.formLogin().loginPage("/prelogin/home").usernameParameter("userLogin").passwordParameter("password")
 				.loginProcessingUrl("/prelogin/validateLogin")
 				// .authenticationDetailsSource(new MyExtraAuthenticationDetailsSource())
@@ -160,8 +160,7 @@ public class SecurityConfiguration {
 				// .and().logout().logoutUrl("/logout").addLogoutHandler(myLogoutHandler)
 				// .logoutSuccessHandler(myLogoutSuccessHandler).invalidateHttpSession(true)
 
-				.and().csrf().disable()
-				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login/login")
+				.and().csrf().disable().logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login/login")
 						.invalidateHttpSession(true).deleteCookies("JSESSIONID"));
 		// .csrfTokenRepository(new CustomCsrfTokenRepository());
 		// .logout(LogoutConfigurer::permitAll);

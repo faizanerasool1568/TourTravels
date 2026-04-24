@@ -15,6 +15,8 @@ import org.springframework.stereotype.Component;
 public class WebAppProperties {
 	private static final Logger logger = LoggerFactory.getLogger(WebAppProperties.class);
 
+	private final Mail mail = new Mail();
+
 	private String apiURL;
 	private String loginURL;
 	private String defaultLocale = "en_US";
@@ -29,8 +31,6 @@ public class WebAppProperties {
 	private Integer maxfileUpload = 3;
 	private Integer uploadFilesize = 1024;
 	private Integer uploadVideosize = 1024;
-	
-	
 
 	public Integer getUploadVideosize() {
 		return uploadVideosize;
@@ -287,6 +287,46 @@ public class WebAppProperties {
 
 	}
 
+	public static class Mail {
+		private Boolean useSpringMail;
+		private String senderName;
+		private String replyTo;
+		private boolean skipEmailSending = false;
+
+		public String getSenderName() {
+			return senderName;
+		}
+
+		public void setSenderName(String senderName) {
+			this.senderName = senderName;
+		}
+
+		public Boolean getUseSpringMail() {
+			return useSpringMail;
+		}
+
+		public void setUseSpringMail(Boolean useSpringMail) {
+			this.useSpringMail = useSpringMail;
+		}
+
+		public String getReplyTo() {
+			return replyTo;
+		}
+
+		public void setReplyTo(String replyTo) {
+			this.replyTo = replyTo;
+		}
+
+		public boolean isSkipEmailSending() {
+			return skipEmailSending;
+		}
+
+		public void setSkipEmailSending(boolean skipEmailSending) {
+			this.skipEmailSending = skipEmailSending;
+		}
+
+	}
+
 	public String getApiURL(String url) {
 		return apiURL + url;
 	}
@@ -321,5 +361,9 @@ public class WebAppProperties {
 
 	public void setMaxEmailCount(String maxEmailCount) {
 		this.maxEmailCount = maxEmailCount;
+	}
+
+	public Mail getMail() {
+		return mail;
 	}
 }

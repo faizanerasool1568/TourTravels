@@ -14,7 +14,6 @@
 	"hideEasing" : "linear"
 }
 
-
 function errorEvent(message){
     window.parent.toastr.error(message);
 }

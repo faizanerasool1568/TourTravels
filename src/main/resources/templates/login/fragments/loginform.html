@@ -1,48 +1,120 @@
-<div class="hilit" id="divLogin">
-	<div class="alert alert-sm alert-info" role="alert">
-		<small>Please Provide the required details</small>
+<!-- <div class="hilit" id="divLogin"> -->
+<!-- 	<div class="alert alert-sm alert-info" role="alert"> -->
+<!-- 		<small>Please Provide the required details</small> -->
+<!-- 	</div> -->
+
+<!-- 	<form role="form" th:action="@{/prelogin/validateLogin}" method="post" -->
+<!-- 		id="frmLogin" autocomplete="off" class="ws-validate"> -->
+<!-- 		<fieldset> -->
+<!-- 			<div class="form-group has-feedback"> -->
+<!-- 				<input type="text" placeholder="Please enter the User ID" -->
+<!-- 					required="required" th:maxlength="14" aria-describedby="UserId" -->
+<!-- 					id="userLogin" name="userLogin" autofocus="autofocus" -->
+<!-- 					class="form-control"></input> <span aria-hidden="true" -->
+<!-- 					class="glyphicon glyphicon-user form-control-feedback"></span> -->
+<!-- 			</div> -->
+
+<!-- 			<div class="form-group has-feedback"> -->
+<!-- 				<input type="password" placeholder="Plase enter the Password" -->
+<!-- 					required="required" maxlength="20" aria-describedby="Password" -->
+<!-- 					id="password" name="password" class="form-control" -->
+<!-- 					th:value="${preLogin.password}" /> <span aria-hidden="true" -->
+<!-- 					class="glyphicon glyphicon-lock form-control-feedback"></span> -->
+<!-- 			</div> -->
+
+
+
+<!-- 			<p class="pull-right forgot"> -->
+<!-- 				<a th:href="@{/prelogin/changePassword}" -->
+<!-- 					class="btn btn-xs btn-default"> Forgot Password </a> -->
+<!-- 			</p> -->
+
+<!-- 			<div class="clearfix"></div> -->
+<!-- 			<input type="submit" value="Submit" class="btn btn-primary btn-block"> -->
+<!-- 		</fieldset> -->
+<!-- 	</form> -->
+<!-- </div> -->
+<!-- </div> -->
+<!-- <form role="form" th:action="@{/login}" method="post" id="frmLogin" -->
+<!-- 	autocomplete="off" class="ws-validate"> -->
+<!-- 	<input type="hidden" id="userId" name="userId" readonly -->
+<!-- 		onfocus="this.removeAttribute('readonly');" /> <input type="hidden" -->
+<!-- 		id="password" name="password" readonly -->
+<!-- 		onfocus="this.removeAttribute('readonly');" /> -->
+<!-- 	<!-- 		<input type="hidden" -->
+
+<!-- 	<!-- 		id="salt" name="salt" th:attr="value=${session.preLogin.salt}" />  -->
+
+<!-- 	<input type="hidden" id="fingerPrint" name="fingerPrint" /> <input -->
+<!-- 		type="hidden" id="j_captcha" name="j_captcha" /> -->
+<!-- </form> -->
+
+
+<div class="container">
+
+	<!-- Outer Row -->
+	<div class="row justify-content-center">
+
+		<div class="col-xl-10 col-lg-12 col-md-9">
+
+			<div class="card o-hidden border-0 shadow-lg my-5">
+				<div class="card-body p-0">
+					<!-- Nested Row within Card Body -->
+					<div class="row">
+						<div class="col-lg-6 d-none d-lg-block loginbg"></div>
+						<div class="col-lg-6">
+							<div class="p-5">
+								<div class="text-center">
+									<h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
+								</div>
+								<form role="form" th:action="@{/prelogin/validateLogin}"
+									method="post" id="frmLogin" autocomplete="off"
+									class="ws-validate">
+									<div class="form-group has-feedback">
+									<label>User ID </label><span class="mandi">*</span>
+										<input type="text" placeholder="Please enter the User ID"
+											required="required" th:maxlength="14"
+											aria-describedby="UserId" id="userLogin" name="userLogin"
+											autofocus="autofocus" class="form-control"></input> <span
+											aria-hidden="true"
+											class="glyphicon glyphicon-user form-control-feedback"></span>
+									</div>
+									<div class="form-group has-feedback">
+									<label>Password </label><span class="mandi">*</span>
+										<input type="password" placeholder="Plase enter the Password"
+											required="required" maxlength="20"
+											aria-describedby="Password" id="password" name="password"
+											class="form-control" th:value="${preLogin.password}" /> <span
+											aria-hidden="true"
+											class="glyphicon glyphicon-lock form-control-feedback"></span>
+									</div>
+									<input type="submit" value="Submit" class="btn btn-primary btn-user btn-block">
+<!-- 									<a href="index.html" class="btn btn-primary btn-user btn-block"> -->
+<!-- 										Login </a> -->
+									<hr>
+<!-- 									<a href="index.html" class="btn btn-google btn-user btn-block"> -->
+<!-- 										<i class="fab fa-google fa-fw"></i> Login with Google -->
+<!-- 									</a> <a href="index.html" -->
+<!-- 										class="btn btn-facebook btn-user btn-block"> <i -->
+<!-- 										class="fab fa-facebook-f fa-fw"></i> Login with Facebook -->
+<!-- 									</a> -->
+								</form>
+								<div class="text-center">
+									<a class="small" th:href="@{/prelogin/changePassword}">Forgot
+										Password?</a>
+								</div>
+		
+<!-- 								<div class="text-center"> -->
+<!-- 									<a class="small" href="register.html">Create an Account!</a> -->
+<!-- 								</div> -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
 	</div>
 
-	<form role="form" th:action="@{/prelogin/validateLogin}" method="post"
-		id="frmLogin" autocomplete="off" class="ws-validate">
-		<fieldset>
-			<div class="form-group has-feedback">
-				<input type="text" placeholder="Please enter the User ID"
-					required="required" th:maxlength="14" aria-describedby="UserId"
-					id="userLogin" name="userLogin" autofocus="autofocus"
-					class="form-control"></input> <span aria-hidden="true"
-					class="glyphicon glyphicon-user form-control-feedback"></span>
-			</div>
-
-			<div class="form-group has-feedback">
-				<input type="password" placeholder="Plase enter the Password"
-					required="required" maxlength="20" aria-describedby="Password"
-					id="password" name="password" class="form-control"
-					th:value="${preLogin.password}" /> <span aria-hidden="true"
-					class="glyphicon glyphicon-lock form-control-feedback"></span>
-			</div>
-
-
-
-			<p class="pull-right forgot">
-				<a th:href="@{/prelogin/changePassword}"
-					class="btn btn-xs btn-default"> Forgot Password </a>
-			</p>
-
-			<div class="clearfix"></div>
-			<input type="submit" value="Submit" class="btn btn-primary btn-block">
-		</fieldset>
-	</form>
 </div>
-</div>
-<form role="form" th:action="@{/login}" method="post" id="frmLogin"
-	autocomplete="off" class="ws-validate">
-	<input type="hidden" id="userId" name="userId" readonly
-		onfocus="this.removeAttribute('readonly');" /> <input type="hidden"
-		id="password" name="password" readonly
-		onfocus="this.removeAttribute('readonly');" />
-	<!-- 		<input type="hidden" -->
-	<!-- 		id="salt" name="salt" th:attr="value=${session.preLogin.salt}" />  -->
-	<input type="hidden" id="fingerPrint" name="fingerPrint" /> <input
-		type="hidden" id="j_captcha" name="j_captcha" />
-</form>

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.project.tour.travels.TourTravels.domain.ConfigurationType;
 import com.project.tour.travels.TourTravels.dto.LoginRequestDto;
+import com.project.tour.travels.TourTravels.dto.MailDTO;
 import com.project.tour.travels.TourTravels.repo.ConfigurationTypeRepository;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 import com.project.tour.travels.TourTravels.repo.UserLoginProfileRepository;
@@ -79,6 +80,14 @@ public class AdminLoginServiceImpl {
 //		userLoginProfile.setCreatedDate(LocalDateTime.now());
 //		userLoginProfile.setPassword(passwordEncoder.encode("faizan124"));
 //		loginProfileRepository.save(userLoginProfile);
+	}
+
+	public String sendEmail(MailDTO mailDTO) {
+		ConfigurationType configurationType = configurationTypeRepository.getConfigurationTypeByCode("ADMIN_PROFILE");
+		if (configurationType != null)
+			return configurationType.getDescription();
+		else
+			return null;
 	}
 
 }

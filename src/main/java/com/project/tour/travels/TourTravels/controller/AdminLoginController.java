@@ -1,5 +1,10 @@
 package com.project.tour.travels.TourTravels.controller;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -10,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.project.tour.travels.TourTravels.dto.LoginRequestDto;
+import com.project.tour.travels.TourTravels.dto.MailDTO;
 import com.project.tour.travels.TourTravels.dto.PasswordForm;
 import com.project.tour.travels.TourTravels.rest.controller.AdminLoginRestController;
 
@@ -60,13 +66,17 @@ public class AdminLoginController {
 	@RequestMapping(value = "/prelogin/generateEmail", method = { RequestMethod.GET, RequestMethod.POST })
 	public String generateEmail(Model model) {
 		model.addAttribute("passwordForm", new PasswordForm());
+		Map model1 = new HashMap();
+		model1.put("emailMsgEn", "Test");
+		MailDTO dto = new MailDTO("faizanerasool556@gamil.com", "Subject", model1, "");
+		String res = loginRestController.sendEmail(dto);
 		return "login/fragments/resetPasswordForm";
 	}
-	
+
 	@GetMapping("/login/login")
 	public String customerHome(Model model) {
 		model.addAttribute("logout", true);
-	    return "login/login";
+		return "login/login";
 	}
 
 }

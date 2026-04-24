@@ -2,16 +2,16 @@
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 	xmlns:th="http://www.thymeleaf.org"
 	layout:decorate="~{layout/loginlayout}">
-<body>
+<body class="bg-gradient-primary">
 	<div layout:fragment="content">
 		<!--pagewrapper Starts here-->
 		<!-- Column Starts here-->
-		<div class="col-lg-5 col-md-6 col-sm-7">
+<!-- 		<div class="col-lg-5 col-md-6 col-sm-7"> -->
 
 			<div th:replace="login/fragments/loginform"></div>
 			<div th:if="${logout}" class="alert alert-success">You have
 				been logged out successfully.</div>
-		</div>
+<!-- 		</div> -->
 	</div>
 
 	<th:block layout:fragment="script">

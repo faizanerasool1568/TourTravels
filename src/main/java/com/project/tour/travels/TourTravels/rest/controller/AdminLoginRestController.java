@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.project.tour.travels.TourTravels.dto.LoginRequestDto;
+import com.project.tour.travels.TourTravels.dto.MailDTO;
 import com.project.tour.travels.TourTravels.service.AdminLoginServiceImpl;
 
 @RestController
@@ -17,6 +18,11 @@ public class AdminLoginRestController {
 	@GetMapping("/login")
 	public String login(@RequestBody LoginRequestDto loginRequestDto) {
 		return serviceImpl.login(loginRequestDto);
+	}
+	
+	@GetMapping("/sendEmail")
+	public String sendEmail(@RequestBody MailDTO mailDTO) {
+		return serviceImpl.sendEmail(mailDTO);
 	}
 
 }
