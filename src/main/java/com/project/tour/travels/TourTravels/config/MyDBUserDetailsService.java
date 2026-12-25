@@ -78,8 +78,6 @@ public class MyDBUserDetailsService implements UserDetailsService {
 		final List<String> privileges = new ArrayList<String>();
 		ConfigurationValue test=configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE");
 		System.out.print(test);
-		ConfigurationValue test1=configurationValueRepository.findConfigurationValue("COMMON_STATUS", "ACTIVE");
-		System.out.print(test1);
 //		List<UserAccessRight> services = accessRightRepository.getUserAccessRightByUserLoginProfileId(id,
 //				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 //		for (UserAccessRight service : services) {
