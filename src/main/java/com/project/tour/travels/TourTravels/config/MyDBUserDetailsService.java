@@ -16,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.project.tour.travels.TourTravels.domain.ConfigurationValue;
 import com.project.tour.travels.TourTravels.domain.UserAccessRight;
 import com.project.tour.travels.TourTravels.dto.CommonDetailVo;
 import com.project.tour.travels.TourTravels.mapper.UserMapper;
@@ -75,11 +76,13 @@ public class MyDBUserDetailsService implements UserDetailsService {
 //	}
 	private final List<String> getPrivileges(Long id) {
 		final List<String> privileges = new ArrayList<String>();
-		List<UserAccessRight> services = accessRightRepository.getUserAccessRightByUserLoginProfileId(id,
-				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
-		for (UserAccessRight service : services) {
-			privileges.add(service.getUserService().getCode());
-		}
+		ConfigurationValue test=configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE");
+		System.out.print(test);
+//		List<UserAccessRight> services = accessRightRepository.getUserAccessRightByUserLoginProfileId(id,
+//				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
+//		for (UserAccessRight service : services) {
+//			privileges.add(service.getUserService().getCode());
+//		}
 		return privileges;
 	}
 
