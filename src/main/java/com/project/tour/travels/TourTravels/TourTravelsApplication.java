@@ -8,8 +8,6 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
 @MapperScan("com.project.tour.travels.TourTravels.mapper")
-@EntityScan(basePackages = "com.project.tour.travels.TourTravels.domain")
-@EnableJpaRepositories(basePackages = "com.project.tour.travels.TourTravels.repo")
 public class TourTravelsApplication {
 
 	public static void main(String[] args) {
