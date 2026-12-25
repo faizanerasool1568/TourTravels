@@ -12,7 +12,7 @@ public interface ConfigurationValueRepository extends AbstractRepository<Configu
 	@Query(" from ConfigurationValue where code =:code ")
 	ConfigurationValue getConfigurationValueByCode(@Param("code") String code);
 
-	public ConfigurationValue findByConfigurationTypeCodeAndCode(String configurationTypeCode, String code);
+	public ConfigurationValue findByConfigurationType_CodeAndCode(String configurationTypeCode, String code);
 		
 	
 }
