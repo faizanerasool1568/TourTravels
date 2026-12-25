@@ -9,7 +9,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "INF_BUSINESS_PARTNER_ENQUIRY")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "partnergen", sequenceName = "INF_BUSINESS_PARTNER_ENQUIRY_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "partnergen", sequenceName = "INF_BUSINESS_PARTNER_ENQUIRY_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class BusinessPartnerEnquiry extends EnquiryCommonEntity {
 

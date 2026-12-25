@@ -13,7 +13,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(name = "INF_OUTSTATION_TRIP")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "outstationtripgen", sequenceName = "INF_OUTSTATION_TRIP_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "outstationtripgen", sequenceName = "INF_OUTSTATION_TRIP_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class OutstationTrip extends AbstractEntity {
 

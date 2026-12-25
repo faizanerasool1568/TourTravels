@@ -13,7 +13,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(name = "INF_VEHICLE")
-//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "vehiclegen", sequenceName = "INF_VEHICLE_SEQ")
+////@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "vehiclegen", sequenceName = "INF_VEHICLE_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class Vehicle extends AbstractEntity {
 

@@ -9,7 +9,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "INF_DRIVER_ENQUIRY")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "drivergen", sequenceName = "INF_DRIVER_ENQUIRY_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "drivergen", sequenceName = "INF_DRIVER_ENQUIRY_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class DriverEnquiry extends EnquiryCommonEntity {
 

@@ -13,7 +13,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(name = "INF_BOOK_APPOINTMENT")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "bookappointmentgen", sequenceName = "INF_BOOK_APPOINTMENT_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "bookappointmentgen", sequenceName = "INF_BOOK_APPOINTMENT_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class BookAppointment extends AbstractEntity {
 

@@ -9,7 +9,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "FND_SERVICE")
-//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "servicegen", sequenceName = "FND_SERVICE_SEQ")
+////@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "servicegen", sequenceName = "FND_SERVICE_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class UserService extends AbstractEntity {
 

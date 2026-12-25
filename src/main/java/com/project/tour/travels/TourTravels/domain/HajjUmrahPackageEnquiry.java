@@ -11,7 +11,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "INF_HAJJ_UMRAH_PACKAGE_ENQUIRY")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "hajjgen", sequenceName = "INF_HAJJ_UMRAH_PACKAGE_ENQUIRY_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "hajjgen", sequenceName = "INF_HAJJ_UMRAH_PACKAGE_ENQUIRY_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class HajjUmrahPackageEnquiry extends EnquiryCommonEntity {
 

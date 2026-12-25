@@ -16,7 +16,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(name = "USER_LOGIN_PROFILE")
-//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "ulpgen", sequenceName = "USER_LOGIN_PROFILE_SEQ")
+////@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "ulpgen", sequenceName = "USER_LOGIN_PROFILE_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class UserLoginProfile extends AbstractEntity {
 

@@ -19,7 +19,7 @@ import javax.persistence.Version;
 
 @Entity
 @Table(name = "INF_BUY_SELL_CAR")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "buysellgen", sequenceName = "INF_BUY_SELL_CAR_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "buysellgen", sequenceName = "INF_BUY_SELL_CAR_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class BuySellCar extends AbstractEntity {
 
