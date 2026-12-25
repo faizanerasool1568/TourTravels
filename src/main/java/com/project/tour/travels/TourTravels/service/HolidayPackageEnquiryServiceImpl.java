@@ -117,7 +117,7 @@ public class HolidayPackageEnquiryServiceImpl
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			entity.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
 
-		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
+		entity.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;
@@ -127,7 +127,7 @@ public class HolidayPackageEnquiryServiceImpl
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		HolidayPackageEnquiry loginProfile = repo.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
+				configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		repo.saveAndFlush(loginProfile);

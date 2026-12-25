@@ -110,7 +110,7 @@ public class BusinessPartnerServiceImpl
 		userProfileInfo.setMobileNumber(vo.getMobileNumber());
 		userProfileInfo.setWhatsAppNumber(vo.getMobileNumber());
 		userProfileInfo.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
-		userProfileInfo.setExperinceId(configurationValueRepository.findByConfigurationTypeCodeAndCode("EXPERIENCE",
+		userProfileInfo.setExperinceId(configurationValueRepository.findByConfigurationType_CodeAndCode("EXPERIENCE",
 				vo.getExperience().getCode()));
 		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
 			loginProfile.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
@@ -167,7 +167,7 @@ public class BusinessPartnerServiceImpl
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
-				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
+				.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("BUSINESS_PARTNER");
 		loginProfile = loginProfileRepository.saveAndFlush(loginProfile);
 		vo.setId(loginProfile.getId());
@@ -178,7 +178,7 @@ public class BusinessPartnerServiceImpl
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		UserLoginProfile loginProfile = loginProfileRepository.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		loginProfileRepository.saveAndFlush(loginProfile);

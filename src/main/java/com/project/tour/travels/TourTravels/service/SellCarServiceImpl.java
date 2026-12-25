@@ -217,7 +217,7 @@ public class SellCarServiceImpl extends AbstractCrudService<SellCarVo, UserLogin
 				}
 			}
 		}
-		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
+		vehicle.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
 		vehicle = repository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;
@@ -227,7 +227,7 @@ public class SellCarServiceImpl extends AbstractCrudService<SellCarVo, UserLogin
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		BuySellCar buySellCar = repository.findOne(dto.getId());
 		buySellCar.setStatus(
-				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
 		buySellCar.setModifiedDate(LocalDateTime.now());
 		buySellCar.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		repository.save(buySellCar);

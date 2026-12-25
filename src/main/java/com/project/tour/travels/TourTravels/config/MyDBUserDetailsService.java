@@ -133,12 +133,12 @@ public void testDatabase() {
 }
 	private final List<String> getPrivileges(Long id) {
 		final List<String> privileges = new ArrayList<String>();
-		ConfigurationValue test=configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE");
+		ConfigurationValue test=configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE");
 		logger.info("Data {}", test);
 		checkDatabase();
 		testDatabase();
 //		List<UserAccessRight> services = accessRightRepository.getUserAccessRightByUserLoginProfileId(id,
-//				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
+//				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 //		for (UserAccessRight service : services) {
 //			privileges.add(service.getUserService().getCode());
 //		}
