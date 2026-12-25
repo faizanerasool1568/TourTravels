@@ -11,7 +11,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "CUSTOMER_PROFILE_INFO")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "profilegen", sequenceName = "CUSTOMER_PROFILE_INFO_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "profilegen", sequenceName = "CUSTOMER_PROFILE_INFO_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class UserProfileInfo extends AbstractEntity {
 

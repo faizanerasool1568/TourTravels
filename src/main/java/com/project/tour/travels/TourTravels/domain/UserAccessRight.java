@@ -12,7 +12,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "FND_USER_ACCESS_RIGHT")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "useraccessgen", sequenceName = "FND_USER_ACCESS_RIGHT_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "useraccessgen", sequenceName = "FND_USER_ACCESS_RIGHT_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class UserAccessRight extends AbstractEntity {
 

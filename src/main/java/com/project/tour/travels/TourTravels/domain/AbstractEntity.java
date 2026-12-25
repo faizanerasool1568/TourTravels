@@ -13,7 +13,7 @@ import org.springframework.data.domain.Persistable;
 public abstract class AbstractEntity implements Persistable<Long> {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "idgen")
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "ID")
 	private Long id;
 

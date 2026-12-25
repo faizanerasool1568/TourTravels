@@ -11,7 +11,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "USER_LOGIN_ACTIVITY")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "logingen", sequenceName = "USER_LOGIN_ACTIVITY_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "logingen", sequenceName = "USER_LOGIN_ACTIVITY_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE)
 public class UserLoginActivity extends AbstractEntity {
 

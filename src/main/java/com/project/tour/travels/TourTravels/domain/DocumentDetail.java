@@ -12,7 +12,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "FND_DOCUMENT_DETAIL")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "docdtlgen", sequenceName = "FND_DOCUMENT_DETAIL_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "docdtlgen", sequenceName = "FND_DOCUMENT_DETAIL_SEQ")
 public class DocumentDetail extends AbstractEntity {
 
 	@Column(name = "DOCUMENT_EXT", nullable = false)

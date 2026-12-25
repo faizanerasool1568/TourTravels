@@ -13,7 +13,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "INF_CONFIGURATION_TYPE")
-@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "configtypegen", sequenceName = "INF_CONFIGURATION_TYPE_SEQ")
+//@SequenceGenerator(initialValue = 1, allocationSize = 1, name = "configtypegen", sequenceName = "INF_CONFIGURATION_TYPE_SEQ")
 //@Cache(region = "baseDomainCache", usage = CacheConcurrencyStrategy.READ_ONLY)
 public class ConfigurationType extends AbstractEntity {
 
