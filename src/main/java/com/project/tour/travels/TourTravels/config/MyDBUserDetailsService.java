@@ -2,12 +2,20 @@ package com.project.tour.travels.TourTravels.config;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import javax.annotation.PostConstruct;
+import javax.sql.DataSource;
+
+import org.apache.ibatis.session.SqlSessionFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,7 +25,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.project.tour.travels.TourTravels.domain.ConfigurationValue;
-import com.project.tour.travels.TourTravels.domain.UserAccessRight;
 import com.project.tour.travels.TourTravels.dto.CommonDetailVo;
 import com.project.tour.travels.TourTravels.mapper.UserMapper;
 import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
@@ -29,7 +36,8 @@ public class MyDBUserDetailsService implements UserDetailsService {
 	private static final Logger logger = LoggerFactory.getLogger(MyDBUserDetailsService.class);
 
 	private @Autowired UserMapper userMapper;
-
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
 	@Autowired
 	private UserAccessRightRepository accessRightRepository;
 	@Autowired
@@ -74,10 +82,61 @@ public class MyDBUserDetailsService implements UserDetailsService {
 //		}
 //		return privileges;
 //	}
+	public void checkDatabase() {
+
+	    Map<String, Object> result = jdbcTemplate.queryForMap(
+	        "SELECT DATABASE() AS db, @@hostname AS host"
+	    );
+
+		logger.info("Data {}", result);
+
+	}
+	@Autowired
+	private DataSource dataSource;
+
+	@PostConstruct
+	public void checkDataSource() {
+	 
+		logger.info("DATASOURCE CLASS: {}" + dataSource.getClass().getName());
+	}
+	
+	  @Bean
+	    public ApplicationRunner checkDatabase(
+	            DataSource dataSource,
+	            SqlSessionFactory sqlSessionFactory) {
+
+	        return args -> {
+
+	            JdbcTemplate jdbcTemplate = new JdbcTemplate(dataSource);
+
+	            logger.info("DATASOURCE CLASS: {}" + 
+	                jdbcTemplate.queryForMap(
+	                    "SELECT DATABASE() AS db, @@hostname AS host"));
+
+	            logger.info("DATASOURCE CLASS: {}"  +
+	                (dataSource == sqlSessionFactory
+	                    .getConfiguration()
+	                    .getEnvironment()
+	                    .getDataSource()));
+	        };
+	    }
+	  
+
+public void testDatabase() {
+
+    System.out.println("COMMON_STATUS COUNT: " +
+        jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM INF_CONFIGURATION_TYPE " +
+            "WHERE CODE = 'COMMON_STATUS'",
+            Integer.class));
+
+}
 	private final List<String> getPrivileges(Long id) {
 		final List<String> privileges = new ArrayList<String>();
 		ConfigurationValue test=configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE");
-		System.out.print(test);
+		logger.info("Data {}", test);
+		checkDatabase();
+		testDatabase();
 //		List<UserAccessRight> services = accessRightRepository.getUserAccessRightByUserLoginProfileId(id,
 //				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 //		for (UserAccessRight service : services) {
