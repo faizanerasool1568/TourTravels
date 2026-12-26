@@ -191,6 +191,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 		List<String> headers = Arrays.asList("User ID", "Full Name", "Mobile Number", "Email ID", "Status",
 				"Created Date", "Created By");
 		searchCriteria.setReportName(Tour_Services_Constants.CREATE_ADMIN_USER);
+		LOGGER.info("GOT test : ");
 		try {
 			fileName = reportsExcelGenerator.generateReport(list, headers, "Admin User Report", searchCriteria);
 		} catch (Exception e) {

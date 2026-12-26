@@ -54,10 +54,7 @@ import com.project.tour.travels.TourTravels.report.dto.UsedCarReportVo;
 import com.project.tour.travels.TourTravels.report.dto.VehicleReportVo;
 import com.project.tour.travels.TourTravels.report.dto.WeddingCarReportVo;
 
-import lombok.RequiredArgsConstructor;
-
 @Service
-@RequiredArgsConstructor
 public class ReportsExcelGenerator {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ReportsExcelGenerator.class);
