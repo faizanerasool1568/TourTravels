@@ -70,14 +70,30 @@ public class ReportsExcelGenerator {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public String generateReport(List list, List<String> headers, String reportName, SearchCriteria dto)
 			throws IOException {
-		LOGGER.debug("ReportsExcelGenerator : generateReport : reportName  : {} ", reportName);
-		LOGGER.debug("ReportsExcelGenerator : generateReport : headers : {} ", headers);
+		LOGGER.info("ReportsExcelGenerator : generateReport : reportName  : {} ", reportName);
+		LOGGER.info("ReportsExcelGenerator : generateReport : headers : {} ", headers);
 		Instant startTime = Instant.now();
 		Instant endTime = null;
 		WINDOW_SIZE = props.getExcelRecordSize();
 		Resource resource = new ClassPathResource("Report.xlsx");
 
 		try (InputStream is = resource.getInputStream()) {
+			
+			LOGGER.info("Headless:  {} " +
+				    java.awt.GraphicsEnvironment.isHeadless());
+
+		
+			LOGGER.info("Headless: {}" +
+				    java.awt.GraphicsEnvironment.isHeadless());
+
+			LOGGER.info("Font test started");
+
+			LOGGER.info("test {}"+
+				    java.awt.GraphicsEnvironment
+				        .getLocalGraphicsEnvironment()
+				        .getAvailableFontFamilyNames().length
+				);
+
 			XSSFWorkbook wb = new XSSFWorkbook(is);
 			SXSSFWorkbook workbook = new SXSSFWorkbook(wb, props.getExcelRecordSize());
 			workbook.setSheetName(0, reportName);
