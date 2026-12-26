@@ -17,15 +17,15 @@
 		WHERE
 		USER_ID = #{userId}
 		and STATUS_ID= (SELECT ID FROM
-		INF_CONFIGURATION_VALUE WHERE CODE='ACTIVE' and CONFIGURATION_TYPE_ID=(select id from INF_CONFIGURATION_TYPE WHERE CODE='COMMON_STATUS'))
+		INF_CONFIGURATION_VALUE WHERE CODE='ACTIVE' and CONFIGURATION_TYPE_ID=(select ID from INF_CONFIGURATION_TYPE WHERE CODE='COMMON_STATUS'))
 	</select>
 
 	<select id="getConfigurationValuesByTypeCode"
 		resultType="com.project.tour.travels.TourTravels.dto.DropDownDetailVo">
 		SELECT
 		ID as id,
-		code as code,
-		description as
+		CODE as code,
+		DESCRIPTION as
 		description
 		FROM
 		INF_CONFIGURATION_VALUE
@@ -39,22 +39,22 @@
 		resultType="com.project.tour.travels.TourTravels.dto.DropDownDetailVo">
 		SELECT
 		ID as id,
-		code as code,
-		description as
+		CODE as code,
+		DESCRIPTION as
 		description
 		FROM
 		FND_SERVICE
 		WHERE
 		APPLICABLE_FOR = #{code}
 		and STATUS_ID= (SELECT ID FROM
-		INF_CONFIGURATION_VALUE WHERE CODE='ACTIVE' and CONFIGURATION_TYPE_ID=(select id from INF_CONFIGURATION_TYPE WHERE CODE='COMMON_STATUS'))
+		INF_CONFIGURATION_VALUE WHERE CODE='ACTIVE' and CONFIGURATION_TYPE_ID=(select ID from INF_CONFIGURATION_TYPE WHERE CODE='COMMON_STATUS'))
 	</select>
 	<select id="getConfigurationTypeByTypeCode"
 		resultType="com.project.tour.travels.TourTravels.dto.DropDownDetailVo">
 		SELECT
 		ID as id,
-		code as code,
-		description as
+		CODE as code,
+		DESCRIPTION as
 		description
 		FROM
 		INF_CONFIGURATION_TYPE
@@ -64,8 +64,8 @@
 		resultType="com.project.tour.travels.TourTravels.dto.DropDownDetailVo">
 		SELECT
 		icv.ID as id,
-		icv.code as code,
-		icv.description as
+		icv.CODE as code,
+		icv.DESCRIPTION as
 		description
 		FROM
 		INF_CONFIGURATION_VALUE icv

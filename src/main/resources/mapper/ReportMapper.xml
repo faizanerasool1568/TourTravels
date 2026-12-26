@@ -11,15 +11,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		USER_ID as userId,
 		FULL_NAME as fullName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where
 		USER_TYPE='ADMIN'
 		<if test="_databaseId == 'oracle'">
@@ -31,7 +31,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -45,15 +45,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		USER_ID as email,
 		FULL_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where
 		USER_TYPE='CUSTOMER'
 		<if test="_databaseId == 'oracle'">
@@ -65,7 +65,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -79,15 +79,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		USER_ID as email,
 		FULL_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where
 		USER_TYPE='DRIVER'
 		<if test="_databaseId == 'oracle'">
@@ -99,7 +99,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -113,15 +113,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		USER_ID as email,
 		FULL_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where
 		USER_TYPE='TOUR_PARTNER'
 		<if test="_databaseId == 'oracle'">
@@ -133,7 +133,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -147,15 +147,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		USER_ID as email,
 		FULL_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where
 		USER_TYPE='BUSINESS_PARTNER'
 		<if test="_databaseId == 'oracle'">
@@ -167,7 +167,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -181,16 +181,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		VEHICLE_NUMBER as vehicleNumber,
-		vehicleType.description as vehicleTypeValue,
-		icv.description as
+		vehicleType.DESCRIPTION as vehicleTypeValue,
+		icv.DESCRIPTION as
 		status
 		from INF_VEHICLE ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE vehicleType
 		on
@@ -205,7 +205,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
@@ -219,15 +219,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_OUTSTATION_TRIP ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -238,7 +238,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -252,15 +252,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_AIRPORT_TRIP ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -271,7 +271,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -285,15 +285,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_AIRPORT_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -304,7 +304,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -318,15 +318,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_HOLIDAY_PACKAGE_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -337,7 +337,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -350,16 +350,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_HAJJ_UMRAH_PACKAGE_ENQUIRY ulp
 		left
 		join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -370,7 +370,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -384,15 +384,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_OUTSTATION_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -403,7 +403,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -417,15 +417,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_RENT_CAR_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -436,7 +436,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -450,15 +450,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_BUSINESS_PARTNER_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -469,7 +469,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -483,15 +483,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_DRIVER_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -502,7 +502,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -516,15 +516,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		EMAIL_ADDRESS as email,
 		FIRST_NAME as firstName,
-		icv.description as
+		icv.DESCRIPTION as
 		status
 		from INF_WEDDING_CAR_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
-		on icv.id=ulp.status_id
+		on icv.ID=ulp.STATUS_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -535,7 +535,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -549,16 +549,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		VEHICLE_NUMBER as vehicleNumber,
-		vehicleType.description as vehicleTypeValue,
-		icv.description as
+		vehicleType.DESCRIPTION as vehicleTypeValue,
+		icv.DESCRIPTION as
 		status
 		from INF_BUY_SELL_CAR ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE vehicleType
 		on
@@ -574,7 +574,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
@@ -588,16 +588,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		VEHICLE_NUMBER as vehicleNumber,
-		vehicleType.description as vehicleTypeValue,
-		icv.description as
+		vehicleType.DESCRIPTION as vehicleTypeValue,
+		icv.DESCRIPTION as
 		status
 		from INF_BUY_SELL_CAR ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE vehicleType
 		on
@@ -613,7 +613,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
@@ -627,16 +627,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		VEHICLE_NUMBER as vehicleNumber,
-		vehicleType.description as vehicleTypeValue,
-		icv.description as
+		vehicleType.DESCRIPTION as vehicleTypeValue,
+		icv.DESCRIPTION as
 		status
 		from INF_BOOK_APPOINTMENT ulp
 		left join
 		INF_CONFIGURATION_VALUE icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE vehicleType
 		on
@@ -652,7 +652,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.VEHICLE_NUMBER) LIKE upper(#{filterPattern})
@@ -666,21 +666,21 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.USER_ID as userId,
 		ulp.FULL_NAME as fullName,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy
-		from user_login_profile ulp
+		ulp1.USER_ID as createdBy
+		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		where
 		ulp.USER_TYPE='ADMIN'
 		<if test="_databaseId == 'oracle'">
@@ -692,7 +692,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -706,37 +706,37 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.USER_ID as userId,
 		ulp.FULL_NAME as firstName,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		CPI.WHATSAPP_NUMBER as whatsAppNumber,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as approverComments,
-		dc.description as dailyCommuter,
-		refer.description as referredBy,
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as referredBy,
 		CPI.REMINDER_REQUIRED as reminderRequired,
 		CPI.REMINDER_DATE as
 		reminderDate
 		from
-		user_login_profile ulp
+		USER_LOGIN_PROFILE ulp
 		left join CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID
 		=ULP.CUSTOMER_PROFILE_ID
 		left join INF_CONFIGURATION_VALUE
 		icv on
-		icv.id=ulp.status_id
-		join user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		icv.ID=ulp.STATUS_ID
+		join USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		where
 		ulp.USER_TYPE='CUSTOMER'
 		<if test="_databaseId == 'oracle'">
@@ -748,7 +748,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -762,42 +762,42 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.USER_ID as userId,
 		ulp.FULL_NAME as firstName,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		CPI.WHATSAPP_NUMBER as whatsAppNumber,
 		CPI.DATE_OF_JOINING as joiningDate,
-		exp.description as experience,
+		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		CPI.REMINDER_REQUIRED as reminderRequired,
 		CPI.REMINDER_DATE as reminderDate
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE exp on exp.id=CPI.EXPERIENCE_ID
+		INF_CONFIGURATION_VALUE exp on exp.ID=CPI.EXPERIENCE_ID
 		where
 		ulp.USER_TYPE='DRIVER'
 		<if test="_databaseId == 'oracle'">
@@ -809,7 +809,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -823,42 +823,42 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.USER_ID as userId,
 		ulp.FULL_NAME as firstName,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		CPI.WHATSAPP_NUMBER as whatsAppNumber,
 		CPI.DATE_OF_JOINING as joiningDate,
-		exp.description as experience,
+		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		CPI.REMINDER_REQUIRED as reminderRequired,
 		CPI.REMINDER_DATE as reminderDate
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE exp on exp.id=CPI.EXPERIENCE_ID
+		INF_CONFIGURATION_VALUE exp on exp.ID=CPI.EXPERIENCE_ID
 		where
 		ulp.USER_TYPE='TOUR_PARTNER'
 		<if test="_databaseId == 'oracle'">
@@ -870,7 +870,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -884,42 +884,42 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.USER_ID as userId,
 		ulp.FULL_NAME as firstName,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		CPI.WHATSAPP_NUMBER as whatsAppNumber,
 		CPI.DATE_OF_JOINING as joiningDate,
-		exp.description as experience,
+		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		CPI.REMINDER_REQUIRED as reminderRequired,
 		CPI.REMINDER_DATE as reminderDate
-		from user_login_profile ulp
+		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE exp on exp.id=CPI.EXPERIENCE_ID
+		INF_CONFIGURATION_VALUE exp on exp.ID=CPI.EXPERIENCE_ID
 		where
 		ulp.USER_TYPE='BUSINESS_PARTNER'
 		<if test="_databaseId == 'oracle'">
@@ -931,7 +931,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.USER_ID) LIKE upper(#{filterPattern})
@@ -948,11 +948,11 @@
 		vehicle.id as id,
 		vehicle.MOBILE_NUMBER as mobileNumber,
 		vehicle.VEHICLE_NUMBER as vehicleNumber,
-		vehicle.month_id as
+		vehicle.MONTH_ID as
 		monthValue,
 		vehicle.REGISTRATION_DATE as registrationDate,
 		TRUNC(vehicle.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		vehicle.CHESIS_NUMBER as
 		chesisNumber,
 		vehicle.YEAR_ID as yearValue,
@@ -972,42 +972,42 @@
 		vehicle.PERMIT_END_DATE
 		as permitEndDate,
 		vehicle.COMMENTS as approverComments,
-		icv.description
+		icv.DESCRIPTION
 		as status,
-		vp.description as vehicleType,
-		vrt.description as vehicleRegistrationType,
-		model.description as modelNumber,
-		numberofOwners.description as
+		vp.DESCRIPTION as vehicleType,
+		vrt.DESCRIPTION as vehicleRegistrationType,
+		model.DESCRIPTION as modelNumber,
+		numberofOwners.DESCRIPTION as
 		numberOfOwner,
-		insuranceProvider.description as insuranceProvider,
-		brandType.description as brandType,
-		ownership.description as ownership,
+		insuranceProvider.DESCRIPTION as insuranceProvider,
+		brandType.DESCRIPTION as brandType,
+		ownership.DESCRIPTION as ownership,
 		vehicle.REMINDER_REQUIRED as reminderRequired,
 		vehicle.REMINDER_DATE as
 		reminderDate
 		from INF_VEHICLE vehicle
 		left join INF_CONFIGURATION_VALUE
 		icv on
-		icv.id=vehicle.status_id
-		left join user_login_profile ulp1 on
+		icv.ID=vehicle.STATUS_ID
+		left join USER_LOGIN_PROFILE ulp1 on
 		ulp1.ID
-		=vehicle.created_by
+		=vehicle.CREATED_BY
 		left join INF_CONFIGURATION_VALUE vp on
-		vp.id=vehicle.VEHICLE_TYPE_ID
+		vp.ID=vehicle.VEHICLE_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
-		numberofOwners on numberofOwners.id=vehicle.OWNERS_NUMBER_ID
+		numberofOwners on numberofOwners.ID=vehicle.OWNERS_NUMBER_ID
 		left join
 		INF_CONFIGURATION_VALUE insuranceProvider on
-		insuranceProvider.id=vehicle.INSURANCE_PROVIDER_ID
+		insuranceProvider.ID=vehicle.INSURANCE_PROVIDER_ID
 		left join
 		INF_CONFIGURATION_VALUE brandType on
-		brandType.id=vehicle.BRAND_TYPE_ID
+		brandType.ID=vehicle.BRAND_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
-		ownership on ownership.id=vehicle.OWNERSHIP_ID
+		ownership on ownership.ID=vehicle.OWNERSHIP_ID
         left join INF_CONFIGURATION_VALUE vrt on
-		vrt.id=vehicle.VEHICLE_REGISTRATION_TYPE_ID
+		vrt.ID=vehicle.VEHICLE_REGISTRATION_TYPE_ID
 		left join INF_CONFIGURATION_VALUE model on
-		model.id=vehicle.MODEL_NUMBER_ID
+		model.ID=vehicle.MODEL_NUMBER_ID
 		where 1=1
 		<if test="_databaseId == 'oracle'">
 			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
@@ -1018,7 +1018,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and vehicle.status_id=#{status}
+			and vehicle.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(vehicle.VEHICLE_NUMBER) LIKE
@@ -1033,15 +1033,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
-		CPI.description as type,
+		ulp.ID as id,
+		CPI.DESCRIPTION as type,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as lastName,
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1052,11 +1052,11 @@
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.AMOUNT as amount,
 		ulp.BALANCE_AMOUNT as balanceAmount,
@@ -1069,14 +1069,14 @@
 		INF_CONFIGURATION_VALUE
 		CPI on CPI.ID =ULP.TYPE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1088,7 +1088,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1101,15 +1101,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
-		CPI.description as type,
+		ulp.ID as id,
+		CPI.DESCRIPTION as type,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as lastName,
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1120,11 +1120,11 @@
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
@@ -1137,17 +1137,17 @@
 		=ULP.TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1159,7 +1159,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1172,8 +1172,8 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
-		CPI.description as type,
+		ulp.ID as id,
+		CPI.DESCRIPTION as type,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1181,7 +1181,7 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1193,17 +1193,17 @@
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		enquiry.description
+		enquiry.DESCRIPTION
 		as
 		enquiryType
 		from
@@ -1219,17 +1219,17 @@
 		left
 		join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1241,7 +1241,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1254,7 +1254,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1262,7 +1262,7 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1272,41 +1272,41 @@
 		ulp.FROM_LOCATION as fromLocation,
 		ulp.TO_LOCATION as toLocation,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		dest.description as destination,
-		hp.description as
+		dest.DESCRIPTION as destination,
+		hp.DESCRIPTION as
 		holidayPackage,
-		enquiry.description as enquiryType
+		enquiry.DESCRIPTION as enquiryType
 		from
 		INF_HOLIDAY_PACKAGE_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE hp on
-		hp.id=ulp.HOLIDAY_PACKAGE_ID
+		hp.ID=ulp.HOLIDAY_PACKAGE_ID
 		left join
 		INF_CONFIGURATION_VALUE dest on
-		dest.id=ulp.DESTINATION_ID
+		dest.ID=ulp.DESTINATION_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on
@@ -1323,7 +1323,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1336,7 +1336,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1344,7 +1344,7 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1353,50 +1353,50 @@
 		ulp.FROM_TIME as toTime,
 		ulp.CITY as city,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as reminderDate,
-		hp.description as
+		hp.DESCRIPTION as
 		state,
-		dest.description as packageType,
-		sp.description as
+		dest.DESCRIPTION as packageType,
+		sp.DESCRIPTION as
 		specialAssistance,
-		ps.description as passportStatus,
-		enquiry.description as enquiryType
+		ps.DESCRIPTION as passportStatus,
+		enquiry.DESCRIPTION as enquiryType
 		from
 		INF_HAJJ_UMRAH_PACKAGE_ENQUIRY
 		ulp
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE hp on
-		hp.id=ulp.STATE_ID
+		hp.ID=ulp.STATE_ID
 		left join
 		INF_CONFIGURATION_VALUE dest on
-		dest.id=ulp.PACKAGE_TYPE_ID
+		dest.ID=ulp.PACKAGE_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE sp on
-		sp.id=ulp.SPECIAL_ASSISTANCE_ID
+		sp.ID=ulp.SPECIAL_ASSISTANCE_ID
 		left join
 		INF_CONFIGURATION_VALUE ps on
-		ps.id=ulp.PASSPORT_STATUS_ID
+		ps.ID=ulp.PASSPORT_STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
@@ -1412,7 +1412,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1425,15 +1425,15 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
-		CPI.description as type,
+		ulp.ID as id,
+		CPI.DESCRIPTION as type,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as lastName,
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1444,30 +1444,30 @@
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as reminderDate,
-		enquiry.description as enquiryType
+		enquiry.DESCRIPTION as enquiryType
 		from INF_OUTSTATION_ENQUIRY ulp
 		left
 		join
 		INF_CONFIGURATION_VALUE
 		CPI on CPI.ID =ULP.TYPE_ID
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
@@ -1483,7 +1483,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1497,7 +1497,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1505,7 +1505,7 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.FROM_DATE as fromDate,
 		ulp.TO_DATE as
 		toDate,
@@ -1515,33 +1515,33 @@
 		ulp.FROM_LOCATION as fromLocation,
 		ulp.TO_LOCATION as toLocation,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as dailyCommuter,
-		refer.description as
+		dc.DESCRIPTION as dailyCommuter,
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		enquiry.description as enquiryType,
-		withDriver.description as withDriver,
-		carType.description as typeOfCar
+		enquiry.DESCRIPTION as enquiryType,
+		withDriver.DESCRIPTION as withDriver,
+		carType.DESCRIPTION as typeOfCar
 		from INF_RENT_CAR_ENQUIRY ulp
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on
@@ -1568,7 +1568,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1582,7 +1582,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1590,40 +1590,40 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.CITY as city,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id
+		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as
+		dc.DESCRIPTION as
 		dailyCommuter,
-		refer.description as
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as reminderDate,
-		enquiry.description as enquiryType,
-		state.description as state,
-		industryExperience.description as industryExperience,
-		numberOfYear.description as numberOfYear
+		enquiry.DESCRIPTION as enquiryType,
+		state.DESCRIPTION as state,
+		industryExperience.DESCRIPTION as industryExperience,
+		numberOfYear.DESCRIPTION as numberOfYear
 		from
 		INF_BUSINESS_PARTNER_ENQUIRY
 		ulp
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on
@@ -1654,7 +1654,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1667,7 +1667,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1675,48 +1675,48 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.CITY as city,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id
+		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as
+		dc.DESCRIPTION as
 		dailyCommuter,
-		pcc.description as
+		pcc.DESCRIPTION as
 		policeVerification,
-		refer.description as
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as reminderDate,
-		enquiry.description as enquiryType,
-		state.description as state,
-		industryExperience.description as industryExperience,
-		numberOfYear.description as numberOfYears,
-		trLicense.description as
+		enquiry.DESCRIPTION as enquiryType,
+		state.DESCRIPTION as state,
+		industryExperience.DESCRIPTION as industryExperience,
+		numberOfYear.DESCRIPTION as numberOfYears,
+		trLicense.DESCRIPTION as
 		trLicense,
-		mumbaiExp.description as mumbaiExperience
+		mumbaiExp.DESCRIPTION as mumbaiExperience
 		from
 		INF_DRIVER_ENQUIRY
 		ulp
 		left join
 		INF_CONFIGURATION_VALUE icv on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.DAILY_COMMUTER_ID
+		dc.ID=ulp.DAILY_COMMUTER_ID
 		left join
 		INF_CONFIGURATION_VALUE pcc on
-		pcc.id=ulp.POLICE_VERIFICATION_ID
+		pcc.ID=ulp.POLICE_VERIFICATION_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE refer on
-		refer.id=ulp.REFER_BY_ID
+		refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on
@@ -1743,7 +1743,7 @@
 		=ULP.TR_LICENSE_ID
 		left join
 		INF_CONFIGURATION_VALUE
-		mumbaiExp on mumbaiExp.ID
+		mumbaiExp on mumbaiexp.ID
 		=ULP.MUMBAI_EXPERIENCE_ID
 		where
 		1=1
@@ -1756,7 +1756,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1769,7 +1769,7 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
@@ -1777,39 +1777,39 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL_ADDRESS as email,
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		ulp.EVENT_DATE as eventDate,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id
+		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
 		approverComments,
-		dc.description as
+		dc.DESCRIPTION as
 		dailyCommuter,
-		refer.description as
+		refer.DESCRIPTION as
 		referredBy,
 		ulp.REMINDER_REQUIRED as
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		enquiry.description as enquiryType,
-		state.description as
+		enquiry.DESCRIPTION as enquiryType,
+		state.DESCRIPTION as
 		typeOfCar,
-		industryExperience.description as numberOfSeater,
+		industryExperience.DESCRIPTION as numberOfSeater,
 		ulp.EVENT_TIME as eventTime,
 		ulp.FROM_LOCATION as fromLocation,
 		ulp.TO_LOCATION as toLocation
 		from INF_WEDDING_CAR_ENQUIRY
 		ulp
 		left join
-		INF_CONFIGURATION_VALUE icv on icv.id=ulp.status_id
+		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID =ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
 		left join
-		INF_CONFIGURATION_VALUE dc on dc.id=ulp.DAILY_COMMUTER_ID
+		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
 		join
-		INF_CONFIGURATION_VALUE refer on refer.id=ulp.REFER_BY_ID
+		INF_CONFIGURATION_VALUE refer on refer.ID=ulp.REFER_BY_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
@@ -1834,7 +1834,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ulp.EMAIL_ADDRESS) LIKE upper(#{filterPattern})
@@ -1847,16 +1847,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
 		lastName,
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL as email,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id
+		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1864,19 +1864,19 @@
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		dc.description as vehicleType,
+		dc.DESCRIPTION as vehicleType,
 		ulp.REGISTRATION_NUMBER as
 		registrationNumber,
-		vmi.description as vehicleManufacturer,
-		bt.description as bodyType,
-		si.description as seats,
-		vni.description as
+		vmi.DESCRIPTION as vehicleManufacturer,
+		bt.DESCRIPTION as bodyType,
+		si.DESCRIPTION as seats,
+		vni.DESCRIPTION as
 		vehicleName,
-		ulp.color as color,
+		ulp.COLOR as color,
 		ulp.MONTH_YEAR_MANUFACTURED as
 		monthYearOfManufacture,
-		fti.description as fuelType,
-		rgType.description
+		fti.DESCRIPTION as fuelType,
+		rgType.DESCRIPTION
 		as registrationType,
 		ulp.KM_DRIVEN as kmDriven,
 		ulp.PURCHASED_DATE as
@@ -1888,14 +1888,14 @@
 		ulp.FULL_ADDRESS as
 		fullAddress,
 		ulp.CITY as CITY,
-		st.description as
+		st.DESCRIPTION as
 		state,
-		insurance.description as insurance,
-		rti.description as roadTax,
-		permit.description as permit,
-		fitness.description as fitness,
-		challan.description as challan,
-		serviceStatus.description as
+		insurance.DESCRIPTION as insurance,
+		rti.DESCRIPTION as roadTax,
+		permit.DESCRIPTION as permit,
+		fitness.DESCRIPTION as fitness,
+		challan.DESCRIPTION as challan,
+		serviceStatus.DESCRIPTION as
 		serviceStatus,
 		ulp.PT_START_DATE as ptStartDate,
 		ulp.PT_END_DATE as
@@ -1907,7 +1907,7 @@
 		ulp.REGISTRATION_DATE as registrationDate,
 		ulp.MODEL_NUMBER as modelNumber,
 		ulp.CHESIS_NUMBER as chesisNumber,
-		ownership.description as ownership,
+		ownership.DESCRIPTION as ownership,
 		ulp.INSURANCE_START_DATE as
 		insuranceStartDate,
 		ulp.INSURANCE_END_DATE as insuranceEndDate,
@@ -1926,61 +1926,61 @@
 		ulp
 		left join
 		INF_CONFIGURATION_VALUE challan on
-		challan.id=ulp.CHALLAN_ID
+		challan.ID=ulp.CHALLAN_ID
 		left join
 		INF_CONFIGURATION_VALUE rgType on
-		rgType.id=ulp.REGISTRATION_TYPE_ID
+		rgType.ID=ulp.REGISTRATION_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		serviceStatus on
-		serviceStatus.id=ulp.SERVICE_STATUS_ID
+		serviceStatus.ID=ulp.SERVICE_STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE ownership on
-		ownership.id=ulp.OWNERSHIP_ID
+		ownership.ID=ulp.OWNERSHIP_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE insurance on
-		insurance.id=ulp.INSURANCE_ID
+		insurance.ID=ulp.INSURANCE_ID
 		left join
 		INF_CONFIGURATION_VALUE rti on
-		rti.id=ulp.ROAD_TAX_ID
+		rti.ID=ulp.ROAD_TAX_ID
 		left join
 		INF_CONFIGURATION_VALUE permit on
-		permit.id=ulp.PERMIT_ID
+		permit.ID=ulp.PERMIT_ID
 		left join
 		INF_CONFIGURATION_VALUE fitness on
-		fitness.id=ulp.FITNESS_ID
+		fitness.ID=ulp.FITNESS_ID
 		left join
 		INF_CONFIGURATION_VALUE st on
-		st.id=ulp.STATE_ID
+		st.ID=ulp.STATE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.VEHICLE_TYPE_ID
+		dc.ID=ulp.VEHICLE_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE vmi on
-		vmi.id=ulp.VEHICLE_MANUFACTURER_ID
+		vmi.ID=ulp.VEHICLE_MANUFACTURER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE bt
 		on
-		bt.id=ulp.BODY_TYPE_ID
+		bt.ID=ulp.BODY_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE si on
-		si.id=ulp.SEATS_ID
+		si.ID=ulp.SEATS_ID
 		left join
 		INF_CONFIGURATION_VALUE vni on
-		vni.id=ulp.VEHICLE_NAME_ID
+		vni.ID=ulp.VEHICLE_NAME_ID
 		left join
 		INF_CONFIGURATION_VALUE fti on
-		fti.id=ulp.FUEL_TYPE_ID
+		fti.ID=ulp.FUEL_TYPE_ID
 		where
 		ulp.REGISTER_TYPE=#{reportName}
 		<if test="_databaseId == 'oracle'">
@@ -1992,7 +1992,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ULP.VEHICLE_NUMBER) LIKE
@@ -2006,16 +2006,16 @@
 			<bind name="filterPattern" value="'%'+ user + '%'" />
 		</if>
 		SELECT
-		ulp.id as id,
+		ulp.ID as id,
 		ulp.FIRST_NAME as
 		firstName,
 		ulp.LAST_NAME as
 		lastName,
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL as email,
-		icv.description as status,
+		icv.DESCRIPTION as status,
 		TRUNC(ulp.CREATED_DATE) as createdDate,
-		ulp1.user_id
+		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -2023,19 +2023,19 @@
 		reminderRequired,
 		ulp.REMINDER_DATE as
 		reminderDate,
-		dc.description as vehicleType,
+		dc.DESCRIPTION as vehicleType,
 		ulp.REGISTRATION_NUMBER as
 		registrationNumber,
-		vmi.description as vehicleManufacturer,
-		bt.description as bodyType,
-		si.description as seats,
-		vni.description as
+		vmi.DESCRIPTION as vehicleManufacturer,
+		bt.DESCRIPTION as bodyType,
+		si.DESCRIPTION as seats,
+		vni.DESCRIPTION as
 		vehicleName,
-		ulp.color as color,
+		ulp.COLOR as color,
 		ulp.MONTH_YEAR_MANUFACTURED as
 		monthYearOfManufacture,
-		fti.description as fuelType,
-		rgType.description
+		fti.DESCRIPTION as fuelType,
+		rgType.DESCRIPTION
 		as registrationType,
 		ulp.KM_DRIVEN as kmDriven,
 		ulp.PURCHASED_DATE as
@@ -2046,14 +2046,14 @@
 		ulp.FULL_ADDRESS as
 		fullAddress,
 		ulp.CITY as CITY,
-		st.description as
+		st.DESCRIPTION as
 		state,
-		insurance.description as insurance,
-		rti.description as roadTax,
-		permit.description as permit,
-		fitness.description as fitness,
-		challan.description as challan,
-		serviceStatus.description as
+		insurance.DESCRIPTION as insurance,
+		rti.DESCRIPTION as roadTax,
+		permit.DESCRIPTION as permit,
+		fitness.DESCRIPTION as fitness,
+		challan.DESCRIPTION as challan,
+		serviceStatus.DESCRIPTION as
 		serviceStatus,
 		ulp.PT_START_DATE as
 		ptStartDate,
@@ -2069,7 +2069,7 @@
 		ulp.MODEL_NUMBER as modelNumber,
 		ulp.CHESIS_NUMBER as
 		chesisNumber,
-		ownership.description as ownership,
+		ownership.DESCRIPTION as ownership,
 		ulp.INSURANCE_START_DATE as
 		insuranceStartDate,
 		ulp.INSURANCE_END_DATE
@@ -2091,61 +2091,61 @@
 		ulp
 		left join
 		INF_CONFIGURATION_VALUE challan on
-		challan.id=ulp.CHALLAN_ID
+		challan.ID=ulp.CHALLAN_ID
 		left join
 		INF_CONFIGURATION_VALUE rgType on
-		rgType.id=ulp.REGISTRATION_TYPE_ID
+		rgType.ID=ulp.REGISTRATION_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		serviceStatus on
-		serviceStatus.id=ulp.SERVICE_STATUS_ID
+		serviceStatus.ID=ulp.SERVICE_STATUS_ID
 		left join
 		INF_CONFIGURATION_VALUE ownership on
-		ownership.id=ulp.OWNERSHIP_ID
+		ownership.ID=ulp.OWNERSHIP_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE insurance on
-		insurance.id=ulp.INSURANCE_ID
+		insurance.ID=ulp.INSURANCE_ID
 		left join
 		INF_CONFIGURATION_VALUE rti on
-		rti.id=ulp.ROAD_TAX_ID
+		rti.ID=ulp.ROAD_TAX_ID
 		left join
 		INF_CONFIGURATION_VALUE permit on
-		permit.id=ulp.PERMIT_ID
+		permit.ID=ulp.PERMIT_ID
 		left join
 		INF_CONFIGURATION_VALUE fitness on
-		fitness.id=ulp.FITNESS_ID
+		fitness.ID=ulp.FITNESS_ID
 		left join
 		INF_CONFIGURATION_VALUE st on
-		st.id=ulp.STATE_ID
+		st.ID=ulp.STATE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		icv
 		on
-		icv.id=ulp.status_id
+		icv.ID=ulp.STATUS_ID
 		join
-		user_login_profile ulp1 on ulp1.ID
-		=ULP.created_by
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID
+		=ULP.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
-		dc.id=ulp.VEHICLE_TYPE_ID
+		dc.ID=ulp.VEHICLE_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE vmi on
-		vmi.id=ulp.VEHICLE_MANUFACTURER_ID
+		vmi.ID=ulp.VEHICLE_MANUFACTURER_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE bt
 		on
-		bt.id=ulp.BODY_TYPE_ID
+		bt.ID=ulp.BODY_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE si on
-		si.id=ulp.SEATS_ID
+		si.ID=ulp.SEATS_ID
 		left join
 		INF_CONFIGURATION_VALUE vni on
-		vni.id=ulp.VEHICLE_NAME_ID
+		vni.ID=ulp.VEHICLE_NAME_ID
 		left join
 		INF_CONFIGURATION_VALUE fti on
-		fti.id=ulp.FUEL_TYPE_ID
+		fti.ID=ulp.FUEL_TYPE_ID
 		where
 		ulp.REGISTER_TYPE=#{reportName}
 		<if test="_databaseId == 'oracle'">
@@ -2157,7 +2157,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and ulp.status_id=#{status}
+			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(ULP.VEHICLE_NUMBER) LIKE
@@ -2175,48 +2175,48 @@
 		vehicle.MOBILE_NUMBER as mobileNumber,
 		vehicle.VEHICLE_NUMBER as vehicleNumber,
 		TRUNC(vehicle.CREATED_DATE) as createdDate,
-		ulp1.user_id as createdBy,
+		ulp1.USER_ID as createdBy,
 		vehicle.APPOINTMENT_DATE as appointmentDate,
-		vehicle.PROBLEM_DESCRIPTION as problemDescription,
+		vehicle.PROBLEM_DESCRIPTION as problemDESCRIPTION,
 		vehicle.FULL_NAME as fullName,
 		vehicle.EMAIL as email,
 		vehicle.MOBILE_NUMBER
 		as mobileNumber,
 		vehicle.APPOINTMENT_TIME as appointmentTime,
 		vehicle.COMMENTS as approverComments,
-		icv.description
+		icv.DESCRIPTION
 		as status,
-		vp.description as vehicleType,
-		appointmentMode.description as
+		vp.DESCRIPTION as vehicleType,
+		appointmentMode.DESCRIPTION as
 		appointmentMode,
-		vehicleManufacturer.description as vehicleManufacturer,
-		appointmentType.description as appointmentType,
-		registrationType.description as registrationType,
-		priorityLevel.description as priorityLevel,
+		vehicleManufacturer.DESCRIPTION as vehicleManufacturer,
+		appointmentType.DESCRIPTION as appointmentType,
+		registrationType.DESCRIPTION as registrationType,
+		priorityLevel.DESCRIPTION as priorityLevel,
 		vehicle.REMINDER_REQUIRED as reminderRequired,
 		vehicle.REMINDER_DATE as
 		reminderDate
 		from INF_BOOK_APPOINTMENT vehicle
 		left join INF_CONFIGURATION_VALUE
 		icv on
-		icv.id=vehicle.status_id
-		left join user_login_profile ulp1 on
+		icv.ID=vehicle.STATUS_ID
+		left join USER_LOGIN_PROFILE ulp1 on
 		ulp1.ID
-		=vehicle.created_by
+		=vehicle.CREATED_BY
 		left join INF_CONFIGURATION_VALUE vp on
-		vp.id=vehicle.VEHICLE_TYPE_ID
+		vp.ID=vehicle.VEHICLE_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
-		appointmentMode on appointmentMode.id=vehicle.APPOINTMENT_MODE_ID
+		appointmentMode on appointmentMode.ID=vehicle.APPOINTMENT_MODE_ID
 		left join
 		INF_CONFIGURATION_VALUE vehicleManufacturer on
-		vehicleManufacturer.id=vehicle.VEHICLE_MANUFACTURER_ID
+		vehicleManufacturer.ID=vehicle.VEHICLE_MANUFACTURER_ID
 		left join
 		INF_CONFIGURATION_VALUE appointmentType on
-		appointmentType.id=vehicle.APPOINTMENT_TYPE_ID
+		appointmentType.ID=vehicle.APPOINTMENT_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
-		registrationType on registrationType.id=vehicle.REGISTRATION_TYPE_ID
+		registrationType on registrationType.ID=vehicle.REGISTRATION_TYPE_ID
 		left join INF_CONFIGURATION_VALUE
-		priorityLevel on priorityLevel.id=vehicle.PRIORITY_LEVEL_ID
+		priorityLevel on priorityLevel.ID=vehicle.PRIORITY_LEVEL_ID
 
 		where 1=1
 		<if test="_databaseId == 'oracle'">
@@ -2228,7 +2228,7 @@
 			23:59:59'
 		</if>
 		<if test="status != null">
-			and vehicle.status_id=#{status}
+			and vehicle.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
 			AND upper(vehicle.VEHICLE_NUMBER) LIKE
