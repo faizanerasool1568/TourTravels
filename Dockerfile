@@ -1,4 +1,3 @@
-
 # -------- Build stage --------
 FROM maven:3.8-openjdk-8 AS build
 
@@ -11,17 +10,19 @@ COPY . .
 RUN mvn clean package -DskipTests
 
 # -------- Run stage --------
-FROM eclipse-temurin:8-jre
+FROM eclipse-temurin:8-jre-jammy
 
-# Install Linux fonts required by Apache POI / Java AWT
 RUN apt-get update && \
     apt-get install -y fontconfig libfontconfig1 fonts-dejavu-core && \
     fc-cache -f -v && \
     rm -rf /var/lib/apt/lists/*
 
-# Verify font installation during image build
+ENV FONTCONFIG_FILE=/etc/fonts/fonts.conf
+ENV FONTCONFIG_PATH=/etc/fonts
+
 RUN fc-list | head -10 && \
-    fc-match sans-serif
+    fc-match sans-serif && \
+    test -s /etc/fonts/fonts.conf
 
 WORKDIR /app
 
