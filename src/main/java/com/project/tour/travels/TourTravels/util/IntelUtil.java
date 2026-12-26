@@ -55,4 +55,13 @@ public class IntelUtil {
 		logger.info("Login activity Ip adress remoteAddtress:::::::new::: " + ipAddress);
 		return ipAddress;
 	}
+
+	public boolean isProduction() {
+		boolean env = false;
+		String activeProfile = System.getenv("SPRING_PROFILES_ACTIVE");
+		if ("prod".equalsIgnoreCase(activeProfile)) {
+			return true;
+		}
+		return env;
+	}
 }

@@ -45,6 +45,7 @@ import com.project.tour.travels.TourTravels.dto.ErrorConstants;
 import com.project.tour.travels.TourTravels.dto.IdentityDTO;
 import com.project.tour.travels.TourTravels.exception.InvalidConfigurationException;
 import com.project.tour.travels.TourTravels.rest.controller.FileUploadRestController;
+import com.project.tour.travels.TourTravels.util.IntelUtil;
 
 @Controller
 @RequestMapping("/ajaxfile")
@@ -53,7 +54,8 @@ public class FileUploadCommonController {
 	private static final Logger logger = LoggerFactory.getLogger(FileUploadCommonController.class);
 	private final FileUploadRestController fileUploadRestController;
 	private final WebAppProperties props;
-
+	private @Autowired IntelUtil intelUtil;
+	private @Autowired CloudStorageService cloudStorageService;
 	private static final List<String> WHITELISTED_EXTENSIONS = Arrays.asList("jpeg", "jpg", "png", "pdf", "doc",
 			"docx");
 
@@ -68,13 +70,10 @@ public class FileUploadCommonController {
 
 	@PostMapping("/fileupload")
 	public @ResponseBody String fileupload(@RequestParam("files") MultipartFile multipartFile) throws IOException {
-		// String fileName = multipartFile.getOriginalFilename();
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
 		logger.info("Uploading File {}", fileName);
 		validateFile(fileName);
 		logger.info("Validate File Complete");
-		String uploadDirectory = props.getUploadedFilePath() + File.separator;
-		logger.info("Upload Directory {}", uploadDirectory);
 		logger.info("FileUploadCommonController : multipleFileupload in KB: props.getUploadFilesize(): {}",
 				props.getUploadFilesize());
 		logger.info("FileUploadCommonController : multipleFileupload : multipartFile.getSize(): {}",
@@ -91,13 +90,18 @@ public class FileUploadCommonController {
 		String revDateTime = getReverseDateTime(LocalDateTime.now());
 		fileName = fileNameWithOutExt + "-" + revDateTime + "." + ext;
 		logger.info("New Filename is : {}", fileName);
-		String filePath = uploadDirectory + fileName;
-		logger.info("New Filename with path : {}", filePath);
-		File newFile = new File(uploadDirectory, fileName);
-		FileUtils.writeByteArrayToFile(newFile, multipartFile.getBytes());
-		logger.info("File Written to {}", newFile.getAbsolutePath());
-		return filePath.replaceAll("^.*[\\/\\\\]", "");
-
+		if (intelUtil.isProduction()) {
+			return cloudStorageService.uploadFile(multipartFile,fileName);
+		} else {
+			String uploadDirectory = props.getUploadedFilePath() + File.separator;
+			logger.info("Upload Directory {}", uploadDirectory);
+			String filePath = uploadDirectory + fileName;
+			logger.info("New Filename with path : {}", filePath);
+			File newFile = new File(uploadDirectory, fileName);
+			FileUtils.writeByteArrayToFile(newFile, multipartFile.getBytes());
+			logger.info("File Written to {}", newFile.getAbsolutePath());
+			return filePath.replaceAll("^.*[\\/\\\\]", "");
+		}
 	}
 
 	@PostMapping("/fileuploadVideo")
