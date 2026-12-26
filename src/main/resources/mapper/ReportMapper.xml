@@ -681,11 +681,11 @@
 		ulp1.USER_ID as createdBy
 		from USER_LOGIN_PROFILE ulp
 		left join
-		CUSTOMER_PROFILE_INFO CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
+		CUSTOMER_PROFILE_INFO CPI on CPI.ID =ulp.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		where
 		ulp.USER_TYPE='ADMIN'
 		<if test="_databaseId == 'oracle'">
@@ -736,12 +736,12 @@
 		USER_LOGIN_PROFILE ulp
 		left join CUSTOMER_PROFILE_INFO
 		CPI on CPI.ID
-		=ULP.CUSTOMER_PROFILE_ID
+		=ulp.CUSTOMER_PROFILE_ID
 		left join INF_CONFIGURATION_VALUE
 		icv on
 		icv.ID=ulp.STATUS_ID
 		join USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -800,11 +800,11 @@
 		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
-		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
+		CPI on CPI.ID =ulp.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -866,11 +866,11 @@
 		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
-		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
+		CPI on CPI.ID =ulp.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -932,11 +932,11 @@
 		from USER_LOGIN_PROFILE ulp
 		left join
 		CUSTOMER_PROFILE_INFO
-		CPI on CPI.ID =ULP.CUSTOMER_PROFILE_ID
+		CPI on CPI.ID =ulp.CUSTOMER_PROFILE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -1102,11 +1102,11 @@
 		from INF_OUTSTATION_TRIP ulp
 		left join
 		INF_CONFIGURATION_VALUE
-		CPI on CPI.ID =ULP.TYPE_ID
+		CPI on CPI.ID =ulp.TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -1174,13 +1174,13 @@
 		left join
 		INF_CONFIGURATION_VALUE
 		CPI on CPI.ID
-		=ULP.TYPE_ID
+		=ulp.TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1256,18 +1256,18 @@
 		left join
 		INF_CONFIGURATION_VALUE
 		CPI on CPI.ID
-		=ULP.TYPE_ID
+		=ulp.TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE icv on
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1343,7 +1343,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1361,7 +1361,7 @@
 		INF_CONFIGURATION_VALUE
 		enquiry on
 		enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1432,7 +1432,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1455,7 +1455,7 @@
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1518,11 +1518,11 @@
 		left
 		join
 		INF_CONFIGURATION_VALUE
-		CPI on CPI.ID =ULP.TYPE_ID
+		CPI on CPI.ID =ulp.TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -1531,7 +1531,7 @@
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1599,7 +1599,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1611,17 +1611,17 @@
 		INF_CONFIGURATION_VALUE
 		enquiry on
 		enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		withDriver
 		on withDriver.ID
-		=ULP.WITH_DRIVER_ID
+		=ulp.WITH_DRIVER_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		carType on
 		carType.ID
-		=ULP.CAR_TYPE_ID
+		=ulp.CAR_TYPE_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1686,7 +1686,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1698,21 +1698,21 @@
 		INF_CONFIGURATION_VALUE
 		enquiry on
 		enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		state on
 		state.ID
-		=ULP.STATE_ID
+		=ulp.STATE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		industryExperience
 		on industryExperience.ID
-		=ULP.INDUSTRY_EXPERIENCE_ID
+		=ulp.INDUSTRY_EXPERIENCE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		numberOfYear on numberOfYear.ID
-		=ULP.NUMBER_YEARS_ID
+		=ulp.NUMBER_YEARS_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1781,7 +1781,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.DAILY_COMMUTER_ID
@@ -1796,30 +1796,30 @@
 		INF_CONFIGURATION_VALUE
 		enquiry on
 		enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		state on
 		state.ID
-		=ULP.STATE_ID
+		=ulp.STATE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		industryExperience
 		on industryExperience.ID
-		=ULP.INDUSTRY_EXPERIENCE_ID
+		=ulp.INDUSTRY_EXPERIENCE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		numberOfYear on numberOfYear.ID
-		=ULP.NUMBER_OF_YEAR_ID
+		=ulp.NUMBER_OF_YEAR_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		trLicense on
 		trLicense.ID
-		=ULP.TR_LICENSE_ID
+		=ulp.TR_LICENSE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		mumbaiExp on mumbaiexp.ID
-		=ULP.MUMBAI_EXPERIENCE_ID
+		=ulp.MUMBAI_EXPERIENCE_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -1884,7 +1884,7 @@
 		left join
 		INF_CONFIGURATION_VALUE icv on icv.ID=ulp.STATUS_ID
 		join
-		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ULP.CREATED_BY
+		USER_LOGIN_PROFILE ulp1 on ulp1.ID =ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on dc.ID=ulp.DAILY_COMMUTER_ID
 		left
@@ -1893,16 +1893,16 @@
 		left join
 		INF_CONFIGURATION_VALUE
 		enquiry on enquiry.ID
-		=ULP.ENQUIRY_TYPE_ID
+		=ulp.ENQUIRY_TYPE_ID
 		left
 		join
 		INF_CONFIGURATION_VALUE
 		state on state.ID
-		=ULP.CAR_TYPE_ID
+		=ulp.CAR_TYPE_ID
 		left join
 		INF_CONFIGURATION_VALUE
 		industryExperience on industryExperience.ID
-		=ULP.NUMBER_OF_SEATER_ID
+		=ulp.NUMBER_OF_SEATER_ID
 		where
 		1=1
 		<if test="_databaseId == 'oracle'">
@@ -2045,7 +2045,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.VEHICLE_TYPE_ID
@@ -2080,7 +2080,7 @@
 			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND upper(ULP.VEHICLE_NUMBER) LIKE
+			AND upper(ulp.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
 		order by ulp.CREATED_DATE desc
@@ -2215,7 +2215,7 @@
 		icv.ID=ulp.STATUS_ID
 		join
 		USER_LOGIN_PROFILE ulp1 on ulp1.ID
-		=ULP.CREATED_BY
+		=ulp.CREATED_BY
 		left join
 		INF_CONFIGURATION_VALUE dc on
 		dc.ID=ulp.VEHICLE_TYPE_ID
@@ -2250,7 +2250,7 @@
 			and ulp.STATUS_ID=#{status}
 		</if>
 		<if test=" user != null  and user != ''">
-			AND upper(ULP.VEHICLE_NUMBER) LIKE
+			AND upper(ulp.VEHICLE_NUMBER) LIKE
 			upper(#{filterPattern})
 		</if>
 		order by ulp.CREATED_DATE desc
