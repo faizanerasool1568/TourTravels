@@ -42,7 +42,7 @@ public class MyDBUserDetailsService implements UserDetailsService {
 
 			CommonDetailVo profileVO = userMapper.getUserDetails(userLogin);
 			if (profileVO != null) {
-				logger.info("Found DB Record for userLogin : {}", userLogin);
+				logger.info("Found DB dddddddd Record for userLogin : {}", userLogin);
 				List<GrantedAuthority> grantedAuthorities = getPrivileges(profileVO.getId()).stream()
 						.map(SimpleGrantedAuthority::new).collect(Collectors.toList());
 				myUser = new MyUser(userLogin, profileVO.getAttributeValue5(), true, true, true, true,
