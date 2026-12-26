@@ -28,6 +28,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.FileCopyUtils;
@@ -58,7 +59,8 @@ public class FileUploadCommonController {
 	private @Autowired CloudStorageService cloudStorageService;
 	private static final List<String> WHITELISTED_EXTENSIONS = Arrays.asList("jpeg", "jpg", "png", "pdf", "doc",
 			"docx");
-
+	@Autowired
+	private Environment environment;
 	private static final List<String> WHITELISTED_EXTENSIONS_VIDEO = Arrays.asList("mp4", "mov", "avi", "wmv", "avchd",
 			"webm", "flv");
 
@@ -71,7 +73,7 @@ public class FileUploadCommonController {
 	@PostMapping("/fileupload")
 	public @ResponseBody String fileupload(@RequestParam("files") MultipartFile multipartFile) throws IOException {
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
-		logger.info("Uploading File {}", fileName);
+		logger.info("Uploading File    teststtsttststst {}", fileName);
 		validateFile(fileName);
 		logger.info("Validate File Complete");
 		logger.info("FileUploadCommonController : multipleFileupload in KB: props.getUploadFilesize(): {}",
@@ -89,6 +91,7 @@ public class FileUploadCommonController {
 		String ext = FilenameUtils.getExtension(fileName);
 		String revDateTime = getReverseDateTime(LocalDateTime.now());
 		fileName = fileNameWithOutExt + "-" + revDateTime + "." + ext;
+		logger.info("Active Spring Profiles: {}", Arrays.toString(environment.getActiveProfiles()));
 		logger.info("New Filename is : {}", fileName);
 		if (intelUtil.isProduction()) {
 			return cloudStorageService.uploadFile(multipartFile,fileName);
