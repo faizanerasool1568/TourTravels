@@ -203,7 +203,7 @@ public class FileUploadCommonController {
 
 	public String fileUpload(MultipartFile multipartFile) throws IOException {
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
-		logger.info("Uploading File    f3333 {}", fileName);
+		logger.info("Uploading File    f   3333 {}", fileName);
 		validateFile(fileName);
 		logger.info("Validate File Complete");
 		String uploadDirectory = props.getUploadedFilePath() + File.separator;
