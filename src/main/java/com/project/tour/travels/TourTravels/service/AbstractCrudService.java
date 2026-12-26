@@ -17,6 +17,7 @@ import com.project.tour.travels.TourTravels.dto.PageWrapperDTO;
 import com.project.tour.travels.TourTravels.dto.SearchCriteria;
 import com.project.tour.travels.TourTravels.mapper.UserMapper;
 import com.project.tour.travels.TourTravels.repo.AbstractRepository;
+import com.project.tour.travels.TourTravels.repo.ConfigurationValueRepository;
 
 abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepository<? extends AbstractEntity>>
 		implements ICrudService<T> {
@@ -25,6 +26,8 @@ abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepo
 	private final Class<?> clazz;
 	private @Autowired ActivityLogService activityLogService;
 	public @Autowired UserMapper userMapper;
+	@Autowired
+	private ConfigurationValueRepository configurationValueRepository;
 
 	public AbstractCrudService() {
 		this.serviceType = null;
@@ -71,6 +74,9 @@ abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepo
 	@Override
 	public PageWrapperDTO<T> findBySearchTerm(SearchCriteria searchCriteria, Pageable pageRequest) {
 		LOGGER.info("--------AbstractCrudService : findBySearchTerm -------------------- : BEGIN");
+		if (searchCriteria.getStatus() == null)
+			searchCriteria.setStatus(
+					configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 		PageWrapperDTO<T> pageWrapperDTO = filter(searchCriteria, pageRequest);
 		LOGGER.info("--------AbstractCrudService : findBySearchTerm -------------------- : END");
 		return pageWrapperDTO;
@@ -99,5 +105,14 @@ abstract class AbstractCrudService<T extends AbstractDTO, R extends AbstractRepo
 	}
 
 	public abstract T mapEntityIntoDTO(Long id, boolean isDelete);
+
+	@Override
+	public String download(SearchCriteria searchCriteria) {
+		if (searchCriteria.getStatus() == null)
+			searchCriteria.setStatus(
+					configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
+		return download(searchCriteria);
+
+	}
 
 }
