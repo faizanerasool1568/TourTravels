@@ -4,15 +4,20 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.util.Arrays;
 
 import javax.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
 
 public class IntelUtil {
 
 	private static final Logger logger = LoggerFactory.getLogger(IntelUtil.class);
+	@Autowired
+	private Environment environment;
 
 	public static boolean pingApi(String host, int port, int timeout) {
 		try (Socket socket = new Socket()) {
@@ -57,11 +62,9 @@ public class IntelUtil {
 	}
 
 	public boolean isProduction() {
-		boolean env = false;
-		String activeProfile = System.getenv("SPRING_PROFILES_ACTIVE");
-		if ("prod".equalsIgnoreCase(activeProfile)) {
-			return true;
-		}
-		return env;
+
+		logger.info("Active Spring Profiles: {}", Arrays.toString(environment.getActiveProfiles()));
+
+		return Arrays.asList(environment.getActiveProfiles()).contains("prod");
 	}
 }
