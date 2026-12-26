@@ -111,7 +111,7 @@ public class FileUploadCommonController {
 	public @ResponseBody String fileuploadVideo(@RequestParam("files") MultipartFile multipartFile) throws IOException {
 		// String fileName = multipartFile.getOriginalFilename();
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
-		logger.info("Uploading File {}", fileName);
+		logger.info("Uploading File f1   {}", fileName);
 		validateVideoFile(fileName);
 		logger.info("Validate File Complete");
 		String uploadDirectory = props.getUploadedFilePath() + File.separator;
@@ -203,7 +203,7 @@ public class FileUploadCommonController {
 
 	public String fileUpload(MultipartFile multipartFile) throws IOException {
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
-		logger.info("Uploading File {}", fileName);
+		logger.info("Uploading File  f3333 {}", fileName);
 		validateFile(fileName);
 		logger.info("Validate File Complete");
 		String uploadDirectory = props.getUploadedFilePath() + File.separator;
