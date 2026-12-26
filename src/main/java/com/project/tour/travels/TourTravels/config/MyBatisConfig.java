@@ -1,0 +1,28 @@
+package com.project.tour.travels.TourTravels.config;
+
+import java.util.Properties;
+
+import org.apache.ibatis.mapping.DatabaseIdProvider;
+import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MyBatisConfig {
+
+    @Bean
+    public DatabaseIdProvider databaseIdProvider() {
+
+        VendorDatabaseIdProvider provider =
+                new VendorDatabaseIdProvider();
+
+        Properties properties = new Properties();
+        properties.setProperty("MySQL", "mysql");
+        properties.setProperty("Oracle", "oracle");
+        properties.setProperty("Microsoft SQL Server", "sqlserver");
+
+        provider.setProperties(properties);
+
+        return provider;
+    }
+}

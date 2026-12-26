@@ -26,9 +26,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
