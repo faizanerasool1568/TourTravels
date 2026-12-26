@@ -129,7 +129,7 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
-				.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("CUSTOMER");
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			loginProfile.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
@@ -142,7 +142,7 @@ public class CustomerProfileServiceImpl extends AbstractCrudService<CustomerProf
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		UserLoginProfile loginProfile = loginProfileRepository.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		loginProfileRepository.saveAndFlush(loginProfile);

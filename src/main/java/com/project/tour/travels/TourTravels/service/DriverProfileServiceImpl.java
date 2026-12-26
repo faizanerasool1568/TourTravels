@@ -115,7 +115,7 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		userProfileInfo.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
 		userProfileInfo.setDateOfJoining(vo.getDateOfJoining());
 		userProfileInfo.setExperinceId(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("EXPERIENCE", vo.getExperience()));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("EXPERIENCE", vo.getExperience()));
 		if (vo.getTouristLicense() != null && vo.getTouristLicense().getId() != null)
 			userProfileInfo.setTouristLicenseId(configurationValueRepository.findOne(vo.getTouristLicense().getId()));
 		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
@@ -160,7 +160,7 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 		helperService.insertOrUpdateDocuments(vo, userProfileInfo);
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
-				.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("DRIVER");
 		if (vo.getDailyCommuter() != null && vo.getDailyCommuter().getId() != null)
 			loginProfile.setDailyCommuterId(configurationValueRepository.findOne(vo.getDailyCommuter().getId()));
@@ -173,7 +173,7 @@ public class DriverProfileServiceImpl extends AbstractCrudService<DriverProfileV
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		UserLoginProfile loginProfile = loginProfileRepository.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		loginProfileRepository.saveAndFlush(loginProfile);

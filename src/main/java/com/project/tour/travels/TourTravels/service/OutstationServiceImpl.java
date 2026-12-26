@@ -94,7 +94,7 @@ public class OutstationServiceImpl extends AbstractCrudService<OutstationVo, Use
 		entity.setWhatsAppNumber(vo.getMobileNumber());
 		entity.setGenderId(configurationValueRepository.findOne(vo.getGender().getId()));
 		entity.setType(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("TOUR_TYPES", vo.getType().getCode()));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("TOUR_TYPES", vo.getType().getCode()));
 		if (vo.getReferredBy() != null && vo.getReferredBy().getId() != null)
 			entity.setReferById(configurationValueRepository.findOne(vo.getReferredBy().getId()));
 		// Outstation Detail
@@ -134,7 +134,7 @@ public class OutstationServiceImpl extends AbstractCrudService<OutstationVo, Use
 		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, entity);
-		entity.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
+		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;
@@ -144,7 +144,7 @@ public class OutstationServiceImpl extends AbstractCrudService<OutstationVo, Use
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		OutstationTrip loginProfile = repo.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		repo.saveAndFlush(loginProfile);

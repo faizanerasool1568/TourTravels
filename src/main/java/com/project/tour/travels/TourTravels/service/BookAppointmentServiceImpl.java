@@ -86,7 +86,7 @@ public class BookAppointmentServiceImpl extends AbstractCrudService<BookAppointm
 			vehicle.setReminderDate(null);
 			vehicle.setComments(vo.getComments());
 		}
-		vehicle.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		vehicle = repository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;
@@ -97,7 +97,7 @@ public class BookAppointmentServiceImpl extends AbstractCrudService<BookAppointm
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		BookAppointment appointment = repository.findOne(dto.getId());
 		appointment.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
 		appointment.setModifiedDate(LocalDateTime.now());
 		appointment.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		repository.save(appointment);

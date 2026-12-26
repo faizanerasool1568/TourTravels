@@ -102,7 +102,7 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 			entity.setReminderDate(null);
 			entity.setComments(vo.getComments());
 		}
-		entity.setEnquiryType(configurationValueRepository.findByConfigurationType_CodeAndCode("DRIVER_ENQUIRY_VALUES",
+		entity.setEnquiryType(configurationValueRepository.findByConfigurationTypeCodeAndCode("DRIVER_ENQUIRY_VALUES",
 				vo.getTypeOfEnquiry().getCode()));
 
 		if (vo.getNumberOfYears() != null && vo.getNumberOfYears().getId() != null)
@@ -116,7 +116,7 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 		if (vo.getMumbaiExperience() != null && vo.getMumbaiExperience().getId() != null)
 			entity.setMumbaiExperience(configurationValueRepository.findOne(vo.getMumbaiExperience().getId()));
 
-		entity.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
+		entity.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "ACTIVE"));
 		entity = repo.saveAndFlush(entity);
 		vo.setId(entity.getId());
 		return vo;
@@ -126,7 +126,7 @@ public class DriverEnquiryServiceImpl extends AbstractCrudService<DriverEnquiryV
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		DriverEnquiry loginProfile = repo.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("ENQUIRY_STATUS", "COMPLETED"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		repo.saveAndFlush(loginProfile);

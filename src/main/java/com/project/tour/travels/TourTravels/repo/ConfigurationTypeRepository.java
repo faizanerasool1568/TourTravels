@@ -9,7 +9,7 @@ import com.project.tour.travels.TourTravels.domain.ConfigurationType;
 @Repository
 public interface ConfigurationTypeRepository extends AbstractRepository<ConfigurationType> {
 
-	@Query(" from ConfigurationType where code =:code ")
+	@Query(" from ConfigurationType where code =:code and enabled='Y'")
 	ConfigurationType getConfigurationTypeByCode(@Param("code") String code);
 
 }

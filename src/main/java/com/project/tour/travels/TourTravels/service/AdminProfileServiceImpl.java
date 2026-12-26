@@ -120,7 +120,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 		userProfileInfo.setMobileNumber(vo.getMobileNumber());
 		loginProfile.setUserProfileInfo(userProfileInfo);
 		loginProfile
-				.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+				.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		loginProfile.setUserTypeInfo("ADMIN");
 		List<UserAccessRight> rights = new ArrayList<UserAccessRight>();
 		if (vo.getServices().size() == 1 && 0l == vo.getServices().get(0)) {
@@ -137,7 +137,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 				right.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 				right.setModifiedDate(LocalDateTime.now());
 				right.setStatus(
-						configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+						configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 			} else {
 				right = new UserAccessRight();
 				right.setCreatedBy(SecurityUtils.getCurrentUserLoginProfileId());
@@ -145,7 +145,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 				right.setCreatedDate(LocalDateTime.now());
 				right.setModifiedDate(LocalDateTime.now());
 				right.setStatus(
-						configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+						configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 				right.setUserService(userAccessRepository.findOne(id));
 				right.setUserLoginProfileId(loginProfile);
 			}
@@ -162,7 +162,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		UserLoginProfile loginProfile = loginProfileRepository.findOne(dto.getId());
 		loginProfile.setStatus(
-				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
 		loginProfile.setModifiedDate(LocalDateTime.now());
 		loginProfile.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		loginProfileRepository.saveAndFlush(loginProfile);
@@ -176,7 +176,7 @@ public class AdminProfileServiceImpl extends AbstractCrudService<AdminProfileVo,
 		BeanUtils.copyProperties(loginProfile.getUserProfileInfo(), adminProfileVo);
 		adminProfileVo.setId(loginProfile.getId());
 		List<UserAccessRight> accessRights = userAccessRightRepository.getUserAccessRightByUserLoginProfileId(id,
-				configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE").getId());
+				configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE").getId());
 		for (UserAccessRight accessRight : accessRights)
 			adminProfileVo.getServices().add(accessRight.getUserService().getId());
 		return adminProfileVo;

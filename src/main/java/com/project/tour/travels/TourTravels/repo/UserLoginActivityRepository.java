@@ -21,6 +21,7 @@ public interface UserLoginActivityRepository extends AbstractRepository<UserLogi
 	@Query("from UserLoginActivity u where u.trackingId = ?1")
 	UserLoginActivity findOneByTrackingId(String trackingId);
 
+	@Query("from UserLoginActivity u where u.sessionId = ?1 and u.endDatetime is null")
 	List<UserLoginActivity> findAllBySessionIdAndEndDatetimeIsNull(String sessionId);
 
 }

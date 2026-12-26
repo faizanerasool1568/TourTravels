@@ -112,7 +112,7 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 		}
 		// Documents
 		helperService.insertOrUpdateDocuments(vo, vehicle);
-		vehicle.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "ACTIVE"));
+		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "ACTIVE"));
 		vehicle = vehicleRepository.saveAndFlush(vehicle);
 		vo.setId(vehicle.getId());
 		return vo;
@@ -121,7 +121,7 @@ public class VehicleServiceImpl extends AbstractCrudService<VehicleVo, UserLogin
 	@Override
 	public void delete(IdentityDTO dto, boolean isDelete) {
 		Vehicle vehicle = vehicleRepository.findOne(dto.getId());
-		vehicle.setStatus(configurationValueRepository.findByConfigurationType_CodeAndCode("COMMON_STATUS", "INACTIVE"));
+		vehicle.setStatus(configurationValueRepository.findByConfigurationTypeCodeAndCode("COMMON_STATUS", "INACTIVE"));
 		vehicle.setModifiedDate(LocalDateTime.now());
 		vehicle.setModifiedBy(SecurityUtils.getCurrentUserLoginProfileId());
 		vehicleRepository.saveAndFlush(vehicle);
