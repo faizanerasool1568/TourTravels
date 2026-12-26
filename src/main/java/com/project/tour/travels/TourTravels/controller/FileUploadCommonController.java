@@ -73,7 +73,7 @@ public class FileUploadCommonController {
 	@PostMapping("/fileupload")
 	public @ResponseBody String fileupload(@RequestParam("files") MultipartFile multipartFile) throws IOException {
 		String fileName = FilenameUtils.getName(multipartFile.getOriginalFilename());
-		logger.info("Uploading File    teststtsttststst {}", fileName);
+		logger.info("Uploading File    teststtsttsts {}", fileName);
 		validateFile(fileName);
 		logger.info("Validate File Complete");
 		logger.info("FileUploadCommonController : multipleFileupload in KB: props.getUploadFilesize(): {}",
