@@ -13,21 +13,14 @@ RUN mvn clean package -DskipTests
 # -------- Run stage --------
 FROM eclipse-temurin:8-jre
 
-# Install Linux fonts and Fontconfig
+# Install Linux fonts required by Apache POI / Java AWT
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-        fontconfig \
-        libfontconfig1 \
-        fonts-dejavu-core && \
+    apt-get install -y fontconfig libfontconfig1 fonts-dejavu-core && \
     fc-cache -f -v && \
     rm -rf /var/lib/apt/lists/*
 
-# Verify Fontconfig and fonts
-RUN echo "Checking Fontconfig..." && \
-    fc-list | head -10 && \
-    echo "Checking font configuration..." && \
-    ls -l /etc/fonts/fonts.conf && \
-    echo "Checking default font..." && \
+# Verify font installation during image build
+RUN fc-list | head -10 && \
     fc-match sans-serif
 
 WORKDIR /app
@@ -36,4 +29,4 @@ COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8085
 
-ENTRYPOINT ["java","-Djava.awt.headless=true","-Xms128m","-Xmx256m","-jar","app.jar"]
+ENTRYPOINT ["java", "-Djava.awt.headless=true", "-Xms128m", "-Xmx256m", "-jar", "app.jar"]
