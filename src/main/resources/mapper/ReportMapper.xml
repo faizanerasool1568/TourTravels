@@ -60,9 +60,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -94,9 +94,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -128,9 +128,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -162,9 +162,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -200,9 +200,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -233,9 +233,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -266,9 +266,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -299,9 +299,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+	<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -332,9 +332,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -365,9 +365,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -398,9 +398,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -431,9 +431,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -464,9 +464,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -497,9 +497,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -530,9 +530,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -569,9 +569,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -608,9 +608,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -647,9 +647,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+	<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -672,7 +672,12 @@
 		icv.DESCRIPTION as status,
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy
 		from USER_LOGIN_PROFILE ulp
 		left join
@@ -687,9 +692,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -713,7 +718,12 @@
 		CPI.MOBILE_NUMBER as mobileNumber,
 		CPI.EMAIL_ADDRESS as email,
 		CPI.WHATSAPP_NUMBER as whatsAppNumber,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as approverComments,
@@ -743,9 +753,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -772,7 +782,12 @@
 		CPI.DATE_OF_JOINING as joiningDate,
 		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
@@ -804,9 +819,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -833,7 +848,12 @@
 		CPI.DATE_OF_JOINING as joiningDate,
 		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
@@ -865,9 +885,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -894,7 +914,12 @@
 		CPI.DATE_OF_JOINING as joiningDate,
 		exp.DESCRIPTION as experience,
 		CPI.APPROVED_SALARY as salary,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.LAST_NAME as lastName,
 		ulp.COMMENTS as
@@ -926,9 +951,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+	<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -951,7 +976,12 @@
 		vehicle.MONTH_ID as
 		monthValue,
 		vehicle.REGISTRATION_DATE as registrationDate,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(vehicle.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(vehicle.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		vehicle.CHESIS_NUMBER as
 		chesisNumber,
@@ -1013,9 +1043,9 @@
 			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(vehicle.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and vehicle.STATUS_ID=#{status}
@@ -1051,7 +1081,12 @@
 		ulp.TO_LOCATION as toLocation,
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1083,9 +1118,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1119,7 +1154,12 @@
 		ulp.TO_LOCATION as toLocation,
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1154,9 +1194,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1192,7 +1232,12 @@
 		ulp.TO_LOCATION as toLocation,
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1236,9 +1281,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1271,7 +1316,12 @@
 		ulp.FROM_TIME as toTime,
 		ulp.FROM_LOCATION as fromLocation,
 		ulp.TO_LOCATION as toLocation,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1318,9 +1368,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1352,7 +1402,12 @@
 		fromTime,
 		ulp.FROM_TIME as toTime,
 		ulp.CITY as city,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1407,9 +1462,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1443,7 +1498,12 @@
 		ulp.TO_LOCATION as toLocation,
 		ulp.RETURN_LOCATION as returnLocation,
 		ulp.RETURN_TO as toReturn,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1478,9 +1538,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1514,7 +1574,12 @@
 		ulp.FROM_TIME as toTime,
 		ulp.FROM_LOCATION as fromLocation,
 		ulp.TO_LOCATION as toLocation,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		ulp.COMMENTS as
 		approverComments,
@@ -1563,9 +1628,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1592,7 +1657,12 @@
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
 		icv.DESCRIPTION as status,
 		ulp.CITY as city,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
@@ -1649,9 +1719,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1677,7 +1747,12 @@
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
 		icv.DESCRIPTION as status,
 		ulp.CITY as city,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
@@ -1751,9 +1826,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1779,7 +1854,12 @@
 		ulp.WHATSAPP_NUMBER as whatsAppNumber,
 		icv.DESCRIPTION as status,
 		ulp.EVENT_DATE as eventDate,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
@@ -1829,9 +1909,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -1855,7 +1935,12 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL as email,
 		icv.DESCRIPTION as status,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
@@ -1987,9 +2072,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -2014,7 +2099,12 @@
 		ulp.MOBILE_NUMBER as mobileNumber,
 		ulp.EMAIL as email,
 		icv.DESCRIPTION as status,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(ulp.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(ulp.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID
 		as createdBy,
 		ulp.COMMENTS as
@@ -2152,9 +2242,9 @@
 			and trunc(ulp.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(ulp.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and ulp.STATUS_ID=#{status}
@@ -2174,7 +2264,12 @@
 		vehicle.id as id,
 		vehicle.MOBILE_NUMBER as mobileNumber,
 		vehicle.VEHICLE_NUMBER as vehicleNumber,
+		<if test="_databaseId == 'oracle'">
 		TRUNC(vehicle.CREATED_DATE) as createdDate,
+		</if>
+		<if test="_databaseId == 'mysql'">
+		DATE(vehicle.CREATED_DATE) as createdDate,
+		</if>
 		ulp1.USER_ID as createdBy,
 		vehicle.APPOINTMENT_DATE as appointmentDate,
 		vehicle.PROBLEM_DESCRIPTION as problemDESCRIPTION,
@@ -2223,9 +2318,9 @@
 			and trunc(vehicle.CREATED_DATE)  <![CDATA[>=]]>trunc(#{fromDate})
 			and trunc(vehicle.CREATED_DATE) <![CDATA[<=]]>trunc(#{toDate})
 		</if>
-		<if test="_databaseId == 'sqlserver'">
-			#{fromDate} and CAST(#{toDate} AS VARCHAR(30)) + '
-			23:59:59'
+		<if test="_databaseId == 'mysql'">
+			AND ulp.CREATED_DATE <![CDATA[>=]]> #{fromDate}
+           AND ulp.CREATED_DATE <![CDATA[<]]> DATE_ADD(DATE(#{toDate}), INTERVAL 1 DAY)
 		</if>
 		<if test="status != null">
 			and vehicle.STATUS_ID=#{status}
